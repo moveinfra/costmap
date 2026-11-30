@@ -126,7 +126,8 @@ func TestScanPricesTheInventory(t *testing.T) {
 	if len(disk.AttachedTo) != 1 || disk.AttachedTo[0] != wantID || disk.State != "in-use" {
 		t.Errorf("disk web-1 %+v", disk)
 	}
-	if bp := byName(t, s, KindBackupPlan, "shop-daily"); len(bp.Lines) != 2 || !bp.Lines[1].UpperBound || bp.Lines[1].Amount != model.FromFloat(15*0.028) ||
+	// The management SKU of the fixture is per "mo" like the real one: not priced rather than guessed per pod.
+	if bp := byName(t, s, KindBackupPlan, "shop-daily"); len(bp.Lines) != 0 || !strings.Contains(bp.NotPricedReason, "no per-pod unit") ||
 		bp.Attrs["backups"] != "2" || bp.Attrs["cluster"] != "shop-gke" {
 		t.Errorf("backup plan %+v", bp)
 	}

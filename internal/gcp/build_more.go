@@ -121,6 +121,12 @@ func (r *run) buildBackupPlan(p *backupPlan) {
 	if why == "" && pods.ID == "" {
 		why = "No list price found for Backup for GKE protected pods in " + loc + "."
 	}
+	// Seen 2026-11-30: the only management SKU of the region is "Backup for GKE management V2 in Finland", $9 per
+	// "mo" with no pod in its unit. Charged per pod it gave $2,160 for 240 pods, about ten times what the bill of that
+	// project showed for the service. Until the unit is clear, the management fee is not priced.
+	if why == "" && !strings.Contains(lower(pods.Unit), "pod") {
+		why = "The catalog price of Backup for GKE management (" + pods.Desc + ") has no per-pod unit, so CostMap cannot tell what it is charged for and does not guess."
+	}
 	if why != "" {
 		res.NotPricedReason = why
 		r.add(res)
