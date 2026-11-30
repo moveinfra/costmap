@@ -86,13 +86,16 @@ a.acct-badge:hover { border-color: var(--teal-border); }
 .acct-badge.home { color: var(--muted); }
 
 /* The navigation of the selected account. */
-.side { width: var(--side-w); background: var(--panel); border-right: 1px solid var(--rule); overflow-y: auto; padding-bottom: 24px; }
+/* The navigation never scrolls sideways: every line in it wraps or stays inside its width. */
+.side { width: var(--side-w); min-width: 0; background: var(--panel); border-right: 1px solid var(--rule); overflow-y: auto; overflow-x: hidden; padding-bottom: 24px; }
+.side-head, .side-title, .nav-group, .nav-list, .nav-item { min-width: 0; max-width: 100%; }
 .side-head { display: flex; gap: 12px; align-items: flex-start; padding: 14px 14px 14px; border-bottom: 1px solid var(--rule); }
 .side-title { display: grid; gap: 2px; min-width: 0; }
 .side-title strong { font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
 .side-title .hint { font-size: 12.5px; overflow-wrap: anywhere; }
 .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 18px; white-space: nowrap; border: 1px solid var(--rule); color: var(--muted); background: transparent; }
-.pill.est { justify-self: start; margin-top: 4px; white-space: normal; line-height: 1.35; padding: 2px 8px; border-radius: 8px; background: var(--teal-bg); border-color: var(--teal-border); color: var(--ink); }
+/* The one number at the head of the navigation: regular type, wraps rather than widening the column. */
+.pill.est { justify-self: start; max-width: 100%; margin-top: 4px; white-space: normal; overflow-wrap: anywhere; font-family: var(--sans); font-variant-numeric: tabular-nums; line-height: 1.35; padding: 2px 8px; border-radius: 8px; background: var(--teal-bg); border-color: var(--teal-border); color: var(--ink); }
 .pill.state.good { background: var(--teal-bg); border-color: var(--teal-border); color: var(--ink); }
 .pill.state.warn { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber); }
 .pill.state.bad { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
@@ -109,7 +112,7 @@ a.acct-badge:hover { border-color: var(--teal-border); }
 .nav-item[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: var(--teal); }
 .nav-label { display: grid; min-width: 0; }
 .nav-label .nm { overflow-wrap: anywhere; }
-.nav-amt { font-size: 11.5px; color: var(--muted); font-weight: 400; white-space: nowrap; }
+.nav-amt { font-size: 12px; color: var(--muted); font-weight: 400; white-space: nowrap; font-family: inherit; font-variant-numeric: tabular-nums; }
 .nav-count { flex: none; font-size: 12px; color: var(--muted); padding: 0 6px; border-radius: 999px; background: var(--hover); line-height: 20px; margin-top: 1px; white-space: nowrap; }
 .nav-item[aria-current="page"] .nav-count { background: var(--panel); }
 
@@ -577,3 +580,54 @@ details.card > summary h2 { display: inline; }
   .tiles > .tile-saving { grid-column: 1 / -1; }
   .tiles > .about { justify-self: start; }
 }
+
+/* ---------------------------------------------------------------- one number, the rest folded */
+.howcalc { font-size: 13.5px; color: var(--muted); }
+.howcalc > summary { font-weight: 600; font-size: 13px; color: var(--muted); display: inline-block; }
+.howcalc[open] > summary { color: var(--ink); }
+.howcalc .kv { margin-top: 6px; font-size: 13.5px; max-width: 90ch; }
+.howcalc .kv dd { color: var(--ink); }
+.tile-value .per { font-size: 0.45em; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.res-tiles { align-items: flex-end; }
+.cost-totals { display: grid; gap: 0; margin-top: 10px; font-size: 13.5px; border-top: 2px solid var(--rule); }
+.cost-totals > li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.cost-totals > li:last-child { border-bottom: 0; }
+.cost-totals .sub { color: var(--muted); font-size: 12.5px; }
+
+/* ---------------------------------------------------------------- on EU clouds */
+.eu-bars .k-aws .bar-fill { fill: var(--grey-mark); }
+.eu-bars .bar-range { fill: var(--s1); opacity: 0.35; }
+.eu-bars .k-eu .more { color: var(--teal); }
+.eu-card .coverage { font-size: 14px; margin-top: 8px; }
+.eu-card .hint { font-size: 13px; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 12px; }
+.btn.cta-btn { border-color: var(--teal); color: var(--teal); background: var(--panel); }
+.btn.cta-btn:hover { background: var(--teal-bg); }
+.cta .hint { font-size: 12.5px; }
+.cta-link { font-weight: 600; font-size: 13px; }
+.sec-title { font-size: 16px; margin-top: 6px; }
+.table td.best .amt { color: var(--teal); font-weight: 700; }
+.eq-btn { display: block; margin-top: 2px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 12.5px; text-align: left; cursor: pointer; }
+.eq-btn:hover { color: var(--ink); text-decoration: underline; }
+.table tr.eq-row td.eq { font-size: 12.5px; color: var(--muted); padding-top: 0; }
+.table td.eq ul { display: grid; gap: 2px; }
+.table td.r .range { white-space: normal; }
+.compare-table td.r { white-space: normal; }
+.table td.eq strong { color: var(--ink); font-weight: 600; }
+
+/* "from ≈ €X on EU clouds": green, secondary, next to the number of a header; its panel lists the providers. */
+.eu-from { display: block; margin-top: 4px; }
+.eu-from > summary { width: auto; height: auto; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; padding: 2px 8px; border-radius: 8px; color: var(--teal); background: var(--teal-bg); border: 1px solid var(--teal-border); font-size: 14px; font-weight: 600; }
+.eu-from > summary:hover, .eu-from[open] > summary { border-color: var(--teal); }
+.eu-from > summary small { color: var(--muted); font-weight: 400; font-size: 12.5px; }
+.eu-pop { width: min(340px, calc(100vw - 32px)); }
+.eu-mini { display: grid; gap: 2px; }
+.eu-mini li { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; border-bottom: 1px solid var(--rule); }
+.eu-mini li:last-child { border-bottom: 0; }
+.eu-mini li.best .nm, .eu-mini li.best .amt { color: var(--teal); font-weight: 700; }
+.eu-mini .nm { overflow-wrap: anywhere; min-width: 0; }
+.eu-pop .cta { margin-top: 2px; }
+.prices tbody.eu-group tr.group th { color: var(--teal); }
+.prices tr.eu td { background: color-mix(in srgb, var(--teal-bg) 55%, transparent); }
+.badge.eu { background: var(--teal-bg); border-color: var(--teal-border); color: var(--teal); }
+.pricebar .pb-range { fill: var(--s1); opacity: 0.35; }

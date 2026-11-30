@@ -48,7 +48,7 @@ const DETAIL_READY = "#tab-panel .tab-body";
 const pages = [
   ["home", "#/", ".summary"], ["account", ACCT, ".summary"], ["kind", KIND, ".table.list"], ["detail", ATTACHED, DETAIL_READY],
   ["finding", IDLE + "?tab=findings", ".fcard"], ["prices", ATTACHED + "?tab=prices", "#prices-table"], ["findings", "#/findings", ".table"], ["notpriced", ACCT + "/notpriced", ".table"], ["notscanned", ACCT + "/notscanned", ".table"],
-  ["add-aws", "#/add/aws", "#aws-setup"], ["add-upcloud", "#/add/upcloud", "#up-token"], ["advisor", "#/advisor", ".page"], ["settings", "#/settings", "#lic-key"],
+  ["compare", "#/compare", "#eu-summary"], ["add-aws", "#/add/aws", "#aws-setup"], ["add-upcloud", "#/add/upcloud", "#up-token"], ["advisor", "#/advisor", ".page"], ["settings", "#/settings", "#lic-key"],
 ];
 const shots = [];
 for (const [name, route, ready] of pages) {
@@ -63,7 +63,7 @@ shots.push(
   { name: "detail-report-phone", route: ATTACHED, ready: DETAIL_READY, view: PHONE, steps: [["click", "#report-btn"], ["wait", "#report-body .rep"]] },
   { name: "detail-time-desktop", route: ATTACHED + "?tab=time", ready: "#tab-panel .line-chart" },
   { name: "detail-usage-desktop", route: IDLE + "?tab=usage", ready: "#tab-panel .meters" },
-  { name: "detail-bound-desktop", route: BOUND, ready: DETAIL_READY, steps: [["waitText", "#conclusion", "an upper bound"], ["noText", "#conclusion", "Not priced"], ["waitText", "#tab-panel", "Not in the estimate"], ["absent", "#tab-panel .donut-fig"]] },
+  { name: "detail-bound-desktop", route: BOUND, ready: DETAIL_READY, steps: [["waitText", "#tile-month", "upper bound"], ["absent", "#conclusion"], ["noText", "#tile-month", "not priced"], ["waitText", "#tab-panel", "Not in the estimate"], ["absent", "#tab-panel .donut-fig"]] },
   { name: "detail-rds-desktop", route: RDS, ready: DETAIL_READY, full: true },
   // Another display currency than that of the account: the hint and every amount in both.
   { name: "detail-eur-desktop", route: IDLE, ready: DETAIL_READY, steps: [["click", "#cur-eur"], ["waitText", "#tab-panel .about-pop", "Shown in EUR"]], after: [["click", "#cur-usd"], ["waitText", ".pill.est", "$"]] },
@@ -71,7 +71,29 @@ shots.push(
   // The donut of the categories with one row focused from the keyboard: its slice and its row are highlighted.
   { name: "home-donut-focus-desktop", route: "#/", ready: ".donut-fig", steps: [["sleep", 800], ["focus", ".donut-legend li:nth-child(2) .dl-row"], ["wait", ".donut.has-hi .slice-link.hi"], ["sleep", 250]], after: [["blur"]] },
   { name: "home-donut-focus-desktop-dark", route: "#/", ready: ".donut-fig", dark: true, steps: [["sleep", 800], ["focus", ".donut-legend li:nth-child(2) .dl-row"], ["wait", ".donut.has-hi .slice-link.hi"], ["sleep", 250]], after: [["blur"]] },
-  { name: "home-native-desktop", route: "#/", ready: ".summary", steps: [["click", "#cur-native"], ["waitText", ".summary .total", "+"]], after: [["click", "#cur-usd"], ["waitText", ".summary .total", "$1,354"]] },
+  // Accounts in different currencies: one number, their total in EUR marked "≈"; the amounts per currency under
+  // "How this is calculated". The navigation never scrolls sideways, also in the narrowest window of the app.
+  { name: "home-native-desktop", route: "#/", ready: ".summary", steps: [["click", "#cur-native"], ["waitText", ".summary .total", "≈"], ["waitText", ".pill.est", "€"], ["noText", ".pill.est", "+"],
+    ["click", "#how-calc > summary"], ["waitText", "#how-calc", "+"], ["noScrollX", "#side"]], after: [["click", "#cur-usd"], ["waitText", ".summary .total", "$1,354"]] },
+  { name: "account-native-760", route: ACCT, ready: ".summary", view: { width: 760, height: 900, scale: 1 }, steps: [["click", "#cur-native"], ["sleep", 400], ["noScrollX", "#side"]], after: [["click", "#cur-usd"], ["sleep", 300]] },
+  { name: "home-native-760", route: "#/", ready: ".summary", view: { width: 761, height: 900, scale: 1 }, steps: [["click", "#cur-native"], ["waitText", ".summary .total", "≈"], ["noScrollX", "#side"]], after: [["click", "#cur-usd"], ["sleep", 300]] },
+  // The resource page: one number with "Compare", the totals at the bottom of the Cost tab, no summary sentence.
+  { name: "detail-header-desktop", route: ATTACHED, ready: DETAIL_READY, steps: [["wait", "#eu-from"], ["absent", "#compare-link"], ["absent", "#conclusion"], ["absent", "#tile-billed"], ["absent", "#tile-with"], ["absent", "#attached-items"], ["wait", "#tab-panel .cost-totals"]] },
+  // The comparison: the section of the overview, its page, and the part of the Prices tab, with the call.
+  { name: "home-eu-desktop", route: "#/", ready: "#eu-compare", steps: [["waitText", "#eu-coverage", "Compared "], ["wait", "#call-btn[href='https://moveinfra.eu/?ref=costmap#call']"], ["scrollTo", "#eu-compare"]] },
+  { name: "home-eu-phone-dark", route: "#/", ready: "#eu-compare", view: PHONE, dark: true, steps: [["scrollTo", "#eu-compare"]] },
+  { name: "compare-eq-desktop", route: "#/compare", ready: "#eu-summary", steps: [["click", ".eq-btn"], ["wait", ".eq-row:not([hidden])"], ["sleep", 200], ["waitText", "#main", "Not compared"]] },
+  { name: "prices-eu-desktop", route: ATTACHED + "?tab=prices", ready: "#prices-table", steps: [["wait", "#prices-table tr.eu"], ["waitText", "#prices-table", "EU-owned clouds"], ["waitText", "#eu-foot", "CC BY 4.0"], ["absent", "#eu-prices-table"], ["scrollTo", "#prices-table tbody.eu-group"]] },
+  // An UpCloud server and storage device: the other EU clouds as a plain group of the Prices table, no green line, no call.
+  ...[["desktop", DESKTOP], ["phone", PHONE]].flatMap(([size, view]) => [false, true].map((dark) => ({ name: `prices-upcloud-${size}${dark ? "-dark" : ""}`,
+    route: res("00aa1111-2222-4333-8444-555566667777") + "?tab=prices", ready: "#prices-table", view, dark,
+    steps: [["waitText", "#prices-table", "Other EU clouds"], ["waitText", "#prices-table", "Hetzner"], ["absent", "#prices-table tr.eu"], ["absent", "#eu-from"], ["absent", "#call-btn"], ["absent", "a[href*='ref=costmap']"]] }))),
+  { name: "prices-upcloud-storage-desktop", route: res("01aa1111-2222-4333-8444-555566660002") + "?tab=prices", ready: "#prices-table", steps: [["waitText", "#prices-table", "Other EU clouds"], ["absent", "#eu-from"]] },
+  // The green "from ... on EU clouds" of a header opens its panel with the four providers and the call; Esc closes it.
+  { name: "detail-eu-from-desktop", route: ATTACHED, ready: "#eu-from", steps: [["click", "#eu-from > summary"], ["wait", "#eu-from[open] #eu-from-call[href='https://moveinfra.eu/?ref=costmap#call']"], ["waitText", "#eu-from .eu-pop", "Want the details and a fixed price for the move?"]] },
+  { name: "detail-eu-from-phone", route: ATTACHED, ready: "#eu-from", view: PHONE, steps: [["click", "#eu-from > summary"], ["wait", "#eu-from[open] .eu-mini"]] },
+  { name: "account-eu-from-desktop", route: ACCT, ready: "#eu-from-acct", steps: [["waitText", "#eu-from-acct", "of the cost"], ["click", "#eu-from-acct > summary"], ["wait", "#eu-from-acct[open] #eu-from-acct-call"]] },
+  { name: "home-eu-from-desktop", route: "#/", ready: "#eu-from-all", steps: [["waitText", "#eu-from-all", "of the cost"], ["click", "#eu-from-all > summary"], ["wait", "#eu-from-all[open] .eu-mini li.best"]] },
   { name: "kind-search-desktop", route: KIND + "&q=prod", ready: ".table.list" },
   { name: "home-360", route: "#/", ready: ".summary", view: SMALL },
   { name: "kind-360", route: KIND, ready: ".table.list", view: SMALL },
@@ -132,7 +154,7 @@ const DEMO_JENKINS = demoRes("arn:aws:ec2:eu-central-1:123456789012:instance/i-0
 const demoPages = [
   ["home", "#/", ".summary .total"], ["account", "#/a/demo-aws", ".summary .total"], ["upcloud", "#/a/demo-upcloud", ".summary .total"],
   ["kind", "#/a/demo-aws/list?kind=aws.ec2.instance", ".table.list"], ["volumes", "#/list?kind=aws.ebs.volume", ".table.list"],
-  ["detail", DEMO_API, DETAIL_READY], ["prices", DEMO_API + "?tab=prices", "#prices-table"], ["upcloud-prices", DEMO_SERVER + "?tab=prices", "#prices-table"], ["finding", DEMO_JENKINS + "?tab=findings", ".fcard"], ["findings", "#/findings", ".table"],
+  ["detail", DEMO_API, DETAIL_READY], ["prices", DEMO_API + "?tab=prices", "#prices-table"], ["compare", "#/compare", "#eu-summary"], ["upcloud-prices", DEMO_SERVER + "?tab=prices", "#prices-table"], ["finding", DEMO_JENKINS + "?tab=findings", ".fcard"], ["findings", "#/findings", ".table"],
   ["notpriced", "#/notpriced", ".table"], ["notscanned", "#/a/demo-aws/notscanned", ".table"], ["unseen", "#/a/demo-upcloud/unseen", ".table"],
   ["add", "#/add", "#demo-note"], ["scan", "#/scan", "#scan-start"], ["advisor", "#/advisor", ".page"], ["settings", "#/settings", "#lic-key"],
 ];
@@ -148,7 +170,7 @@ demoShots.push(
   // The detail opened from a link, with nothing clicked before: a volume names the instance it is attached to,
   // a log group with nothing but an upper bound shows "up to", not "not priced", units follow their quantity.
   { name: "demo-detail-attached-to-desktop", route: DEMO_VOLUME, ready: DETAIL_READY, steps: [["waitText", "#attached-to", "api-1"], ["noText", "#attached-to", "arn:aws"]] },
-  { name: "demo-detail-upper-bound-desktop", route: DEMO_LOGS, ready: DETAIL_READY, steps: [["waitText", "#tile-month", "up to"], ["waitText", "#conclusion", "an upper bound"], ["noText", "#conclusion", "Not priced"]] },
+  { name: "demo-detail-upper-bound-desktop", route: DEMO_LOGS, ready: DETAIL_READY, steps: [["waitText", "#tile-month", "up to"], ["waitText", "#tile-month", "upper bound"], ["absent", "#conclusion"]] },
   { name: "demo-detail-units-desktop", route: DEMO_ENDPOINT, ready: DETAIL_READY, steps: [["click", "#report-btn"], ["waitText", "#report-estimate", "2 Availability Zones"], ["waitText", "#report-estimate", "per Availability Zone"]] },
   { name: "demo-detail-formula-desktop", route: DEMO_SERVER, ready: DETAIL_READY, steps: [["click", "#report-btn"], ["waitText", "#report-estimate", "1 server x €0.012053/h x 672 h"], ["noText", "#report-estimate", "EUR/h"]] },
   { name: "demo-detail-history-desktop", route: DEMO_SERVER + "?tab=time", ready: DETAIL_READY, steps: [["waitText", "#tab-panel", "Demo data: the earlier scans are made up"]] },
@@ -157,7 +179,7 @@ demoShots.push(
   { name: "demo-detail-onepart-desktop", route: demoRes("arn:aws:ec2:eu-central-1:123456789012:volume/vol-08f69160ea78a563b"), ready: DETAIL_READY, steps: [["wait", ".donut.single"], ["absent", ".donut-fig"], ["waitText", ".donut-legend", "100%"]] },
   { name: "demo-account-native-desktop", route: "#/a/demo-aws", ready: ".summary .total", sweep: true, steps: [["click", "#cur-native"], ["waitText", ".donut-centre", "$"], ["sleep", 300]], after: [["click", "#cur-eur"], ["sleep", 300]] },
   { name: "demo-account-native-phone-dark", route: "#/a/demo-aws", ready: ".summary .total", view: PHONE, dark: true, steps: [["click", "#cur-native"], ["waitText", ".donut-centre", "$"], ["scrollTo", ".donut"], ["sleep", 300]], after: [["click", "#cur-eur"], ["sleep", 300]] },
-  { name: "demo-home-native-desktop", route: "#/", ready: ".summary .total", sweep: true, steps: [["click", "#cur-native"], ["waitText", ".summary .total", "+"], ["waitText", "#main", "no charts of all accounts together"], ["absent", ".donut"], ["sleep", 300]], after: [["click", "#cur-eur"], ["sleep", 300]] },
+  { name: "demo-home-native-desktop", route: "#/", ready: ".summary .total", sweep: true, steps: [["click", "#cur-native"], ["waitText", ".summary .total", "≈"], ["noScrollX", "#side"], ["waitText", "#main", "no charts of all accounts together"], ["absent", ".donut"], ["sleep", 300]], after: [["click", "#cur-eur"], ["sleep", 300]] },
   { name: "demo-kind-native-phone", route: "#/list?kind=aws.ebs.volume", ready: ".table.list", view: PHONE, sweep: true, steps: [["click", "#cur-native"], ["sleep", 500]], after: [["click", "#cur-eur"], ["sleep", 300]] },
   { name: "demo-notscanned-text-desktop", route: "#/a/demo-aws/notscanned", ready: ".table", steps: [["waitText", ".table", "The credentials may not call rds:DescribeDBInstances."], ["noText", ".table", "Access denied"]] },
   { name: "demo-drawer-phone", route: "#/a/demo-upcloud", ready: ".summary", view: PHONE, steps: [["click", "#menu-btn"], ["sleep", 300]] },
@@ -249,6 +271,8 @@ class Page {
       case "select": await this.wait(a); return this.eval(`(() => { const e = document.querySelector(${q}); e.value = ${JSON.stringify(b)}; e.dispatchEvent(new Event("change")); })()`);
       case "waitText": return this.waitText(a, b, c);
       case "sleep": return sleep(a);
+      // The box scrolls neither sideways itself nor holds anything wider than it (the navigation column).
+      case "noScrollX": { const bad = await this.eval(`(() => { const e = document.querySelector(${q}); if (!e) return "missing"; if (e.scrollWidth > e.clientWidth + 0.5) return "scrolls sideways by " + (e.scrollWidth - e.clientWidth) + "px"; const r = e.getBoundingClientRect(); const out = [...e.querySelectorAll("*")].find((x) => { const b = x.getBoundingClientRect(); return b.width > 0 && (b.right > r.right + 0.5 || b.left < r.left - 0.5); }); return out ? (out.className || out.tagName) + " is wider than the box" : ""; })()`); if (bad) throw new Error(a + ": " + bad); return; }
       case "absent": if (await this.eval(`!!document.querySelector(${q})`)) throw new Error(a + " is on the page and must not be"); return;
       case "noText": if (await this.eval(`(document.querySelector(${q})?.textContent || "").includes(${JSON.stringify(b)})`)) throw new Error(`${a} shows ${JSON.stringify(b)} and must not`); return;
       // A headless page has no focused window, so that focus events are not sent: "focus" emulates a focused
@@ -296,9 +320,12 @@ class Page {
           const cs = getComputedStyle(a);
           if (a.closest(".sr-only")) return 0;
           if (cs.textOverflow === "ellipsis") return 999;
-          if (/hidden|clip/.test(cs.overflowX + " " + cs.overflowY)) {
+          // Each direction on its own: the navigation cuts sideways (nothing may be wider than it) and scrolls
+          // down, so a text below its fold is not cut.
+          const cutX = /hidden|clip/.test(cs.overflowX), cutY = /hidden|clip/.test(cs.overflowY);
+          if (cutX || cutY) {
             const b = a.getBoundingClientRect();
-            const d = Math.max(t.right - b.right, b.left - t.left, t.bottom - b.bottom, b.top - t.top);
+            const d = Math.max(cutX ? Math.max(t.right - b.right, b.left - t.left) : 0, cutY ? Math.max(t.bottom - b.bottom, b.top - t.top) : 0);
             if (d > EPS) return d;
           }
         }

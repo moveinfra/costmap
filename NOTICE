@@ -3,6 +3,8 @@ Copyright 2026 MoveInfra
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-It includes the server baskets of MoveInfra's EU Cloud Price Index (list prices of UpCloud, Hetzner, Scaleway and
-OVHcloud as published by those providers) and uses the euro foreign exchange reference rates of the European Central
+It includes the server baskets and, in internal/eucompare/index.json, a subset of MoveInfra's EU Cloud Price Index
+(list prices of UpCloud, Hetzner, Scaleway and OVHcloud as published by those providers, and the sizes of the AWS
+instance types; values unchanged): "EU Cloud Price Index by MoveInfra", https://moveinfra.eu/eu-cloud-prices/,
+licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). It uses the euro foreign exchange reference rates of the European Central
 Bank, which the ECB publishes for information purposes only.

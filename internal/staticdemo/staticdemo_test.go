@@ -104,6 +104,7 @@ func smallDemo() *fakeAPI {
 	for _, cur := range Currencies {
 		a["/api/view?currency="+cur] = `{"scan_time":"2026-11-30T09:00:00Z","totals":{"fx_rate":1.1,"fx_date":"2026-11-27"},"accounts":[{"id":"a:acct/1","children":[{"kind":"resource","resource":"arn:a:b/c"}]}]}`
 		a["/api/findings?currency="+cur] = `{"findings":[{"resource_id":"uuid-2"}]}`
+		a["/api/compare?currency="+cur] = `{"currency":"EUR","rows":[{"resource":"arn:a:b/c"}]}`
 		for i, id := range ids {
 			detail := `{"resource":{"id":"` + id + `"},"currency":"` + cur + `"}`
 			if i == 0 {
@@ -113,6 +114,7 @@ func smallDemo() *fakeAPI {
 			a["/api/history?id="+url.QueryEscape(id)+"&currency="+cur] = `{"account_id":"acct/1","points":[]}`
 		}
 		a["/api/history?account="+url.QueryEscape("acct/1")+"&currency="+cur] = `{"account_id":"acct/1","points":[]}`
+		a["/api/compare?account="+url.QueryEscape("acct/1")+"&currency="+cur] = `{"currency":"EUR","rows":[]}`
 	}
 	return &fakeAPI{answers: a}
 }
@@ -139,9 +141,9 @@ func TestWriteFollowsEveryReference(t *testing.T) {
 			t.Errorf("%s: %q, %v; want the answer of %s", file, b, err, target)
 		}
 	}
-	// The page, the state, the trees and findings, gaps, policy and exports, details and histories, the
+	// The page, the state, the trees, findings and comparisons, gaps, policy and exports, details and histories, the
 	// histories of the account, the index.
-	if n := 3 + 1 + 2*3 + 5 + 3*3*2 + 3 + 1; sum.Files != n {
+	if n := 3 + 1 + 3*3 + 5 + 3*3*2 + 3 + 3 + 1; sum.Files != n {
 		t.Errorf("%d files, want %d", sum.Files, n)
 	}
 	b, _ := os.ReadFile(filepath.Join(dir, "index.html"))
@@ -202,7 +204,7 @@ func TestWriteStoresExampleAnswers(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if n := 3 + 1 + 2*3 + 5 + 3*3*2 + 3 + 1 + 1; sum.Files != n {
+	if n := 3 + 1 + 3*3 + 5 + 3*3*2 + 3 + 3 + 1 + 1; sum.Files != n {
 		t.Errorf("%d files, want %d", sum.Files, n)
 	}
 	b, err := os.ReadFile(filepath.Join(dir, filepath.FromSlash(AdviceFile(Stem("uuid-2")))))

@@ -21,6 +21,7 @@ import (
 	"github.com/moveinfra/costmap/internal/advice"
 	"github.com/moveinfra/costmap/internal/config"
 	"github.com/moveinfra/costmap/internal/edition"
+	"github.com/moveinfra/costmap/internal/eucompare"
 	"github.com/moveinfra/costmap/internal/fx"
 	"github.com/moveinfra/costmap/internal/license"
 	"github.com/moveinfra/costmap/internal/model"
@@ -598,7 +599,31 @@ func (s *Server) getResource(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusNotFound, "not_found", "No such resource in the latest scans.")
 		return
 	}
-	writeJSON(w, http.StatusOK, d)
+	// The comparison of the resource with its nearest equivalents on the EU-owned clouds (Prices tab), in the
+	// currency of the detail. Nil for a resource that is not on AWS.
+	// For a resource that is already on an EU-owned cloud, the other EU-owned clouds (eucompare.OthersFor).
+	writeJSON(w, http.StatusOK, resourceView{Detail: d, EUCompare: eucompare.RowFor(scans, id, d.Currency, opt.Rates),
+		EUOthers: eucompare.OthersFor(scans, id, d.Currency, opt.Rates)})
+}
+
+// resourceView is the answer of GET /api/resource: view.Detail and the comparison of the resource with the EU-owned
+// clouds (eucompare.RowFor).
+type resourceView struct {
+	*view.Detail
+	EUCompare *eucompare.Row    `json:"eu_compare,omitempty"`
+	EUOthers  *eucompare.Others `json:"eu_others,omitempty"`
+}
+
+// getCompare answers with the AWS resources of the latest scans next to their nearest equivalents on the EU-owned
+// clouds, at the list prices of the index built into the binary (eucompare.Build); with ?account= those of one
+// account. It contacts nobody.
+func (s *Server) getCompare(w http.ResponseWriter, r *http.Request) {
+	scans := s.d.Store.LatestScans()
+	opt, ok := s.viewOptions(w, r, scans)
+	if !ok {
+		return
+	}
+	writeJSON(w, http.StatusOK, eucompare.Build(scans, eucompare.Options{Currency: opt.Currency, Rates: opt.Rates, Account: r.URL.Query().Get("account")}))
 }
 
 // historyView is the answer of GET /api/history: view.History with the account it is about.

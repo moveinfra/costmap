@@ -27,6 +27,7 @@ import (
 	"github.com/moveinfra/costmap/internal/awssetup"
 	"github.com/moveinfra/costmap/internal/config"
 	"github.com/moveinfra/costmap/internal/edition"
+	"github.com/moveinfra/costmap/internal/eucompare"
 	"github.com/moveinfra/costmap/internal/fake"
 	"github.com/moveinfra/costmap/internal/findings"
 	"github.com/moveinfra/costmap/internal/fx"
@@ -75,6 +76,10 @@ Usage:
                                   without --currency: the saved setting, else the accounts' own currency when
                                   they all share one, else EUR. native: each account in its own currency,
                                   and one total per currency when the accounts do not share one
+  costmap compare [--currency EUR|USD|native] [--format text|json|csv]
+                                  the AWS resources of the latest scans next to their nearest equivalents on
+                                  UpCloud, Hetzner, Scaleway and OVHcloud, at the list prices of the EU Cloud
+                                  Price Index built into CostMap (nothing is fetched)
   costmap json                    export the latest scans: the tree and the scans, as "Export JSON" of the page
   costmap csv | lines             export one row per cost line, as CSV or as JSON
   costmap advise [--no-redact] [--model ID] [--yes]     CostMap Pro: ask the AI advisor about the latest scans
@@ -138,6 +143,8 @@ func run(args []string, out, errw io.Writer) int {
 		return a.cmdFindings(args, out, errw)
 	case "json", "csv", "lines":
 		return a.cmdExport(cmd, args, out, errw)
+	case "compare":
+		return a.cmdCompare(args, out, errw)
 	case "advise":
 		return a.cmdAdvise(args, out, errw)
 	case "license", "licence":
@@ -1061,6 +1068,52 @@ func (a *app) cmdFindings(args []string, out, errw io.Writer) int {
 	fmt.Fprintln(out, "Savings are estimates at public list prices, before discounts, credits and taxes.")
 	fmt.Fprintln(out)
 	printChecked()
+	return exitOK
+}
+
+// cmdCompare prints the comparison of the AWS resources of the latest scans with their nearest equivalents on the
+// EU-owned clouds (eucompare), as text, JSON (the answer of GET /api/compare) or CSV. The prices are the copy of
+// the EU Cloud Price Index built into the binary: nothing is fetched but the exchange rate, as for every command.
+func (a *app) cmdCompare(args []string, out, errw io.Writer) int {
+	fs := flag.NewFlagSet("compare", flag.ContinueOnError)
+	fs.SetOutput(errw)
+	currency := fs.String("currency", "", "EUR, USD or native (default: the saved setting, else the currency of the AWS accounts when they share one, else EUR)")
+	format := fs.String("format", "text", "text, json or csv")
+	if err := fs.Parse(args); err != nil {
+		return exitUsage
+	}
+	if fs.NArg() > 0 {
+		return unexpected(errw, "compare", fs.Arg(0))
+	}
+	cur, ok := currencyFlag(*currency)
+	if !ok {
+		return badCurrency(errw, "compare", *currency)
+	}
+	f := strings.ToLower(strings.TrimSpace(*format))
+	if f != "text" && f != "json" && f != "csv" {
+		fmt.Fprintf(errw, "costmap compare: --format must be text, json or csv, not %q\n", *format)
+		return exitUsage
+	}
+	scans := a.st.LatestScans()
+	if len(scans) == 0 {
+		fmt.Fprintln(errw, "No scan yet. Run: costmap scan")
+		return exitFail
+	}
+	opt := a.viewOptions(scans, cur, "")
+	c := eucompare.Build(scans, eucompare.Options{Currency: opt.Currency, Rates: opt.Rates})
+	var err error
+	switch f {
+	case "json":
+		err = render.JSON(out, c)
+	case "csv":
+		err = render.CompareCSV(out, c)
+	default:
+		render.CompareText(out, c)
+	}
+	if err != nil {
+		fmt.Fprintln(errw, "costmap:", err)
+		return exitFail
+	}
 	return exitOK
 }
 

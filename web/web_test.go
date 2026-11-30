@@ -68,6 +68,7 @@ func TestFilesFollowTheContentPolicy(t *testing.T) {
 // linkTargets are the only addresses outside the page that app.js may name: links a person can follow. The AWS
 // console and the template of the AWS setup come from the server (POST /api/aws/setup/start), not from app.js.
 var linkTargets = []string{"https://moveinfra.eu/eu-cloud-prices/", "https://moveinfra.eu/", "https://moveinfra.eu/costmap/",
+	"https://moveinfra.eu/?ref=costmap#call",
 	// The page of the UpCloud Control Panel where API tokens are made ("Open the API tokens page").
 	"https://hub.upcloud.com/account/api-tokens"}
 
@@ -275,7 +276,7 @@ func TestDetailPageNeedsNoTree(t *testing.T) {
 		t.Fatal("app.js: the detail page is not found")
 	}
 	body := js[start : start+end]
-	for _, fn := range []string{"function costTab(", "function pricesTab(", "function conclusionOf(", "function lineSentence(", "function reportOf("} {
+	for _, fn := range []string{"function costTab(", "function costTotals(", "function pricesTab(", "function euRowOf(", "function conclusionOf(", "function lineSentence(", "function reportOf("} {
 		i := strings.Index(js, fn)
 		j := strings.Index(js[i:], "\n  }\n")
 		if i < 0 || j < 0 {
@@ -286,7 +287,7 @@ func TestDetailPageNeedsNoTree(t *testing.T) {
 	if strings.Contains(body, "S.tree") || strings.Contains(body, "findResource(") {
 		t.Error("app.js: the detail page reads the tree")
 	}
-	for _, want := range []string{"attachedToList(d)", "upToText(d)", "(d.line_units || [])[i]", "notPricedNotice(d)", "pricesView(d)", "conclusionOf(data)", "resourceTiles(data)"} {
+	for _, want := range []string{"attachedToList(d)", "upToText(d)", "(d.line_units || [])[i]", "notPricedNotice(d)", "pricesView(d)", "resourceTiles(data)", "euRowOf(d)"} {
 		if !strings.Contains(body, want) {
 			t.Errorf("app.js: the detail page does not use %s", want)
 		}

@@ -26,10 +26,13 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"sync"
 	"time"
 
+	"github.com/moveinfra/costmap/internal/eucompare"
+	"github.com/moveinfra/costmap/internal/fx"
 	"github.com/moveinfra/costmap/internal/model"
 	"github.com/moveinfra/costmap/internal/view"
 )
@@ -204,6 +207,7 @@ func (s *server) routes(web string) http.Handler {
 	mux.HandleFunc("GET /api/events", s.handleEvents)
 	mux.HandleFunc("GET /api/view", s.handleView)
 	mux.HandleFunc("GET /api/resource", s.handleResource)
+	mux.HandleFunc("GET /api/compare", s.handleCompare)
 	mux.HandleFunc("GET /api/history", s.handleHistory)
 	mux.HandleFunc("GET /api/findings", s.handleFindings)
 	mux.HandleFunc("GET /api/gaps", s.handleGaps)
@@ -827,13 +831,94 @@ func (s *server) handleResource(w http.ResponseWriter, r *http.Request) {
 		sendError(w, http.StatusInternalServerError, "failed", err.Error())
 		return
 	}
-	d, ok := all[r.URL.Query().Get("id")]
+	id := r.URL.Query().Get("id")
+	d, ok := all[id]
 	if !ok {
 		sendError(w, http.StatusNotFound, "not_found", "This resource is not in the latest scan.")
 		return
 	}
+	// The comparison with the EU clouds is computed by the real package from the resources of the fixtures, in the
+	// currency of the detail, as the real server adds it.
+	var shown struct {
+		Currency string `json:"currency"`
+	}
+	_ = json.Unmarshal(d, &shown)
+	scans, err := s.fixtureScans()
+	if err == nil && shown.Currency != "" {
+		var m map[string]json.RawMessage
+		if json.Unmarshal(d, &m) == nil {
+			if row := eucompare.RowFor(scans, id, shown.Currency, devRates); row != nil {
+				m["eu_compare"], _ = json.Marshal(row)
+			}
+			if o := eucompare.OthersFor(scans, id, shown.Currency, devRates); o != nil {
+				m["eu_others"], _ = json.Marshal(o)
+			}
+			sendJSON(w, http.StatusOK, m)
+			return
+		}
+	}
 	w.Header().Set("Content-Type", "application/json")
 	_, _ = w.Write(d)
+}
+
+// devRates is the exchange rate of the dev server's comparison: the rate of the fixtures.
+var devRates = fx.Rates{USDPerEUR: 1.0957, Date: "2026-11-27", Source: fx.SourceBuiltIn}
+
+// fixtureScans makes one scan per provider of the resources in the fixtures (their lines keep their own currency),
+// named like the accounts of the state fixture.
+func (s *server) fixtureScans() ([]*model.Scan, error) {
+	var all map[string]struct {
+		Resource model.Resource `json:"resource"`
+	}
+	if err := s.readFixture("resources_usd.json", &all); err != nil {
+		return nil, err
+	}
+	s.mu.Lock()
+	names, accts := map[string]string{}, map[string]string{}
+	for _, a := range s.st.Accounts {
+		if _, ok := names[a.Provider]; !ok {
+			names[a.Provider], accts[a.Provider] = a.Name, a.ID
+		}
+	}
+	s.mu.Unlock()
+	ids := make([]string, 0, len(all))
+	for id := range all {
+		ids = append(ids, id)
+	}
+	sort.Strings(ids)
+	byProv := map[string]*model.Scan{}
+	var out []*model.Scan
+	for _, id := range ids {
+		r := all[id].Resource
+		sc := byProv[r.Provider]
+		if sc == nil {
+			cur := "USD"
+			if r.Provider == "upcloud" {
+				cur = "EUR"
+			}
+			sc = &model.Scan{AccountID: accts[r.Provider], AccountName: names[r.Provider], Provider: r.Provider, Currency: cur}
+			byProv[r.Provider] = sc
+			out = append(out, sc)
+		}
+		sc.Resources = append(sc.Resources, r)
+	}
+	return out, nil
+}
+
+func (s *server) handleCompare(w http.ResponseWriter, r *http.Request) {
+	s.mu.Lock()
+	cur := currencyOf(r, s.st.Settings.Currency)
+	s.mu.Unlock()
+	if !s.scanned() {
+		sendJSON(w, http.StatusOK, eucompare.Build(nil, eucompare.Options{Currency: strings.ToUpper(cur), Rates: devRates}))
+		return
+	}
+	scans, err := s.fixtureScans()
+	if err != nil {
+		sendError(w, http.StatusInternalServerError, "failed", err.Error())
+		return
+	}
+	sendJSON(w, http.StatusOK, eucompare.Build(scans, eucompare.Options{Currency: strings.ToUpper(cur), Rates: devRates, Account: r.URL.Query().Get("account")}))
 }
 
 func (s *server) handleFindings(w http.ResponseWriter, r *http.Request) {

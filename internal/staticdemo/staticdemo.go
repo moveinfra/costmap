@@ -49,6 +49,7 @@ const (
 	ExportLines  = "data/export-lines.json"
 	viewPrefix   = "data/view."
 	findingsPref = "data/findings."
+	comparePref  = "data/compare."
 )
 
 // ViewFile is the answer of GET /api/view?currency=cur.
@@ -56,6 +57,14 @@ func ViewFile(cur string) string { return viewPrefix + cur + ".json" }
 
 // FindingsFile is the answer of GET /api/findings?currency=cur.
 func FindingsFile(cur string) string { return findingsPref + cur + ".json" }
+
+// CompareFile is the answer of GET /api/compare?currency=cur: the comparison with the EU-owned clouds.
+func CompareFile(cur string) string { return comparePref + cur + ".json" }
+
+// CompareAccountFile is the answer of GET /api/compare?account=<id>&currency=cur.
+func CompareAccountFile(stem, cur string) string {
+	return "data/compare-account/" + stem + "." + cur + ".json"
+}
 
 // ResourceFile is the answer of GET /api/resource?id=<id>&currency=cur, for the id whose stem is given.
 func ResourceFile(stem, cur string) string { return "data/resource/" + stem + "." + cur + ".json" }
@@ -135,10 +144,10 @@ type Summary struct {
 }
 
 // Write writes the bundle into dir, which must not exist or be empty. It asks the API for every answer the page
-// can ask for: the state, the tree, the findings in each currency, the gaps, the policy, the exports, and for every
-// resource the tree, the findings or a detail refers to, its detail and its history in each currency; for every
-// account, its history in each currency. Files are written readable by everyone (0644): they are meant to be
-// published.
+// can ask for: the state, the tree, the findings and the comparison with the EU-owned clouds in each currency, the
+// gaps, the policy, the exports, and for every resource the tree, the findings, the comparison or a detail refers
+// to, its detail and its history in each currency; for every account, its history in each currency. Files are
+// written readable by everyone (0644): they are meant to be published.
 func Write(ctx context.Context, dir string, opt Options) (Summary, error) {
 	if opt.Page == nil || opt.API == nil {
 		return Summary{}, errors.New("staticdemo: the page and the API are required")
@@ -215,6 +224,11 @@ func Write(ctx context.Context, dir string, opt Options) (Summary, error) {
 			return Summary{}, err
 		}
 		ids.collect(body, "resource_id")
+		body, err = w.answer("/api/compare?currency="+cur, CompareFile(cur))
+		if err != nil {
+			return Summary{}, err
+		}
+		ids.collect(body, "resource")
 	}
 	for _, f := range []struct{ target, file string }{
 		{"/api/gaps", GapsFile}, {"/api/policy", PolicyFile},
@@ -264,6 +278,9 @@ func Write(ctx context.Context, dir string, opt Options) (Summary, error) {
 		idx.Accounts[a.ID] = stem
 		for _, cur := range Currencies {
 			if _, err := w.answer("/api/history?account="+url.QueryEscape(a.ID)+"&currency="+cur, AccountHistoryFile(stem, cur)); err != nil {
+				return Summary{}, err
+			}
+			if _, err := w.answer("/api/compare?account="+url.QueryEscape(a.ID)+"&currency="+cur, CompareAccountFile(stem, cur)); err != nil {
 				return Summary{}, err
 			}
 		}

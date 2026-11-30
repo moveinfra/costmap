@@ -1,6 +1,6 @@
 # CostMap. Everything here runs offline, except "screens", which starts a headless Chrome against 127.0.0.1.
 
-.PHONY: build test race check demo screens
+.PHONY: build test race check demo screens eu-prices
 
 # -trimpath keeps the paths of the computer it is built on out of the binary.
 build:
@@ -28,3 +28,10 @@ demo: build
 # newer and Chrome or Chromium (set CHROME to its path when it is not in a usual place).
 screens:
 	node web/devserver/screens.mjs
+
+# Refreshes internal/eucompare/index.json, the copy of MoveInfra's EU Cloud Price Index that "On EU clouds" and
+# "costmap compare" use, from a local checkout of github.com/moveinfra/eu-cloud-prices (EU_PRICES). It reads that
+# one file and contacts nobody; review the diff and run the tests after it.
+EU_PRICES ?= ../eu-cloud-prices
+eu-prices:
+	go run internal/eucompare/gen.go -in $(EU_PRICES)/data/eu-cloud-prices.json -out internal/eucompare/index.json

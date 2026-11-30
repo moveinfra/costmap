@@ -523,6 +523,7 @@ func (s *Server) newRoutes() http.Handler {
 	mux.HandleFunc("GET /api/events", s.events)
 	mux.HandleFunc("GET /api/view", s.getView)
 	mux.HandleFunc("GET /api/resource", s.getResource)
+	mux.HandleFunc("GET /api/compare", s.getCompare)
 	mux.HandleFunc("GET /api/history", s.getHistory)
 	mux.HandleFunc("GET /api/findings", s.getFindings)
 	mux.HandleFunc("GET /api/gaps", s.getGaps)

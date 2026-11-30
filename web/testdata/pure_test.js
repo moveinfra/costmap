@@ -657,3 +657,109 @@ assert.equal(p.profilePreview("123456789012", "admin", "eu-central-1", "arn:aws:
 
 // The planned providers are named, never offered as a way to connect.
 assert.deepEqual(p.COMING_SOON, ["Google Cloud", "Microsoft Azure", "Hetzner", "Scaleway", "OVHcloud", "DigitalOcean"]);
+
+// One number per summary: whole units, "≈" when converted, "<€1" for less than one unit that is not zero.
+const whole = [
+  [{ micro: 2503490000, currency: "EUR" }, "€2,503"], [{ micro: 2503500000, currency: "USD" }, "$2,504"],
+  [{ micro: 2503490000, currency: "EUR", converted: true }, "≈ €2,503"], [{ micro: 400000, currency: "EUR", converted: true }, "<€1"],
+  [{ micro: 0, currency: "EUR" }, "€0"], [{ micro: 8100000, currency: "CHF" }, "8 CHF"], [null, "—"],
+];
+for (const [m, want] of whole) assert.equal(p.fmtWhole(m), want, `fmtWhole(${JSON.stringify(m)})`);
+const eurT = { micro: 2503000000, currency: "EUR", converted: true };
+assert.deepEqual(p.summaryTotal([{ micro: 1, currency: "USD" }], eurT), { micro: 1, currency: "USD" }, "one total: that total");
+assert.deepEqual(p.summaryTotal([{ micro: 8100000, currency: "EUR" }, { micro: 2903030000, currency: "USD" }], { micro: 2503000000, currency: "EUR" }),
+  { micro: 2503000000, currency: "EUR", converted: true }, "several currencies: the total in EUR, marked as converted");
+assert.equal(p.summaryTotal([{ micro: 1, currency: "EUR" }, { micro: 1, currency: "USD" }], null), null, "no EUR total yet: no single number");
+assert.equal(p.summaryDetail([{ micro: 8100000, currency: "EUR" }, { micro: 2903030000, currency: "USD" }], [{ micro: 25000000, currency: "USD" }], true),
+  "at least €8.10 + $2,903.03 per month, + up to $25.00 upper bound, not in the total");
+
+// The comparison with the EU clouds: what the server sent, never added up here.
+const M = (micro, currency, converted) => ({ micro, currency: currency || "EUR", converted: !!converted });
+const cmp = {
+  currency: "EUR", aws: M(2649470000), aws_compared: M(2379960000), share: 0.898, resources: 64, compared: 41, at_least: true,
+  providers: [
+    { id: "upcloud", name: "UpCloud", location: "Frankfurt", low: M(1647010000), high: M(1767010000), diff_pct_low: -30.8, diff_pct_high: -25.8 },
+    { id: "hetzner", name: "Hetzner", location: "Falkenstein", low: M(968990000), high: M(968990000), diff_pct_low: -59.3, diff_pct_high: -59.3 },
+  ],
+  call: { url: "https://moveinfra.eu/?ref=costmap#call", text: "Book a free call about the move", sub: "opens moveinfra.eu" },
+};
+const cv = p.compareView(cmp);
+assert.equal(cv.rows.length, 3);
+assert.equal(cv.rows[0].label, "AWS");
+assert.equal(cv.max, 2379960000);
+assert.equal(cv.rows[1].pct, "−31% to −26%");
+assert.equal(cv.rows[2].pct, "−59%");
+assert.equal(cv.coverage, "Compared 41 of 64 AWS resources, 90% of the AWS run rate of at least €2,649.47 per month.");
+assert.equal(p.compareView(null).empty, true);
+assert.equal(p.compareView({ aws: M(1), providers: [] }).empty, true, "nothing compared: no bars");
+assert.equal(p.rangeText(M(1647010000), M(1767010000)), "€1,647.01–€1,767.01");
+assert.equal(p.rangeText(M(1647010000), M(1767010000), true), "€1,647–€1,767");
+assert.equal(p.rangeText(M(968990000, "USD", true), M(968990000, "USD", true)), "≈ $968.99");
+assert.equal(p.rangeText(M(1e9, "USD", true), M(2e9, "USD", true)), "≈ $1,000.00–$2,000.00", "one ≈ for a range");
+assert.equal(p.rangeText(null, null), "—");
+assert.equal(p.pctWords(4.4, 4.4), "+4%");
+assert.equal(p.pctWords(0.2, 0.2), "±0%");
+assert.equal(p.pctWords(undefined, undefined), "");
+const cells = p.compareCells(cmp, { cells: [{ provider: "hetzner", low: M(5), high: M(5), match: "CX23" }, { provider: "upcloud", low: M(9), high: M(12), match: "DEV" }] });
+assert.equal(cells.cells[0].provider.id, "upcloud", "cells follow the order of the providers");
+assert.equal(cells.cells[0].cell.match, "DEV");
+assert.equal(cells.best, 1, "the lowest is marked");
+assert.equal(p.compareCells(cmp, { cells: [{ provider: "hetzner", high: M(5) }, { provider: "upcloud", high: M(5) }] }).best, -1, "a tie marks none");
+assert.equal(p.CALL_URL, "https://moveinfra.eu/?ref=costmap#call");
+
+// The resource: Prices also when only the comparison with the EU clouds has something; it replaces the basket rows.
+const euRow = { compared: M(9520000), what: "100 GB gp3", cheapest: 0, cells: [{ provider: "hetzner", name: "Hetzner", plan: "Volumes", location: "Falkenstein", low: M(4400000), high: M(4400000), match: "Volumes, 100 GB", diff_low: M(-5120000), diff_pct_low: -53.8 }] };
+assert.equal(p.euRowOf({ eu_compare: { reason: "No equivalent" } }), null);
+assert.equal(p.euRowOf({ eu_compare: euRow }), euRow);
+assert.deepEqual(p.tabsFor({ resource: {}, eu_compare: euRow }, false), ["cost", "time", "prices", "ai"]);
+assert.deepEqual(p.tabsFor({ resource: {}, eu_compare: { reason: "Public IPv4 address: the index has no price for it" } }, false), ["cost", "time", "ai"]);
+const withBasket = { currency: "USD", eu_compare: euRow, alternatives: [
+  { label: "m5.large", group: "region", current: true, shown: M(1e6, "USD") }, { label: "Hetzner CCX13", type: "CCX13", group: "eu-cloud", shown: M(2e6, "USD") }] };
+const pvb = p.pricesView(withBasket);
+assert.equal(pvb.compare, euRow);
+assert.deepEqual(pvb.groups.map((g) => g.key), ["region", "eu"], "the nearest basket rows give way to the comparison, in the same table");
+const euRows = pvb.groups[1].rows;
+assert.equal(euRows[0].label, "Hetzner Volumes");
+// Without options near the resource, the compared AWS amount is the "now" row.
+const pvd = p.pricesView({ currency: "USD", resource: { type: "gp3", region: "eu-central-1" }, eu_compare: euRow });
+assert.deepEqual(pvd.groups.map((g) => g.key), ["now", "eu"]);
+assert.equal(pvd.current.shown, euRow.compared);
+const rangeAlt = { diff: M(-1e6), diff_high: M(1e6), diff_pct: -10, diff_pct_high: 10 };
+assert.equal(p.diffText(rangeAlt), "−10% to +10%", "a range differs as a range");
+assert.equal(p.pricesView({ alternatives: withBasket.alternatives }).groups.length, 2);
+
+// The static demo reads the comparison from its own file.
+assert.equal(p.staticFile("/api/compare?currency=EUR", {}), "data/compare.EUR.json");
+assert.equal(p.staticFile("/api/compare?currency=GBP", {}), "");
+assert.equal(p.parseRoute("#/compare").page, "compare");
+assert.equal(p.href("compare"), "#/compare");
+
+// The green "from ... on EU clouds": the cheapest provider of a resource, or of a comparison with its coverage.
+const ef = p.euFromOf(euRow);
+assert.equal(ef.from, euRow.cells[0].low);
+assert.equal(ef.best.name, "Hetzner");
+assert.equal(ef.coverage, "");
+const efAll = p.euFromOf(Object.assign({ cheapest: 1 }, cmp));
+assert.equal(efAll.best.name, "Hetzner");
+assert.equal(efAll.from.micro, 968990000);
+assert.equal(efAll.coverage, "for 90% of the cost");
+assert.equal(p.euFromOf({ reason: "x" }), null);
+assert.equal(p.euFromOf({ aws_compared: M(1), providers: [], cheapest: -1 }), null);
+assert.equal(p.staticFile("/api/compare?account=demo-aws&currency=USD", { accounts: { "demo-aws": "0123456789abcdef" } }), "data/compare-account/0123456789abcdef.USD.json");
+assert.equal(p.staticFile("/api/compare?account=nope&currency=USD", { accounts: {} }), "");
+
+// An UpCloud resource: the other EU clouds as plain rows, UpCloud's index price as a reference row; nothing green.
+const oth = { compared: M(8100000), what: "1xCPU-1GB: 1 vCPU, 1 GiB", type: "1xCPU-1GB", cheapest: -1,
+  cells: [{ provider: "hetzner", name: "Hetzner", plan: "CCX13", location: "Falkenstein", low: M(12490000), high: M(12490000), diff_low: M(4390000), diff_pct_low: 54.2 }],
+  reference: { provider: "upcloud", name: "UpCloud", plan: "1xCPU-1GB", location: "Frankfurt", low: M(8300000), high: M(8300000), diff_low: M(200000), diff_pct_low: 2.5 } };
+assert.equal(p.euOthersOf({ eu_others: oth }), oth);
+assert.equal(p.euOthersOf({ eu_others: { compared: M(1), cells: [] } }), null);
+assert.deepEqual(p.othersOptions(oth).map((o) => o.label), ["UpCloud 1xCPU-1GB", "Hetzner CCX13"]);
+const upd = { currency: "EUR", resource: { provider: "upcloud", type: "1xCPU-1GB" }, eu_others: oth,
+  alternatives: [{ label: "1xCPU-1GB", group: "region", current: true, shown: M(8100000) }, { label: "Hetzner CCX13", type: "CCX13", group: "eu-cloud", shown: M(12490000) }] };
+const pvu = p.pricesView(upd);
+assert.deepEqual(pvu.groups.map((g) => g.key), ["region", "others"], "the basket rows give way to the plain group");
+assert.equal(pvu.compare, null);
+assert.deepEqual(p.tabsFor({ resource: {}, eu_others: oth }, false), ["cost", "time", "prices", "ai"]);
+assert.equal(p.euFromOf(p.euRowOf(upd)), null, "no green line for an UpCloud resource");
+assert.deepEqual(p.pricesView({ currency: "EUR", resource: { type: "maxiops" }, eu_others: oth }).groups.map((g) => g.key), ["now", "others"]);

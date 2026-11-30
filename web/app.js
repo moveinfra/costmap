@@ -451,7 +451,7 @@
   //   #/list?kind=&cat=&zone= resources of all accounts      #/a/ID/list?kind=...  resources of one account
   //   #/findings #/notpriced #/notscanned                    #/a/ID/findings, /notpriced, /notscanned, /unseen, /scan
   //   #/r/RESOURCE-ID         one resource                   #/add, #/add/aws, #/add/upcloud, #/add/demo
-  //   #/scan #/advisor #/settings
+  //   #/scan #/advisor #/settings #/compare (the AWS resources on EU clouds)
   // The addresses of the earlier page (#/costs?r=ID, #/costs, #/connect) still lead to the same things.
   function parseRoute(hash) {
     var raw = String(hash || "").replace(/^#\/?/, "");
@@ -488,7 +488,7 @@
         if (params.r) { r.page = "resource"; r.id = params.r; }
         return r;
       case "connect": r.page = "add"; return r;
-      case "list": case "findings": case "notpriced": case "notscanned": case "scan": case "advisor": case "settings":
+      case "list": case "findings": case "notpriced": case "notscanned": case "scan": case "advisor": case "settings": case "compare":
         r.page = parts[0];
         return r;
     }
@@ -500,7 +500,7 @@
     var base = page === "resource" ? "#/r/" + encodeURIComponent(acct || "")
       : page === "add" ? "#/add" + (acct ? "/" + acct : "")
       : page === "scan" && !acct ? "#/scan"
-      : page === "advisor" || page === "settings" ? "#/" + page
+      : page === "advisor" || page === "settings" || page === "compare" ? "#/" + page
       : acct ? "#/a/" + encodeURIComponent(acct) + (page && page !== "overview" ? "/" + page : "")
       : "#/" + (page && page !== "overview" ? page : "");
     var q = Object.keys(params || {}).filter(function (k) { return params[k] !== "" && params[k] != null; })
@@ -843,7 +843,7 @@
     var r = (d && d.resource) || {};
     var out = ["cost", "time"];
     if (hasUsage(r.usage)) out.push("usage");
-    if (d && d.alternatives && d.alternatives.length) out.push("prices");
+    if ((d && d.alternatives && d.alternatives.length) || euRowOf(d) || euOthersOf(d)) out.push("prices");
     if (r.findings && r.findings.length) out.push("findings");
     out.push("ai");
     return out;
@@ -879,19 +879,179 @@
     return out.join(" ");
   }
 
+
+  /* ------------------------------------------------------------------ summaries and the comparison with EU clouds (pure) */
+
+  // fmtWhole formats the one number of a summary without cents: "€2,503", "≈ €2,503", "<€1" for an amount under one
+  // unit that is not zero. The exact amount stays in the title and under "How this is calculated".
+  function fmtWhole(money) {
+    if (!money || typeof money.micro !== "number" || !isFinite(money.micro)) return "—";
+    var abs = Math.abs(money.micro), sym = SYMBOL[money.currency];
+    var wrap = function (t) { return sym ? sym + t : money.currency ? t + NB + money.currency : t; };
+    if (abs > 0 && abs < 500000) return "<" + wrap("1");
+    var units = Math.round(abs / 1e6);
+    return (approx(money) ? "≈" + NB : "") + (money.micro < 0 && units > 0 ? "-" : "") + wrap(groupThousands(String(units)));
+  }
+
+  // summaryTotal is the one number of a summary: the single total, or, when the accounts are shown in their own
+  // currencies and do not share one, the total of the same accounts in EUR (eur, converted by the server at the ECB
+  // rate), marked as converted. null when there is neither.
+  function summaryTotal(parts, eur) {
+    if (parts && parts.length === 1) return parts[0];
+    if (parts && parts.length > 1 && eur && typeof eur.micro === "number") return { micro: eur.micro, currency: eur.currency, converted: true };
+    return null;
+  }
+
+  // summaryDetail is the whole statement behind the one number, for its title and its details: "at least €8.10 +
+  // $2,903.03 per month, + up to $25.00 upper bound, not in the total".
+  function summaryDetail(parts, upTo, atLeast) {
+    var out = (atLeast ? "at least " : "") + (parts && parts.length ? fmtMoneyList(parts) : "—") + " per month";
+    if (upTo && upTo.length) out += ", + up to " + fmtMoneyList(upTo) + " " + UPPER_NOTE;
+    return out;
+  }
+
+  // euRowOf is the comparison of a resource with the EU clouds (eu_compare of GET /api/resource) when it was
+  // compared; null otherwise.
+  function euRowOf(d) {
+    var r = d && d.eu_compare;
+    return r && r.compared && r.cells && r.cells.length ? r : null;
+  }
+
+  // rangeText is an estimate that may be a range: "€968.99" or "€1,647.01–€1,767.01" ("≈" once, in front).
+  function rangeText(lo, hi, whole) {
+    if (!lo) return "—";
+    var f = whole ? fmtWhole : fmtMoney;
+    if (!hi || hi.micro === lo.micro) return f(lo);
+    var h2 = { micro: hi.micro, currency: hi.currency, converted: false };
+    var l2 = { micro: lo.micro, currency: lo.currency, converted: false };
+    var text = f(l2) + "–" + f(h2);
+    return (approx(lo) || approx(hi) ? "≈" + NB : "") + text;
+  }
+
+  // pctWords is a difference in percent as the server computed it: "−59%", "−31% to −26%", "+4%".
+  function pctWords(lo, hi) {
+    var one = function (v) { var r = Math.round(v); return r < 0 ? "−" + (-r) + "%" : r > 0 ? "+" + r + "%" : "±0%"; };
+    if (typeof lo !== "number" || !isFinite(lo)) return "";
+    if (typeof hi !== "number" || !isFinite(hi) || Math.round(lo) === Math.round(hi)) return one(lo);
+    return one(lo) + " to " + one(hi);
+  }
+
+  // compareView gives the summary of GET /api/compare: one bar for the compared part of AWS and one per EU
+  // provider (low and high: a range where rough estimates went in), the largest amount for the scale, and the
+  // coverage line. Every amount and percentage is one the server sent.
+  function compareView(c) {
+    if (!c || !c.aws_compared) return { rows: [], max: 0, coverage: "", empty: true };
+    var rows = [{ id: "aws", label: "AWS", sub: "the compared part", low: c.aws_compared, high: c.aws_compared, pct: "" }];
+    (c.providers || []).forEach(function (p) {
+      rows.push({ id: p.id, label: p.name, sub: p.location || "", low: p.low, high: p.high, pct: pctWords(p.diff_pct_low, p.diff_pct_high) });
+    });
+    var max = 0;
+    rows.forEach(function (r) { [r.low, r.high].forEach(function (m) { if (m && m.micro > max) max = m.micro; }); });
+    var share = Math.round((c.share || 0) * 100);
+    var coverage = "Compared " + fmtNumber(c.compared || 0, 0) + " of " + plural(c.resources || 0, "AWS resource", "AWS resources") +
+      ", " + share + "% of the AWS run rate of " + (c.at_least ? "at least " : "") + fmtMoney(c.aws) + " per month.";
+    return { rows: rows, max: max, coverage: coverage, empty: false };
+  }
+
+  // euFromOf is the green "from ≈ €X on EU clouds" of a header: the lowest EU estimate (the low end of the
+  // cheapest provider) and the four providers, from a row of the comparison (one resource) or a whole comparison
+  // (an account, all accounts; then with its coverage). null when nothing was compared.
+  function euFromOf(x) {
+    if (!x) return null;
+    var items, best, share = null;
+    if (x.cells) {
+      if (!x.compared || !x.cells.length || !(x.cheapest >= 0)) return null;
+      items = x.cells.map(function (c) { return { name: c.name || c.provider, plan: c.plan || "", low: c.low, high: c.high }; });
+      best = items[x.cheapest];
+    } else {
+      if (!x.aws_compared || !x.providers || !(x.cheapest >= 0)) return null;
+      items = x.providers.map(function (p) { return { name: p.name, plan: "", low: p.low, high: p.high }; });
+      best = items[x.cheapest];
+      share = Math.round((x.share || 0) * 100);
+    }
+    if (!best || !best.low) return null;
+    return { from: best.low, best: best, items: items, coverage: share === null ? "" : "for " + share + "% of the cost", call: x.call || null };
+  }
+
+  // compareCells gives the cells of one row of the comparison table in the order of the providers, and which of
+  // them is the lowest (by its high end; none when they tie).
+  function compareCells(c, row) {
+    var by = {};
+    ((row && row.cells) || []).forEach(function (x) { by[x.provider] = x; });
+    var cells = ((c && c.providers) || []).map(function (p) { return { provider: p, cell: by[p.id] || null }; });
+    var best = -1, min = Infinity, tie = false;
+    cells.forEach(function (x, i) {
+      if (!x.cell || !x.cell.high) return;
+      var v = x.cell.high.micro;
+      if (v < min) { min = v; best = i; tie = false; } else if (v === min) tie = true;
+    });
+    return { cells: cells, best: tie ? -1 : best };
+  }
+
   // PRICE_GROUPS names the groups of the Prices tab, in their order.
-  var PRICE_GROUPS = [["region", "Same type, other regions"], ["size", "Other sizes"], ["family", "Other families"], ["eu-cloud", "EU clouds, nearest size"]];
+  var PRICE_GROUPS = [["now", "Now"], ["region", "Same type, other regions"], ["size", "Other sizes"], ["family", "Other families"], ["eu", "EU-owned clouds"], ["others", "Other EU clouds"], ["eu-cloud", "EU-owned clouds, nearest size"]];
+
+  // euOptions turns the comparison of a resource with the EU clouds (eu_compare) into rows of the Prices tab: one
+  // per provider, with its plan, size, location, price (a range for a rough estimate) and its difference to the
+  // compared AWS amount, all as the server sent them.
+  function euOptions(row, group) {
+    return (row.cells || []).map(function (x) {
+      return { label: (x.name || x.provider) + " " + (x.plan || ""), type: x.plan || "", provider: x.provider, vcpu: x.vcpu || 0, memory_gib: x.memory_gib || 0,
+        region: x.location || "", shown: x.low, high: x.high, diff: x.diff_low, diff_high: x.diff_high, diff_pct: x.diff_pct_low, diff_pct_high: x.diff_pct_high,
+        group: group || "eu", match: x.match, rough: !!row.rough };
+    });
+  }
+
+  // euOthersOf is the comparison of a resource on an EU-owned cloud (UpCloud) with the other EU-owned clouds
+  // (eu_others of GET /api/resource); null without one.
+  function euOthersOf(d) {
+    var r = d && d.eu_others;
+    return r && r.compared && r.cells && r.cells.length ? r : null;
+  }
+
+  // othersOptions are the rows of the group "Other EU clouds": UpCloud's own list price in the index when it differs
+  // from the scanned one, then the other providers. Plain rows: no highlight, nothing to choose.
+  function othersOptions(o) {
+    var out = [];
+    if (o.reference) {
+      var x = o.reference;
+      out.push({ label: (x.name || "UpCloud") + " " + (x.plan || ""), type: x.plan || "", provider: x.provider, vcpu: x.vcpu || 0, memory_gib: x.memory_gib || 0,
+        region: x.location || "", shown: x.low, diff: x.diff_low, diff_pct: x.diff_pct_low, group: "others", match: x.match, note: "list price in the index" });
+    }
+    return out.concat(euOptions(o, "others"));
+  }
 
   // pricesView gives the Prices tab its rows: the options the server sent (alternatives of GET /api/resource),
   // grouped, the current one first in its group, each with its amount and its difference to now as the server
   // computed them (shown, diff, diff_pct). max is the largest amount, for the bars; amounts in another currency
   // than the current one are not compared.
   function pricesView(d) {
-    var alts = (d && d.alternatives) || [];
+    var eu = euRowOf(d);
+    var others = eu ? null : euOthersOf(d);
+    // With a comparison of the resource with the EU clouds (eu_compare), that comparison stands for the EU clouds;
+    // the nearest basket rows of the alternatives are not shown a second time.
+    var alts = ((d && d.alternatives) || []).filter(function (a) { return !(eu || others) || a.group !== "eu-cloud"; });
+    if (others) {
+      if (!alts.some(function (a) { return a.current; })) {
+        var ro = (d && d.resource) || {};
+        var rf = others.reference || {};
+        alts = [{ label: others.type || ro.type || ro.kind_label || "Now", type: others.type || "", group: "now", current: true, shown: others.compared, region: ro.zone || ro.region || "",
+          vcpu: rf.vcpu || 0, memory_gib: rf.memory_gib || 0, note: others.what }].concat(alts);
+      }
+      alts = alts.concat(othersOptions(others));
+    }
+    if (eu) {
+      // Without options near the resource, the compared AWS amount is the "now" row the EU options stand against.
+      if (!alts.some(function (a) { return a.current; })) {
+        var r = (d && d.resource) || {};
+        alts = [{ label: eu.type || r.type || r.kind_label || "Now", type: eu.type || "", group: "now", current: true, shown: eu.compared, region: r.region || "", note: eu.what }].concat(alts);
+      }
+      alts = alts.concat(euOptions(eu));
+    }
     var current = alts.filter(function (a) { return a.current; })[0] || null;
     var cur = current && current.shown ? current.shown.currency : (d && d.currency) || "";
     var max = 0;
-    alts.forEach(function (a) { if (a.shown && a.shown.currency === cur && a.shown.micro > max) max = a.shown.micro; });
+    alts.forEach(function (a) { [a.shown, a.high].forEach(function (m) { if (m && m.currency === cur && m.micro > max) max = m.micro; }); });
     var groups = [];
     PRICE_GROUPS.forEach(function (g) {
       var rows = alts.filter(function (a) { return (a.group || "region") === g[0]; });
@@ -902,14 +1062,15 @@
     PRICE_GROUPS.forEach(function (g) { known[g[0]] = 1; });
     var rest = alts.filter(function (a) { return !known[a.group || "region"]; });
     if (rest.length) groups.push({ key: "other", label: "Other options", rows: rest });
-    var eu = alts.filter(function (a) { return a.group === "eu-cloud"; })[0] || null;
-    return { groups: groups, current: current, max: max, currency: cur, eu: eu };
+    var basket = alts.filter(function (a) { return a.group === "eu-cloud"; })[0] || null;
+    return { groups: groups, current: current, max: max, currency: cur, eu: basket, compare: eu, others: others };
   }
 
   // diffText words the difference of an option to what the resource runs on now: "now" for the current one,
   // "-$12.40 (-15%)" or "+$3.00 (+4.2%)", "same" for no difference, a dash when the server could not compare.
   function diffText(a) {
     if (a && a.current) return "now";
+    if (a && a.diff_high && a.diff && a.diff_high.micro !== a.diff.micro && typeof a.diff_pct === "number") return pctWords(a.diff_pct, a.diff_pct_high);
     if (!a || !a.diff || typeof a.diff.micro !== "number") return "—";
     if (a.diff.micro === 0) return "same";
     var sign = a.diff.micro < 0 ? "−" : "+";
@@ -1111,6 +1272,10 @@
   var EARLY_ACCESS_HREF = "/costmap/#install";
   var OPEN_EDITION = "open";
   var PRO_URL = "https://moveinfra.eu/costmap/";
+  // The call to action of the comparison with the EU clouds (eucompare.CallURL): a plain link, nothing is sent.
+  var CALL_URL = "https://moveinfra.eu/?ref=costmap#call";
+  var CALL_TEXT = "Book a free call about the move";
+  var CALL_SUB = "opens moveinfra.eu";
   var PRO_TEXT = "Available in CostMap Pro (the official build)";
   var STATIC_EXPORTS = { csv: "data/export.csv", json: "data/export.json", "lines-json": "data/export-lines.json" };
 
@@ -1150,6 +1315,10 @@
       case "/api/export": return ownValue(STATIC_EXPORTS, ownValue(params, "format") || "csv");
       case "/api/view": return curOK && !ownValue(params, "account") ? "data/view." + cur + ".json" : "";
       case "/api/findings": return curOK ? "data/findings." + cur + ".json" : "";
+      case "/api/compare":
+        if (!curOK) return "";
+        if (ownValue(params, "account")) { id = stem(ix.accounts, params.account); return id ? "data/compare-account/" + id + "." + cur + ".json" : ""; }
+        return "data/compare." + cur + ".json";
       case "/api/resource":
         id = stem(ix.resources, ownValue(params, "id"));
         return curOK && id ? "data/resource/" + id + "." + cur + ".json" : "";
@@ -1198,7 +1367,8 @@
     accountNode: accountNode, kindKey: kindKey, categoryKey: categoryKey, categoriesOf: categoriesOf, navCounts: navCounts, freeRow: freeRow,
     listRows: listRows, sortRows: sortRows, topBy: topBy, resourceRows: resourceRows, compositionOf: compositionOf, historyView: historyView,
     hoursFor: hoursFor, niceScale: niceScale, fmtAxis: fmtAxis, fmtDay: fmtDay, reportOf: reportOf, reportText: reportText, lineSentence: lineSentence,
-    TABS: TABS, hasUsage: hasUsage, tabsFor: tabsFor, pickTab: pickTab, conclusionOf: conclusionOf, pricesView: pricesView, diffText: diffText, memText: memText,
+    TABS: TABS, fmtWhole: fmtWhole, summaryTotal: summaryTotal, summaryDetail: summaryDetail, euRowOf: euRowOf, rangeText: rangeText,
+    pctWords: pctWords, compareView: compareView, euOptions: euOptions, euFromOf: euFromOf, euOthersOf: euOthersOf, othersOptions: othersOptions, compareCells: compareCells, CALL_URL: CALL_URL, hasUsage: hasUsage, tabsFor: tabsFor, pickTab: pickTab, conclusionOf: conclusionOf, pricesView: pricesView, diffText: diffText, memText: memText,
     DONUT_MAX: DONUT_MAX, CATEGORY_SLOT: CATEGORY_SLOT, foldParts: foldParts, donutShares: donutShares, donutArcs: donutArcs, arcPath: arcPath,
     UPCLOUD_TOKENS_URL: UPCLOUD_TOKENS_URL, UPCLOUD_ADVICE: UPCLOUD_ADVICE, setupPhase: setupPhase, stackLine: stackLine, COMING_SOON: COMING_SOON, profilePreview: profilePreview
   };
@@ -1271,6 +1441,9 @@
     route: parseRoute(""), routeKey: "",
     findings: { data: null, err: null, loading: false },
     gaps: { data: null, err: null, loading: false },
+    compare: { data: null, err: null, loading: false, seq: 0 }, // GET /api/compare: the AWS resources on EU clouds
+    compareAcct: {},   // account id -> {data, err, loading} of GET /api/compare?account=
+    eurTotals: null,   // totals of the view in EUR, for the one number of a summary when the accounts do not share a currency
     detail: { id: "", data: null, err: null, hist: null, histErr: null, seq: 0 },
     ai: { id: "" },    // the AI review of the open resource: preview, answer, stored example
     hist: {},          // account id -> {data, err, loading} of the account history (overview)
@@ -1410,6 +1583,7 @@
     return api("GET", "/api/view?currency=" + encodeURIComponent(currencyParam(S.currency))).then(function (tree) {
       if (seq !== S.treeSeq) return;
       S.tree = tree || { currency: S.currency, totals: {}, accounts: [] };
+      loadEurTotals(S.tree);
     }, function (err) {
       if (seq !== S.treeSeq) return;
       S.treeErr = err;
@@ -1419,6 +1593,49 @@
       renderChrome();
       if (S.route.page !== "resource" && S.route.page !== "add") renderPage();
     });
+  }
+
+  // loadCompare reads the comparison of the AWS resources with the EU clouds, for the overview of all accounts and
+  // its own page. A late answer of an earlier currency is dropped.
+  function loadCompare() {
+    var seq = ++S.compare.seq;
+    S.compare.loading = true;
+    S.compare.err = null;
+    return api("GET", "/api/compare?currency=" + encodeURIComponent(currencyParam(S.currency))).then(function (d) {
+      if (seq !== S.compare.seq) return;
+      S.compare.data = d || null;
+    }, function (err) { if (seq === S.compare.seq) S.compare.err = err; }).then(function () {
+      if (seq !== S.compare.seq) return;
+      S.compare.loading = false;
+      if (S.route.page === "compare" || (S.route.page === "overview" && !scopeAccount())) renderPage();
+    });
+  }
+
+  // loadCompareAccount reads the comparison of one account, for the header of its overview.
+  function loadCompareAccount(id) {
+    var e = S.compareAcct[id] = S.compareAcct[id] || {};
+    if (e.loading || e.data || e.err) return;
+    e.loading = true;
+    var cur = S.currency;
+    api("GET", "/api/compare?account=" + encodeURIComponent(id) + "&currency=" + encodeURIComponent(currencyParam(cur))).then(function (d) { e.data = d; }, function (err) { e.err = err; }).then(function () {
+      e.loading = false;
+      if (cur === S.currency && S.route.page === "overview" && scopeAccount() === id) renderPage();
+    });
+  }
+
+  // loadEurTotals reads the totals of the view in EUR when the accounts are shown in their own currencies and do
+  // not share one: the one number of a summary is then that total, converted by the server and marked "≈". The
+  // amounts per currency stay where they were, under "How this is calculated".
+  function loadEurTotals(tree) {
+    S.eurTotals = null;
+    if (!tree || !mixedCurrencies(tree)) return Promise.resolve();
+    var seq = S.treeSeq;
+    return api("GET", "/api/view?currency=EUR").then(function (t) {
+      if (seq !== S.treeSeq) return;
+      S.eurTotals = (t && t.totals) || null;
+      renderChrome();
+      if (S.route.page === "overview") renderPage();
+    }, function () { /* the summary then shows the amounts per currency */ });
   }
 
   function loadFindings() {
@@ -1454,8 +1671,9 @@
 
   function refreshAll() {
     return loadState().then(function () {
-      S.findings.data = null; S.gaps.data = null; S.hist = {};
+      S.findings.data = null; S.gaps.data = null; S.hist = {}; S.compare.data = null; S.compareAcct = {};
       var jobs = [loadTree()];
+      if (S.route.page === "compare" || (S.route.page === "overview" && !scopeAccount())) jobs.push(loadCompare());
       if (S.route.page === "findings") jobs.push(loadFindings());
       if (S.route.page === "notscanned") jobs.push(loadGaps());
       if (S.route.page === "resource") openDetail(S.route.id, true);
@@ -1543,10 +1761,12 @@
     return h("li", null, a);
   }
 
-  // kindAmount is the amount a kind shows in the navigation: its estimate, or "up to X" when it has nothing else.
+  // kindAmount is the one number a kind shows in the navigation: its estimate per month in whole units ("€885"), or
+  // "up to €91" when it has nothing else. Upper bounds, cents and the "≈" of a converted amount stay on the list page.
   function kindAmount(k) {
-    if (k.monthly) return fmtMoney(k.monthly) + (k.up_to ? " + up to " + fmtMoney(k.up_to) : "");
-    if (k.up_to) return "up to " + fmtMoney(k.up_to);
+    var plain = function (m) { return fmtWhole(m).replace(/^≈\u00a0/, ""); };
+    if (k.monthly) return plain(k.monthly);
+    if (k.up_to) return "up to " + plain(k.up_to);
     return "";
   }
 
@@ -1564,6 +1784,19 @@
     return h("section", { class: "nav-group" }, head, ul);
   }
 
+  // sidePill is the one number at the head of the navigation: the estimate per month in whole units, "≥" when it is
+  // a lower bound, "≈" when it was converted. The whole statement (cents, each currency, upper bounds) is its title.
+  function sidePill(parts, eur, upTo, atLeast) {
+    var m = summaryTotal(parts, eur);
+    var detail = "Estimate: " + summaryDetail(parts, upTo, atLeast);
+    // "≥" says both that the amount is a lower bound and that it is not exact; a converted lower bound does not
+    // carry "≈" as well (the title says it was converted).
+    var text = m ? (atLeast ? "≥" + NB + fmtWhole({ micro: m.micro, currency: m.currency }) : fmtWhole(m)) : upTo && upTo.length ? "up to " + fmtWhole(upTo[0]) : "";
+    if (m && atLeast && approx(m)) detail += " (converted to " + m.currency + " at the ECB reference rate)";
+    if (!text) return null;
+    return h("span", { class: "pill est", title: detail }, h("span", { class: "nb", text: text }), " / month");
+  }
+
   function renderSide() {
     var side = clear($("side"));
     var scope = scopeAccount();
@@ -1579,11 +1812,11 @@
       return (p.kind || "") === (params.kind || "") && !p.cat && (!!p.kind || !p.zone);
     };
     if (scope && a) {
-      var total = node ? (node.monthly ? (node.at_least ? "at least " : "") + fmtMoney(node.monthly) : node.up_to ? "up to " + fmtMoney(node.up_to) : "") : "";
+      var pill = node ? sidePill(node.monthly ? [node.monthly] : [], null, node.up_to ? [node.up_to] : [], !!node.at_least) : null;
       append(side, h("div", { class: "side-head" },
         h("span", { class: "acct-badge static h-" + accountHealth(a, node, S.lastStatus[a.id]) }, h("span", { class: "letters", text: initials(a.name || a.id) }), h("span", { class: "health", "aria-hidden": "true" })),
         h("div", { class: "side-title" }, h("strong", { class: "nm", text: a.name || a.id }), h("span", { class: "hint", text: providerLabel(a.provider) + (a.cloud_id ? " · " + a.cloud_id : "") }),
-          total ? h("span", { class: "pill est", title: "Estimate per month" }, h("span", { class: "num nb", text: total }), " per month") : null)));
+          pill)));
       var c = navCounts(node);
       var items = [navItem("Overview", href("overview", scope), null, cur("overview")),
         navItem("Findings", href("findings", scope), c.findings, cur("findings")),
@@ -1604,7 +1837,7 @@
     append(side, h("div", { class: "side-head" },
       h("span", { class: "acct-badge static home" }, icon("home")),
       h("div", { class: "side-title" }, h("strong", { text: "All accounts" }), h("span", { class: "hint", text: plural(accountsOf().length, "account", "accounts") + " connected" }),
-        hasScan() && months.length ? h("span", { class: "pill est" }, h("span", { class: "num nb", text: (t.at_least ? "at least " : "") + fmtMoneyList(months) }), " per month") : null)));
+        hasScan() && months.length ? sidePill(months, S.eurTotals && S.eurTotals.monthly, totalParts(t, "up_to"), !!t.at_least) : null)));
     var all = { findings: 0, notPriced: 0, notScanned: 0 };
     ((tree && tree.accounts) || []).forEach(function (an) { var c = navCounts(an); all.findings += c.findings; all.notPriced += c.notPriced; all.notScanned += c.notScanned; });
     append(side, navGroup("home", "Overview", [
@@ -1612,6 +1845,7 @@
       navItem("Findings", "#/findings", all.findings, !scope && r.page === "findings"),
       navItem("Not priced", "#/notpriced", all.notPriced, !scope && r.page === "notpriced"),
       navItem("Not scanned", "#/notscanned", all.notScanned, !scope && r.page === "notscanned"),
+      navItem("On EU clouds", "#/compare", null, !scope && r.page === "compare"),
       navItem("Scan", "#/scan", anyScanning() ? "scanning" : null, !scope && r.page === "scan")], false));
     ((tree && tree.groups) || []).forEach(function (cat) {
       append(side, navGroup(categoryKey(cat.id), cat.label, (cat.children || []).map(function (k) {
@@ -1632,7 +1866,7 @@
       case "settings": return [{ text: "Settings" }];
     }
     out.push(root);
-    var names = { findings: "Findings", notpriced: "Not priced", notscanned: "Not scanned", unseen: "Billed, no longer present", scan: "Scan" };
+    var names = { compare: "On EU clouds", findings: "Findings", notpriced: "Not priced", notscanned: "Not scanned", unseen: "Billed, no longer present", scan: "Scan" };
     if (names[r.page]) out.push({ text: names[r.page] });
     if (r.page === "list") {
       var info = listInfo(scope, r.params || {});
@@ -1694,9 +1928,10 @@
       S.state.currency = c;
       S.currency = c;
       showBanner("");
-      S.findings.data = null; S.hist = {};
+      S.findings.data = null; S.hist = {}; S.compare.data = null; S.compareAcct = {};
       renderHeader();
       loadTree();
+      if (S.route.page === "compare" || (S.route.page === "overview" && !scopeAccount())) loadCompare();
       if (S.route.page === "findings") loadFindings();
       if (S.route.page === "settings") renderPage();
       if (S.route.page === "resource") openDetail(S.route.id, true);
@@ -1737,6 +1972,11 @@
     function setMenu(open) { menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); }
     btn.addEventListener("click", function () { setMenu(menu.hidden); });
     document.addEventListener("click", function (e) { if (!menu.hidden && !e.target.closest(".menu")) setMenu(false); });
+    // The panel of "from ... on EU clouds" closes on a click elsewhere (Esc closes it with the other "i" panels).
+    document.addEventListener("click", function (e) {
+      var open = document.querySelectorAll("details.eu-from[open]");
+      for (var i = 0; i < open.length; i++) if (!open[i].contains(e.target)) open[i].open = false;
+    });
     menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
@@ -1783,6 +2023,7 @@
     renderChrome();
     if (r.page === "findings" && !S.findings.data && !S.findings.loading) loadFindings();
     if (r.page === "notscanned" && !S.gaps.data && !S.gaps.loading) loadGaps();
+    if ((r.page === "compare" || (r.page === "overview" && !r.acct)) && !S.compare.data && !S.compare.loading) loadCompare();
     if (r.page === "resource") openDetail(r.id, false);
     if (r.page === "advisor") enterAdvisor();
     renderPage();
@@ -2154,19 +2395,26 @@
 
   function chipLink(text, link, cls) { return h("a", { class: "chip" + (cls ? " " + cls : ""), href: link, text: text }); }
 
-  // headline is the estimate of an overview: "at least", one amount or one per currency side by side (never
-  // added up), "per month", and the upper bounds under it.
-  function headline(months, upTo, atLeast) {
-    var total = h("p", { class: "total" });
+  // headline is the estimate of an overview: one number in whole units ("at least" in front when it is a lower
+  // bound), "per month", and one short line. With accounts in different currencies that one number is their total
+  // in EUR (eur), marked "≈"; the amounts per currency, with cents, and the upper bounds are under "How this is
+  // calculated" (howCalculated) and in the title.
+  function headline(months, upTo, atLeast, eur) {
+    var m = summaryTotal(months, eur);
+    var total = h("p", { class: "total", title: summaryDetail(months, upTo, atLeast) });
     if (atLeast) append(total, h("small", { text: "at least " }));
-    if (!months.length) append(total, h("span", { class: "num", text: "—" }));
-    months.forEach(function (m, i) {
-      if (i) append(total, h("small", { class: "plus", text: "+" }));
-      append(total, h("span", { class: "nb" }, approx(m) ? h("small", { text: "≈" + NB }) : null, h("span", { class: "num", text: fmtMicro(m.micro, m.currency) })));
-    });
+    append(total, h("span", { class: "nb" }, h("span", { class: "num", text: m ? fmtWhole(m) : upTo.length ? "up to " + fmtWhole(upTo[0]) : "—" })));
     append(total, h("small", { text: " per month" }));
-    var sub = upTo.length ? h("p", { class: "tile-sub" }, upTo.map(function (m, i) { return h("span", { class: "nb" }, (i ? " " : "") + "+ up to ", h("span", { class: "num", text: fmtMoney(m) })); }), " upper bound, not in the total") : null;
-    return h("div", { class: "tile hero" }, h("span", { class: "tile-label", text: "Estimated run rate" }), total, sub);
+    var sub = months.length > 1 && m ? "All accounts in EUR at the ECB rate, list prices" : upTo.length ? "List prices; upper bounds not included" : "List prices";
+    return h("div", { class: "tile hero" }, h("span", { class: "tile-label", text: "Estimated run rate" }), total, h("p", { class: "tile-sub", text: sub }));
+  }
+
+  // howCalculated folds the other numbers of a summary: the estimate with cents and per currency, the upper bounds,
+  // the billed amount, the possible saving, the number of resources. lines: [label, text].
+  function howCalculated(lines) {
+    var dl = h("dl", { class: "kv" });
+    lines.forEach(function (l) { if (l && l[1]) append(dl, h("dt", { text: l[0] }), h("dd", { class: "nb-wrap", text: l[1] })); });
+    return h("details", { class: "howcalc", id: "how-calc" }, h("summary", { text: "How this is calculated" }), dl);
   }
 
   // overviewNotes are the caveats of an overview, folded: what the estimate covers, the hours per month, the
@@ -2207,6 +2455,173 @@
     return null;
   }
 
+  /* ------------------------------------------------------------------ on EU clouds */
+
+  var EU_NAMES = { upcloud: "UpCloud", hetzner: "Hetzner", scaleway: "Scaleway", ovhcloud: "OVHcloud" };
+
+  // callToAction is the button of the comparison: a plain link to moveinfra.eu that the browser opens in a new tab.
+  // Nothing is sent with it. It is shown with the comparison only.
+  function callToAction(c, id) {
+    var call = (c && c.call) || {};
+    return h("div", { class: "cta" }, h("a", { class: "btn cta-btn", id: id || "call-btn", href: call.url || CALL_URL, target: "_blank", rel: "noopener noreferrer", text: call.text || CALL_TEXT }),
+      h("span", { class: "hint", text: call.sub || CALL_SUB }));
+  }
+
+  // compareBars draws the summary of the comparison: one row for the compared part of AWS and one per EU provider,
+  // the low end of an estimate solid and the rest of a range lighter, the amount and the difference beside it.
+  function compareBars(cv) {
+    var ul = h("ul", { class: "bars eu-bars", "aria-label": "Per month: AWS and the EU clouds" });
+    cv.rows.forEach(function (r) {
+      var s = svg("svg", { class: "barsvg", width: "100%", height: 12, "aria-hidden": "true", focusable: "false" });
+      var lo = r.low ? r.low.micro : 0, hi = r.high ? r.high.micro : lo;
+      if (cv.max > 0 && hi > lo) s.appendChild(svg("rect", { x: 0, y: 1, height: 10, rx: 3, width: (Math.max(hi / cv.max, 0.004) * 100).toFixed(3) + "%", class: "bar-range" }));
+      if (cv.max > 0 && lo > 0) barMark(s, Math.max(lo / cv.max, 0.004), 1, 10, "bar-fill");
+      append(ul, h("li", { class: r.id === "aws" ? "k-aws" : "k-eu" }, h("div", { class: "bar-row" },
+        h("span", { class: "bar-name" }, h("span", { class: "nm", text: r.label }), r.sub ? h("span", { class: "sub", text: r.sub }) : null),
+        h("span", { class: "bar-track" }, s),
+        h("span", { class: "bar-amt" }, h("span", { class: "num amt", text: rangeText(r.low, r.high, true) }), r.pct ? h("span", { class: "num more", text: r.pct }) : null))));
+    });
+    return ul;
+  }
+
+  // indexLine names the prices of the comparison: the index, its date, its licence.
+  function indexLine(c) {
+    var ix = (c && c.index) || {};
+    return h("p", { class: "hint" }, "EU list prices of " + (ix.date || "") + ", excluding VAT, from the ",
+      h("a", { href: ix.url || EU_PRICES_HREF, target: "_blank", rel: "noopener noreferrer", text: ix.name || "EU Cloud Price Index" }),
+      " by MoveInfra (", h("a", { href: ix.license_url || null, target: "_blank", rel: "noopener noreferrer", text: ix.license || "CC BY 4.0" }),
+      "), built into CostMap. An estimate, not a quote.");
+  }
+
+  // euCompareCard is the section "On EU clouds": the compared part of AWS against each EU provider, the coverage,
+  // where the prices come from, and the call about the move. full is the head of its own page.
+  function euCompareCard(c, full) {
+    var cv = compareView(c);
+    var card = h("section", { class: "card chart eu-card span-all", id: full ? "eu-summary" : "eu-compare" },
+      h("div", { class: "card-head" }, h(full ? "h2" : "h2", { text: full ? "Per month" : "On EU clouds" }), full ? null : h("a", { href: "#/compare", text: "Per resource" })));
+    if (cv.empty) {
+      append(card, h("p", { class: "hint", text: c && c.eu_accounts && c.eu_accounts.length && !c.aws ? "No AWS resource with an estimate: nothing to compare." : "No AWS resource could be compared." }));
+    } else {
+      append(card, compareBars(cv), h("p", { class: "coverage", id: full ? "eu-coverage-page" : "eu-coverage" }, cv.coverage, " ",
+        full ? null : h("a", { href: "#/compare", text: "What is not compared" })));
+    }
+    (c && c.eu_accounts || []).forEach(function (e) { append(card, h("p", { class: "hint", text: e.name + " is already on an EU-owned cloud (" + e.provider + ")." })); });
+    append(card, indexLine(c));
+    if (!cv.empty) append(card, callToAction(c, full ? "call-btn-page" : "call-btn"));
+    return card;
+  }
+
+  // euFrom is the green "from ≈ €X on EU clouds" next to the number of a header. It opens a small panel: the
+  // cheapest option, the four providers, one line and the call about the move. Esc or a click elsewhere closes it.
+  function euFrom(f, id) {
+    if (!f) return null;
+    var best = f.best;
+    var list = h("ul", { class: "eu-mini" }, f.items.map(function (it) {
+      return h("li", { class: it === best ? "best" : null }, h("span", { class: "nm", text: it.name + (it.plan ? " " + it.plan : "") }), h("span", { class: "num amt", text: rangeText(it.low, it.high) }));
+    }));
+    var call = f.call || {};
+    var pop = h("div", { class: "about-pop eu-pop", role: "group", "aria-label": "On EU clouds" },
+      h("p", null, h("strong", { text: "Cheapest: " + best.name + (best.plan ? " " + best.plan : "") })), list,
+      f.coverage ? h("p", { class: "hint", text: "Compared " + f.coverage.replace(/^for /, "") + "; list prices, excluding VAT, " + EU_INDEX_DATE + "." }) : h("p", { class: "hint", text: "List prices, excluding VAT, " + EU_INDEX_DATE + "." }),
+      h("p", { text: "Want the details and a fixed price for the move?" }),
+      h("div", { class: "cta" }, h("a", { class: "btn cta-btn", id: id + "-call", href: call.url || CALL_URL, target: "_blank", rel: "noopener noreferrer", text: call.text || CALL_TEXT }),
+        h("span", { class: "hint", text: call.sub || CALL_SUB })));
+    var box = h("details", { class: "about eu-from", id: id },
+      h("summary", null, h("span", { class: "nb", text: "from " + fmtWhole(f.from) }), " on EU clouds", f.coverage ? h("small", { text: " " + f.coverage }) : null), pop);
+    box.addEventListener("toggle", function () {
+      if (!box.open) return;
+      box.classList.remove("right");
+      var r = pop.getBoundingClientRect(), w = document.documentElement.clientWidth;
+      if (r.right > w - 8) box.classList.add("right");
+    });
+    return box;
+  }
+
+  // rangeParts is an estimate of a table cell: one amount, or a range as two pieces that may stand on two lines
+  // (never broken inside an amount).
+  function rangeParts(cell) {
+    if (!cell || !cell.low) return h("span", { class: "num amt", text: "—" });
+    if (!cell.high || cell.high.micro === cell.low.micro) return h("span", { class: "num amt", text: fmtMoney(cell.low) });
+    var t = rangeText(cell.low, cell.high);
+    var i = t.indexOf("–");
+    return h("span", { class: "range" }, h("span", { class: "num amt", text: t.slice(0, i + 1) }), h("wbr"), h("span", { class: "num amt", text: t.slice(i + 1) }));
+  }
+
+  // euCompareSection is the section of the overview of all accounts, or nothing while the comparison loads, when
+  // it failed, and when there is no AWS resource at all.
+  function euCompareSection() {
+    var c = S.compare.data;
+    if (!c || !c.aws) return null;
+    return euCompareCard(c, false);
+  }
+
+  PAGES.compare = function () {
+    var screen = h("div", { class: "page" }, pageHead("On EU clouds", "The AWS resources of the latest scans at the list prices of UpCloud, Hetzner, Scaleway and OVHcloud"));
+    var cs = S.compare;
+    if (cs.err) {
+      append(screen, h("p", { class: "notice err", role: "alert", text: "Could not load the comparison: " + cs.err.message }), h("p", null, h("button", { type: "button", class: "btn", text: "Try again", on: { click: loadCompare } })));
+      replace($("main"), screen);
+      return;
+    }
+    var c = cs.data;
+    if (!c) {
+      append(screen, h("p", { class: "muted", role: "status", text: "Loading…" }));
+      replace($("main"), screen);
+      return;
+    }
+    append(screen, euCompareCard(c, true));
+    var rows = c.rows || [];
+    var compared = rows.filter(function (r) { return r.compared; });
+    var not = rows.filter(function (r) { return !r.compared; });
+    var provs = c.providers || [];
+    if (compared.length) {
+      // Each row has a button that opens the equivalents under it, in a row of their own (also on a phone).
+      var body = [];
+      compared.forEach(function (r, n) {
+        var cc = compareCells(c, r);
+        var eqId = "eq-" + n;
+        var eqRow = h("tr", { class: "eq-row", id: eqId, hidden: true }, h("td", { colspan: String(2 + provs.length), class: "eq" },
+          h("ul", null, cc.cells.map(function (x) { return h("li", null, h("strong", { text: x.provider.name + ": " }), x.cell ? x.cell.match : "—"); }))));
+        var btn = h("button", { type: "button", class: "eq-btn", "aria-expanded": "false", "aria-controls": eqId, text: (r.what || "Equivalents") + " ▸" });
+        btn.addEventListener("click", function () { var open = eqRow.hidden; eqRow.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.textContent = (r.what || "Equivalents") + (open ? " ▾" : " ▸"); });
+        body.push(h("tr", null,
+          h("td", { class: "col-name", "data-label": "Resource" }, h("a", { class: "nm", href: href("resource", r.resource), text: r.label }),
+            h("span", { class: "sub", text: [r.kind_label, r.region, r.account].filter(Boolean).join(" · ") }), btn,
+            r.rest ? h("span", { class: "sub", text: r.rest + "." }) : null, r.rough ? h("span", { class: "sub", text: "Rough: a managed database price scaled to the size." }) : null),
+          h("td", { class: "r amount", "data-label": "AWS" }, h("span", { class: "num amt", text: fmtMoney(r.compared) }),
+            r.aws && r.compared && r.aws.micro !== r.compared.micro ? h("span", { class: "num more", text: "of " + fmtMoney(r.aws) }) : null,
+            r.up_to ? h("span", { class: "num more", text: "+ up to " + fmtMoney(r.up_to) }) : null),
+          cc.cells.map(function (x, i) {
+            return h("td", { class: "r amount" + (i === cc.best ? " best" : ""), "data-label": x.provider.name, title: x.cell ? x.provider.name + ": " + x.cell.match : null },
+              rangeParts(x.cell), i === cc.best ? h("span", { class: "sr-only", text: " (lowest)" }) : null);
+          })), eqRow);
+      });
+      var perResource = simpleTable("Per resource", [["Resource"], ["AWS", "r"]].concat(provs.map(function (p) { return [p.name, "r"]; })), body);
+      perResource.querySelector("table").classList.add("compare-table");
+      append(screen, h("h2", { class: "sec-title", text: "Per resource" }), perResource);
+      if (c.up_to_note !== false) append(screen, h("p", { class: "hint", text: "Upper bounds (data transfer) are shown with the resource and are in no total. The lowest price of a row is marked." }));
+    }
+    if (not.length) {
+      append(screen, h("h2", { class: "sec-title", id: "not-compared", text: "Not compared (" + not.length + ")" }),
+        simpleTable("Not compared", [["Resource"], ["AWS per month", "r"], ["Why"]], not.map(function (r) {
+          return h("tr", null,
+            h("td", { class: "col-name", "data-label": "Resource" }, h("a", { class: "nm", href: href("resource", r.resource), text: r.label }), h("span", { class: "sub", text: [r.kind_label, r.region, r.account].filter(Boolean).join(" · ") })),
+            h("td", { class: "r", "data-label": "AWS per month" }, h("span", { class: "num amt", text: r.aws ? fmtMoney(r.aws) : r.up_to ? "up to " + fmtMoney(r.up_to) : "—" })),
+            h("td", { "data-label": "Why", text: r.reason || "" }));
+        })));
+    }
+    if ((c.free || 0) > 0) append(screen, h("p", { class: "hint", text: plural(c.free, "AWS resource costs", "AWS resources cost") + " nothing (stopped, free or included) and " + (c.free === 1 ? "is" : "are") + " left out." }));
+    var how = h("details", { class: "card notes", id: "how-compared" }, h("summary", null, h("h2", { text: "How it is compared" })));
+    var ul = h("ul", { class: "stack" });
+    (c.notes || []).forEach(function (n) { ul.appendChild(h("li", { text: n })); });
+    append(how, ul, h("p", { class: "hint", text: "List prices per month, before discounts and taxes. The rules are those of MoveInfra's cloud bill analyzer, so both tools pick the same equivalents." }));
+    var ix = c.index || {};
+    append(how, h("p", { class: "hint", text: "Prices: " + (ix.credit || "") + ", prices of " + (ix.date || "") + ", " + (ix.license || "") + " (" + (ix.license_url || "") + "). " + (ix.changes || "") }));
+    if (c.fx_rate) append(how, h("p", { class: "hint", text: "≈ marks amounts converted at 1 EUR = " + c.fx_rate.toFixed(4) + " USD, ECB reference rate" + (c.fx_date ? " of " + c.fx_date : "") + "." }));
+    append(screen, how);
+    replace($("main"), screen);
+  };
+
   PAGES.overview = function () {
     var scope = scopeAccount();
     var a = scope ? accountById(scope) : null;
@@ -2244,11 +2659,30 @@
       months = totalParts(t, "monthly"); upTo = totalParts(t, "up_to"); billed = totalParts(t, "billed"); atLeast = !!t.at_least; notPriced = t.not_priced || 0;
       if (billed.length) { var scopeB = billedScope(tree); if (scopeB.only) billedNote = scopeB.only + " only"; }
     }
-    var tiles = h("div", { class: "tiles summary", role: "group", "aria-label": "Summary" }, headline(months, upTo, atLeast));
-    if (billed.length) append(tiles, tile("Billed so far", fmtMoneyList(billed), [t.billed_period ? periodName(t.billed_period, now()) : "", billedNote, "from the provider"].filter(Boolean).join(", "), "tile-billed"));
+    // One number, and at most one more: the possible saving, else the billed amount. The rest is folded.
+    var eur = !a && S.eurTotals ? S.eurTotals : null;
+    var tiles = h("div", { class: "tiles summary", role: "group", "aria-label": "Summary" }, headline(months, upTo, atLeast, eur && eur.monthly));
+    // The lowest total on EU clouds for what was compared, with its coverage: of all accounts, or of this account.
+    var cmpData = null;
+    if (!a) cmpData = S.compare.data;
+    else if (a.provider !== "upcloud") { loadCompareAccount(a.id); cmpData = (S.compareAcct[a.id] || {}).data || null; }
+    var fromEl = euFrom(euFromOf(cmpData), a ? "eu-from-acct" : "eu-from-all");
+    if (fromEl) append(tiles.firstChild, fromEl);
     var saving = a ? [] : totalParts(t, "saving");
-    if (saving.length) append(tiles, tile("Possible saving", "up to " + fmtMoneyList(saving), "per month, at list price", "tile-saving"));
-    append(tiles, tile("Resources", fmtNumber(a ? node.count || 0 : t.resources || 0, 0), a ? (node.note || "") : ""));
+    var billedText = billed.length ? fmtMoneyList(billed) + " (" + [t.billed_period ? periodName(t.billed_period, now()) : "", billedNote, "from the provider"].filter(Boolean).join(", ") + ")" : "";
+    var savingOne = summaryTotal(saving, eur && eur.saving);
+    var billedOne = summaryTotal(billed, eur && eur.billed);
+    if (a) { /* the page of one account: one number */ }
+    else if (savingOne) append(tiles, tile("Possible saving", "up to " + fmtWhole(savingOne), "per month, at list price", "tile-saving"));
+    else if (billedOne) append(tiles, tile("Billed so far", fmtWhole(billedOne), t.billed_period ? periodName(t.billed_period, now()) : "from the provider", "tile-billed"));
+    var how = howCalculated([
+      ["Estimate", summaryDetail(months, [], atLeast) + (atLeast ? ": a lower bound, some of the account could not be read" : "")],
+      ["Upper bounds", upTo.length ? "+ up to " + fmtMoneyList(upTo) + ", not in the total" : ""],
+      ["Converted", months.length > 1 && eur && eur.monthly ? "The one number is the total in EUR at the ECB reference rate; amounts in different currencies are never added up otherwise." : ""],
+      ["Possible saving", saving.length ? "up to " + fmtMoneyList(saving) + " per month (" + SAVING_TOTAL_NOTE + ")" : ""],
+      ["Billed so far", billedText],
+      ["Resources", fmtNumber(a ? node.count || 0 : t.resources || 0, 0) + (a && node.note ? " · " + node.note : "")],
+      ["Not priced", notPriced > 0 ? plural(notPriced, "resource", "resources") + ", not in the total" : ""]]);
     var chips = h("div", { class: "chips" });
     var nf = a ? counts.findings : t.findings || 0, ng = a ? counts.notScanned : t.gaps || 0;
     if (nf > 0) append(chips, chipLink(plural(nf, "finding", "findings"), href("findings", scope)));
@@ -2261,10 +2695,12 @@
     var grid = h("div", { class: "charts" });
     if (mixed) {
       append(grid, h("p", { class: "notice", text: "Each account is shown in its own currency, and amounts in different currencies are never added up, so there are no charts of all accounts together. Open an account for its charts, or choose EUR or USD." }));
+      if (!a) append(grid, euCompareSection());
     } else {
       var catCard = chartCard("Cost by category", "", categoryDonut(cats, months[0] || null, atLeast, upTo, notPriced, scope));
       catCard.classList.add("span-all");
       append(grid, catCard);
+      if (!a) append(grid, euCompareSection());
       var res = topBy(resourceRows(a ? cats : ((tree.accounts || []).reduce(function (all, an) { return all.concat(categoriesOf(an)); }, []))), 8, a ? "" : tree.currency);
       var accountOf = {};
       if (!a) (tree.accounts || []).forEach(function (an) { resourceRows(categoriesOf(an)).forEach(function (rn) { accountOf[rn.id] = an.label; }); });
@@ -2304,7 +2740,7 @@
     if (!mixed) facts.push(h("p", { text: "Charts show the estimate; upper bounds are given in words, never drawn into a total or a slice." }));
     if (saving.length) facts.push(h("p", { text: "Possible saving: " + SAVING_TOTAL_NOTE + "." }));
     if (demo) facts.push(h("p", { text: DEMO_HISTORY }));
-    append(screen, tiles, chips.firstChild ? chips : null, grid, time, overviewNotes(tree.notes, a ? a.name : "", facts));
+    append(screen, tiles, how, chips.firstChild ? chips : null, grid, time, overviewNotes(tree.notes, a ? a.name : "", facts));
     replace($("main"), screen);
     requestAnimationFrame(drawOverTime);
   };
@@ -2562,18 +2998,20 @@
     return b === "list price and measured usage" ? "list price + measured" : b === "measured usage at list price" ? "measured usage" : b === "at list price" ? "list price" : "";
   }
 
-  // resourceTiles are the three numbers of a resource page: per month, with attached items, billed so far.
+  // resourceTiles is the one number of a resource page: its estimate per month (or "up to" for nothing but an
+  // upper bound), a small word for its basis, and, for a compared AWS resource, the lowest price on EU clouds. The amount with attached items and the billed amount are rows at
+  // the bottom of the Cost tab.
   function resourceTiles(d) {
     var r = d.resource || {};
-    var box = h("div", { class: "tiles", role: "group", "aria-label": "Amounts" });
-    if (d.monthly) append(box, tile("Per month", fmtMoney(d.monthly), [basisLine(r.lines), d.up_to ? "+ up to " + fmtMoney(d.up_to) : ""].filter(Boolean).join(" · "), "tile-month", "hero"));
-    else if (d.up_to) append(box, tile("Per month", "up to " + fmtMoney(d.up_to), UPPER_NOTE, "tile-month", "hero"));
-    else append(box, tile("Per month", "—", "not priced", "tile-month", "hero"));
-    if (d.attached && d.attached.length && d.with_attached) append(box, tile("With attached items", fmtMoney(d.with_attached), plural(d.attached.length, "item", "items"), "tile-with"));
-    if (r.billed) {
-      var billed = d.billed_shown || { micro: r.billed.amount_micro, currency: r.billed.currency };
-      append(box, tile("Billed so far", fmtMoney(billed), (r.billed.period ? periodName(r.billed.period, now()) + ", " : "") + "from the provider", "tile-billed"));
-    }
+    var box = h("div", { class: "tiles res-tiles", role: "group", "aria-label": "Amount" });
+    var value, sub;
+    if (d.monthly) { value = fmtMoney(d.monthly); sub = basisLine(r.lines) || "list price"; }
+    else if (d.up_to) { value = "up to " + fmtMoney(d.up_to); sub = UPPER_NOTE; }
+    else { value = "—"; sub = "not priced"; }
+    var t = h("div", { class: "tile hero", id: "tile-month" },
+      h("span", { class: "tile-value nb" }, h("span", { text: value }), h("small", { class: "per", text: " / month" })), h("span", { class: "tile-sub", text: sub }));
+    append(box, t);
+    if (r.provider === "aws") append(t, euFrom(euFromOf(euRowOf(d)), "eu-from"));
     return box;
   }
 
@@ -2587,7 +3025,6 @@
       ["Created", fmtDate(r.created)], ["Account", d.account_name], ["Kind", r.kind_label], ["Id", r.id, true]]));
     var parents = attachedToList(d);
     if (parents.length) append(box, h("h3", { text: "Attached to" }), refList(parents, "attached-to"));
-    if (d.attached && d.attached.length) append(box, h("h3", { text: "Attached items" }), refList(d.attached.map(function (a) { return { label: a.label || a.resource, type: a.type, resource: a.resource, amount: refAmount(a.monthly, a.up_to) }; }), "attached-items"));
     var tags = Object.keys(r.tags || {}).sort().map(function (k) { return [k, r.tags[k]]; });
     if (tags.length) append(box, h("h3", { text: "Tags" }), kv(tags));
     var attrs = Object.keys(r.attrs || {}).sort().map(function (k) { return [k.replace(/_/g, " "), r.attrs[k]]; });
@@ -2652,11 +3089,28 @@
       h("p", { class: "hint", text: "What these lines can cost at most, hatched" + (top ? ", the full track is " + fmtMoney(top) + (top === total ? ", the estimate" : "") : "") + ". In no total." }));
   }
 
+  // costTotals are the small total rows at the bottom of the Cost tab: the estimate with attached items and the
+  // amount the provider billed so far, each as the server sent it.
+  function costTotals(d) {
+    var r = d.resource || {};
+    var rows = [];
+    if (d.attached && d.attached.length && d.with_attached) rows.push(["With attached items", plural(d.attached.length, "item", "items"), fmtMoney(d.with_attached), "tot-with"]);
+    if (r.billed) {
+      var billed = d.billed_shown || { micro: r.billed.amount_micro, currency: r.billed.currency };
+      rows.push(["Billed so far", (r.billed.period ? periodName(r.billed.period, now()) + ", " : "") + "from the provider", fmtMoney(billed), "tot-billed"]);
+    }
+    if (!rows.length) return null;
+    return h("ul", { class: "cost-totals", "aria-label": "Totals" }, rows.map(function (x) {
+      return h("li", { id: x[3] }, h("span", { class: "dl-name" }, h("span", { class: "nm", text: x[0] }), h("span", { class: "sub", text: x[1] })), h("span", { class: "num amt", text: x[2] }));
+    }));
+  }
+
   function costTab(d) {
     var c = compositionOf(d);
     var box = h("div", { class: "tab-body" });
     var total = c.total;
     if (c.counted.length) append(box, costDonut(c, total));
+    append(box, costTotals(d));
     if (c.bounds.length) append(box, boundList(c, total));
     var np = notPricedNotice(d);
     if (np) append(box, h("p", { class: "notice warn", text: np }));
@@ -2698,49 +3152,61 @@
       h("div", { class: "tab-foot" }, h("span", { class: "hint", text: uv.windows.join(" ") || "Measured." })));
   }
 
+  // plainApprox drops the "≈" marks of converted amounts from a text; the Prices tab says it once in its footnote.
+  function plainApprox(t) { return String(t || "").replace(/≈[\u00a0 ]?/g, ""); }
+
   function pricesTab(d) {
     var pv = pricesView(d);
     var body = [];
+    var converted = false;
     pv.groups.forEach(function (g) {
-      body.push(h("tbody", null, h("tr", { class: "group" }, h("th", { scope: "colgroup", colspan: "6", text: g.label })),
+      body.push(h("tbody", { class: g.key === "eu" || g.key === "eu-cloud" ? "eu-group" : null }, h("tr", { class: "group" }, h("th", { scope: "colgroup", colspan: "6", text: g.label })),
         g.rows.map(function (a) {
-          var share = pv.max > 0 && a.shown && a.shown.currency === pv.currency ? a.shown.micro / pv.max : 0;
-          var bar = svg("svg", { class: "pricebar", width: "100%", height: 6, "aria-hidden": "true", focusable: "false" });
-          if (share > 0) barMark(bar, Math.max(share, 0.01), 0, 6, "pb");
+          // One plain number per cell: no bar, and the "≈" of a converted amount is said once in the footnote.
+          var amtText = a.high ? rangeText(a.shown, a.high) : fmtMoney(a.shown || null);
           var diff = diffText(a);
-          return h("tr", { class: a.current ? "now" : null },
+          if (/≈/.test(amtText + diff)) converted = true;
+          amtText = plainApprox(amtText); diff = plainApprox(diff);
+          var eu = a.group === "eu" || a.group === "eu-cloud";
+          return h("tr", { class: (a.current ? "now" : "") + (eu ? " eu" : "") || null, title: a.match || null },
             h("td", { class: "col-name", "data-label": "Option" }, optionName(a), a.current ? h("span", { class: "badge good", text: "now" }) : null,
-              a.note && a.group !== "eu-cloud" ? h("span", { class: "sub", text: a.note }) : null,
-              a.current && d.monthly && a.shown && a.shown.micro !== d.monthly.micro ? h("span", { class: "sub", text: "the " + (a.type ? "type or plan" : "option") + " alone, without the other lines" }) : null),
+              eu ? h("span", { class: "badge eu", text: "EU" }) : null,
+              a.note && !eu ? h("span", { class: "sub", text: a.note }) : null,
+              a.rough ? h("span", { class: "sub", text: "rough: a managed price scaled to the size" }) : null,
+              a.current && a.group !== "now" && d.monthly && a.shown && a.shown.micro !== d.monthly.micro ? h("span", { class: "sub", text: "the " + (a.type ? "type or plan" : "option") + " alone, without the other lines" }) : null),
             h("td", { class: "r num", "data-label": "vCPU", text: a.vcpu > 0 ? fmtNumber(a.vcpu, 2) : "—" }),
             h("td", { class: "r num", "data-label": "Memory", text: memText(a.memory_gib) }),
             h("td", { class: "col-zone", "data-label": "Region", text: a.region || "" }),
-            h("td", { class: "r amount", "data-label": "Per month" }, h("span", { class: "num amt", text: fmtMoney(a.shown || null) }), bar),
+            h("td", { class: "r amount", "data-label": "Per month" }, h("span", { class: "num amt", text: amtText })),
             h("td", { class: "r num diff " + (a.current ? "" : a.diff && a.diff.micro < 0 ? "down" : a.diff && a.diff.micro > 0 ? "up" : ""), "data-label": "vs now", text: diff }));
         })));
     });
     var table = h("table", { class: "table prices", id: "prices-table", "aria-label": "What runs now and what is near" },
       h("thead", null, h("tr", null, h("th", { scope: "col", text: "Option" }), h("th", { scope: "col", class: "r", text: "vCPU" }), h("th", { scope: "col", class: "r", text: "Memory" }),
         h("th", { scope: "col", text: "Region" }), h("th", { scope: "col", class: "r", text: "Per month" }), h("th", { scope: "col", class: "r", text: "vs now" }))), body);
-    var foot = h("div", { class: "tab-foot" }, h("span", { class: "hint", text: "List prices per month, before discounts. Missing prices are left out." }));
-    if (pv.eu) {
-      append(foot, h("span", { class: "hint" }, "EU clouds: nearest size, list price, " + (pv.eu.price_date || "") + ", ",
-        h("a", { href: EU_PRICES_HREF, target: "_blank", rel: "noopener noreferrer", text: "EU Cloud Price Index" }), "."),
-        h("span", { class: "hint move" }, "Planning a move? ", h("a", { href: MOVEINFRA_HREF, target: "_blank", rel: "noopener noreferrer", text: "moveinfra.eu" })));
+    var foot = h("div", { class: "tab-foot" }, h("span", { class: "hint", text: "List prices per month, before discounts. Missing prices are left out." +
+      (converted ? " Amounts in other currencies are converted at the ECB reference rate, so they are approximate." : "") }));
+    if (pv.compare || pv.others || pv.eu) {
+      var side = pv.compare ? ", excluding VAT; the AWS side is the compared part (" + (pv.compare.what || "") + ")."
+        : pv.others ? ", excluding VAT; same vCPU and memory, or the same size of storage (" + (pv.others.what || "") + ")." : ", nearest size.";
+      append(foot, h("span", { class: "hint", id: "eu-foot" }, "EU prices from the ", h("a", { href: EU_PRICES_HREF, target: "_blank", rel: "noopener noreferrer", text: "EU Cloud Price Index" }),
+        ", " + EU_INDEX_DATE + " (CC BY 4.0)" + side));
     }
+    if (pv.eu && !pv.compare && !pv.others) append(foot, h("span", { class: "hint move" }, "Planning a move? ", h("a", { href: MOVEINFRA_HREF, target: "_blank", rel: "noopener noreferrer", text: "moveinfra.eu" })));
     return h("div", { class: "tab-body" }, h("h3", { class: "tab-title", text: "What runs now and what is near" }), h("div", { class: "tablecard flat" }, table), foot);
   }
 
   // optionName is the name of an option of the Prices tab: an EU-cloud basket by its provider, its plan under it.
   function optionName(a) {
     var label = a.label || a.type || "";
-    if (a.group === "eu-cloud" && a.type && label !== a.type && label.slice(-a.type.length - 1) === " " + a.type) {
+    if ((a.group === "eu-cloud" || a.group === "eu" || a.group === "others") && a.type && label !== a.type && label.slice(-a.type.length - 1) === " " + a.type) {
       return h("span", { class: "opt" }, h("span", { class: "nm", text: label.slice(0, -a.type.length - 1) }), h("span", { class: "sub mono", text: a.type }));
     }
     return h("span", { class: "nm", text: label });
   }
 
   var EU_PRICES_HREF = "https://moveinfra.eu/eu-cloud-prices/";
+  var EU_INDEX_DATE = "2026-11-21"; // the date of the copy of the index built into CostMap (internal/eucompare)
   var MOVEINFRA_HREF = "https://moveinfra.eu/";
 
   function findingsTab(d) {
@@ -2999,7 +3465,7 @@
       h("button", { type: "button", class: "btn", id: "report-btn", text: "Generate report", "aria-haspopup": "dialog", on: { click: openReport } }),
       h("p", { class: "hint res-sub", text: [r.kind_label, r.short_id && r.short_id !== name ? r.short_id : "", data.account_name].filter(Boolean).join(" · ") }));
     var panel = h("div", { class: "tabpanel", role: "tabpanel", id: "tab-panel", "data-tab": tab, "aria-labelledby": "tab-" + tab, tabindex: "0" });
-    append(screen, head, resourceTiles(data), h("p", { class: "conclusion", id: "conclusion", text: conclusionOf(data) }),
+    append(screen, head, resourceTiles(data),
       h("div", { class: "res-grid" }, h("div", { class: "res-main card" }, tabList(tabs, tab, r), panel), factsPanel(data)));
     replace($("main"), screen);
     showSelectedTab();

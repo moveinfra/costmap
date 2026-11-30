@@ -52,8 +52,9 @@ go test ./...          # offline; no test calls a cloud unless COSTMAP_LIVE=1 is
 
 The `Makefile` has the same as targets: `make build` (with `-trimpath`, so that the binary holds no path of the
 computer it was built on), `make test`, `make race` (the tests with the race detector), `make check` (formatting,
-`go vet`, the tests and the tests with the race detector), `make demo` and `make screens` (takes screenshots of the
-page into `web/devserver/screens` with a headless Chrome and checks every page on the way; needs Node 22 or newer).
+`go vet`, the tests and the tests with the race detector), `make demo`, `make screens` (takes screenshots of the
+page into `web/devserver/screens` with a headless Chrome and checks every page on the way; needs Node 22 or newer)
+and `make eu-prices` (refreshes the built-in copy of the EU Cloud Price Index, see "On EU clouds").
 
 ## Try it with demo data
 
@@ -104,22 +105,28 @@ it, the navigation of the selected account: its overview, findings, what is not 
 scan, and one group per category with its resource kinds and their counts. On the right, the page itself, under a
 breadcrumb with the currency switch, the time of the scan, Rescan and Export.
 
-An overview leads with its numbers (the estimate with its qualifiers, the billed amount, the possible saving) and
-its charts: a donut of the cost by category (the estimate in its centre, a legend with each amount and share; upper
+An overview leads with one number, the estimate per month in whole units ("at least" when it is a lower bound; with
+accounts in different currencies, their total in EUR at the ECB rate, marked "≈"), and at most one more (the
+possible saving, else the billed amount); the amounts with cents and per currency, the upper bounds and the counts
+are folded under "How this is calculated". Under it, "from ≈ €X on EU clouds" is the cheapest provider for the
+compared part, with its coverage ("for 90% of the cost"), and opens the four providers and the call about the move.
+The head of the navigation shows the same one number. Then come
+the charts: a donut of the cost by category (the estimate in its centre, a legend with each amount and share; upper
 bounds and resources without a price are said under it, never drawn as slices), the largest resources, by zone and
 by kind, and the estimate of each stored scan over time. Accounts in different currencies ("Native" on the page of
 all accounts) get no charts together: amounts in different currencies are never added up.
 What the numbers cover is folded under "About these numbers". A kind opens a table of its resources (sortable, with
 search and filters, and the total CostMap computed for the kind).
 
-A resource opens its page: its name and state, three numbers (per month, with attached items, billed so far when
-known), one line that sums it up ("$33.29 a month. CPU 31% on average over 14 days. 1 finding: oversized."), its
-facts in a side panel, and tabs (`#/r/<id>?tab=prices`, so a reload keeps the tab; a tab with nothing to show is
+A resource opens its page: its name and state, one number per month (for a compared AWS resource, with the green
+"from ≈ €X on EU clouds" under it, which opens the four providers and the call about the move), its facts in a side
+panel, and tabs (`#/r/<id>?tab=prices`, so a reload keeps the tab; a tab with nothing to show is
 left out):
 
 - **Cost**: a donut of the cost lines and attached items (at most six slices, the smallest folded into "Other"), the
   estimate with attached items in its centre and the amounts and shares beside it; with one part only, its amount
-  alone. Upper bounds are hatched bars under it, on the scale of the estimate and never in it.
+  alone, and under it the amount with attached items and the billed amount, when known. Upper bounds are hatched
+  bars under it, on the scale of the estimate and never in it.
 - **Over time**: the estimate of each stored scan.
 - **Utilisation**: what was measured, with its window.
 - **Prices**: what the resource runs on now next to what is near, with the price per month and the difference.
@@ -129,8 +136,12 @@ left out):
   other families; for both, the nearest server size on UpCloud, Hetzner, Scaleway and OVHcloud from MoveInfra's EU
   Cloud Price Index (list prices of 2026-11-21, built into the binary). AWS prices come from the Price List API
   like every other AWS price (cached; the extra lookups are bounded per scan), UpCloud prices from its price list.
-  A price that is not found is left out, never shown as zero. Disks, databases and other kinds have no Prices tab
-  yet.
+  A price that is not found is left out, never shown as zero. For every AWS resource that "On EU clouds" compares
+  (instances, volumes, databases, buckets, load balancers, EKS clusters), the same table has the group "EU-owned
+  clouds": one row per provider with its plan, size, location, price (a range for a database) and the difference,
+  in place of the nearest server sizes. For an UpCloud server or storage device, the plain group "Other EU clouds" lists
+  Hetzner, Scaleway and OVHcloud by the same rules (and UpCloud's own list price in the index when it differs from
+  the scanned one); UpCloud resources and accounts get no "from ... on EU clouds" and no call about the move.
 - **Findings**: the findings of the rules. The tab "AI review" and the Advisor page belong to the official build
   (see "The open edition"); here they say so with a link and send nothing. Settings shows the edition instead of a
   licence key.
@@ -138,6 +149,38 @@ left out):
 "Generate report" opens the written report of the resource, built from the same numbers, which "Copy report"
 copies as text. Every page has its own address, so a reload or a bookmark keeps the place. On a phone the rail and
 the navigation open from the Menu button.
+
+## On EU clouds
+
+`costmap compare` and the page "On EU clouds" (`#/compare`, and a section of the overview of all accounts) put the
+AWS resources of the latest scans next to their nearest equivalents on the EU-owned clouds UpCloud, Hetzner,
+Scaleway and OVHcloud, at list prices. It is an estimate, not a quote. The prices are a copy of MoveInfra's
+[EU Cloud Price Index](https://moveinfra.eu/eu-cloud-prices/) of 2026-11-21 built into the binary
+(`internal/eucompare/index.json`, CC BY 4.0, "EU Cloud Price Index by MoveInfra"; a subset, values unchanged), so
+nothing is fetched for it. The rules are those of MoveInfra's cloud bill analyzer, so that both pick the same
+equivalents:
+
+- **EC2 instances**: the cheapest server with at least the vCPU and memory of the instance type (general-purpose,
+  compute- or memory-optimised; shared-core only for burstable types), x86 unless the instance is Arm and the
+  provider has Arm; a size no server reaches is split over up to 8 equal servers. Linux only.
+- **RDS and Aurora (PostgreSQL, MySQL, MariaDB)**: rough, a range. Each provider's managed PostgreSQL for 2 vCPU and
+  8 GB scaled by vCPU / 2 (low) and memory / 8 GB (high), twice with a standby; where a provider has no managed
+  PostgreSQL (Hetzner), a server you run yourself, named as such. Storage at the block storage price.
+- **EBS volumes** at the provider's block storage price per GB, whatever their type; **S3 Standard** at its object
+  storage price per GB (other storage classes are named as not compared); **load balancers** at one managed load
+  balancer each; **EKS clusters** at one control plane (Hetzner: three small servers you run).
+- **Not compared**, and listed with the reason, never dropped: public IPv4 addresses, NAT gateways, snapshots,
+  licensed operating systems and database engines, and services without an equivalent in the index. Data transfer is
+  on AWS an upper bound only and is in no total. The totals say "Compared: N of M AWS resources, X% of the AWS run
+  rate".
+- An account that is already on an EU-owned cloud (UpCloud) is named as such and not in the totals; the Prices tab of
+  its servers and storage devices still lists the other EU clouds.
+
+`costmap compare [--currency EUR|USD|native] [--format text|json|csv]` prints the totals per provider, every row and
+the reasons; `--format json` is the answer of `GET /api/compare`. The page and the command line offer a call about
+the move: a plain link to https://moveinfra.eu/?ref=costmap#call ("Book a free call about the move"), which opens
+only when you click it; nothing is sent. `make eu-prices EU_PRICES=<checkout of moveinfra/eu-cloud-prices>`
+refreshes the copy of the index from a local checkout.
 
 ## Commands
 
@@ -154,6 +197,7 @@ the navigation open from the Menu button.
 | `costmap tree [--currency EUR\|USD\|native] [--account ID] [--depth N] [--show-free] [--no-color]` | Print the latest scans as a tree. |
 | `costmap findings [--currency EUR\|USD\|native]` | Print the findings of the latest scans. |
 | `costmap json` | Export the latest scans as one JSON document: `schema_version`, `tree` (what `costmap tree` shows) and `scans`. "Export JSON" of the page downloads the same document. |
+| `costmap compare [--currency EUR\|USD\|native] [--format text\|json\|csv]` | The AWS resources of the latest scans next to their nearest equivalents on UpCloud, Hetzner, Scaleway and OVHcloud, at the list prices of the EU Cloud Price Index built into CostMap (see "On EU clouds"). |
 | `costmap csv`, `costmap lines` | Export one row per cost line, as CSV or as JSON (`schema_version` and `lines`). |
 | `costmap advise [--no-redact] [--model ID] [--yes]` | The AI advisor of the official build. The open edition has none: it says so, sends nothing and ends with exit code 4. |
 | `costmap license show`, `costmap license install KEY`, `costmap license remove` | `show` prints the edition and its plan. The open edition has no licence keys: `install` and `remove` end with exit code 4. |
@@ -413,7 +457,9 @@ CostMap connects to:
   template itself is read by AWS from `moveinfra-costmap-templates.s3.eu-central-1.amazonaws.com`, not by CostMap.
 
 The source contains no other outbound request: no telemetry, no update check, no licence activation. The Prices
-tab has two links to moveinfra.eu (the EU Cloud Price Index); they open only when you click them.
+tab has two links to moveinfra.eu (the EU Cloud Price Index); they open only when you click them. The comparison
+"On EU clouds" uses the copy of the index built into the binary and fetches nothing; its link "Book a free call about
+the move" opens moveinfra.eu only when you click it and sends nothing.
 
 The local page listens on `127.0.0.1` only and refuses any other address. The link printed at start contains a
 single-use code that signs one browser in; after that the session is held in a cookie. The link can be opened from
