@@ -1,5 +1,5 @@
 // Package provider defines what a cloud provider integration must do. Implementations: internal/aws, internal/upcloud,
-// internal/fake (demo data). Providers only read. They never create, change or delete anything.
+// internal/gcp, internal/fake (demo data). Providers only read. They never create, change or delete anything.
 package provider
 
 import (
@@ -37,21 +37,25 @@ type Options struct {
 
 // Identity is what Check reports about the credentials.
 type Identity struct {
-	CloudID  string   `json:"cloud_id"` // AWS account id, UpCloud username
+	CloudID  string   `json:"cloud_id"` // AWS account id, UpCloud username, Google Cloud project id
 	Detail   string   `json:"detail"`   // e.g. "IAM user", "main account"
 	Warnings []string `json:"warnings,omitempty"`
 	// OrgID and OrgCheck say whether an AWS account belongs to an AWS Organization (organizations:DescribeOrganization
 	// through the account's own profile). OrgCheck is one of the Org* constants; empty when it was not looked up.
-	// OrgID is the Organization id when OrgCheck is OrgMember. Only the official build uses them (to tell which
+	// OrgID is the Organization id when OrgCheck is OrgMember. For a Google Cloud project they say whether the project
+	// sits under an organization (its parent, through folders up to the organization) and which. Only the official build uses them (to tell which
 	// company an account belongs to); nothing here is sent anywhere by the open edition.
 	OrgID    string `json:"org_id,omitempty"`
 	OrgCheck string `json:"org_check,omitempty"`
 	// MainAccount is, for UpCloud, the username of the main account: the account itself for a main account, the
 	// main account of a sub-account. Empty when it could not be read.
 	MainAccount string `json:"main_account,omitempty"`
+	// Principal is who the credentials belong to, where the provider can tell: for Google Cloud the Google account or
+	// the service account (its email address), so that the user sees which identity CostMap uses.
+	Principal string `json:"principal,omitempty"`
 }
 
-// Outcomes of the AWS Organization lookup (Identity.OrgCheck).
+// Outcomes of the AWS Organization lookup and of the Google Cloud organization lookup (Identity.OrgCheck).
 const (
 	OrgMember = "member" // the account is in the Organization Identity.OrgID
 	OrgNone   = "none"   // the account is not in an Organization (AWSOrganizationsNotInUseException)
@@ -61,7 +65,7 @@ const (
 
 // Provider is one cloud integration.
 type Provider interface {
-	// ID returns the provider id used in config.Account.Provider: "aws", "upcloud", "demo".
+	// ID returns the provider id used in config.Account.Provider: "aws", "upcloud", "gcp", "demo".
 	ID() string
 	// Check verifies that the account's credentials work, with one cheap read-only call.
 	Check(ctx context.Context, acct config.Account) (Identity, error)

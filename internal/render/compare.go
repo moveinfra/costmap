@@ -269,4 +269,7 @@ func CompareText(w io.Writer, c *eucompare.Comparison) {
 	}
 	p("Prices: %s\n", eucompare.Snapshot().Attribution())
 	p("\n%s: %s\n", c.Call.Text, c.Call.URL)
+	if c.Call.Offer != "" {
+		p("%s\n", c.Call.Offer)
+	}
 }

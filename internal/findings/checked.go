@@ -302,7 +302,7 @@ var rules = []rule{
 	{
 		one: "started server", many: "started servers",
 		code: codeUpServerLowCPU, provider: providerUpCloud, run: upcloudServerLowCPU,
-		text:    "UpCloud: servers with a CPU peak under 5% in the monthly statistics",
+		text:    "UpCloud: servers with CPU under 5% in the monthly statistics",
 		inScope: func(r *model.Resource) bool { return r.Kind == kindUpServer && r.State == "started" },
 		lacks: func(c *scanIndex, r *model.Resource) string {
 			u := r.Usage
@@ -311,8 +311,8 @@ var rules = []rule{
 				return lacksUsage
 			case u.Days < upLowCPUDays:
 				return "the scan has fewer than 30 days of statistics for them"
-			case u.CPUMax == nil:
-				return "the scan has no measured CPU peak for them"
+			case u.CPUMax == nil && !upExactCPUAvg(u):
+				return "the scan has no measured CPU peak or CPU time for them"
 			case r.Created == nil || r.Created.IsZero():
 				return lacksCreated
 			}

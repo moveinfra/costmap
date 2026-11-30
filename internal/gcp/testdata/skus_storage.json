@@ -1,0 +1,262 @@
+{
+ "skus": [
+  {
+   "name": "services/95FF-2EF5-5EA1/skus/C001-0001-0001",
+   "skuId": "C001-0001-0001",
+   "description": "Standard Storage Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Storage",
+    "resourceGroup": "RegionalStorage",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.mo",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 20000000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte month",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1"
+    ]
+   }
+  },
+  {
+   "name": "services/95FF-2EF5-5EA1/skus/C001-0001-0002",
+   "skuId": "C001-0001-0002",
+   "description": "Nearline Storage Europe Multi-region",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Storage",
+    "resourceGroup": "NearlineStorage",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "eu"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.mo",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 15000000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte month",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "eu"
+    ]
+   }
+  },
+  {
+   "name": "services/95FF-2EF5-5EA1/skus/C001-0001-0003",
+   "skuId": "C001-0001-0003",
+   "description": "Nearline Storage Data Retrieval Europe Multi-region",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Storage",
+    "resourceGroup": "NearlineStorage",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "eu"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 10000000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "eu"
+    ]
+   }
+  },
+  {
+   "name": "services/95FF-2EF5-5EA1/skus/C001-0001-0004",
+   "skuId": "C001-0001-0004",
+   "description": "Standard Storage US Regional",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Storage",
+    "resourceGroup": "RegionalStorage",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.mo",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 0
+        }
+       },
+       {
+        "startUsageAmount": 5,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 20000000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte month",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "us-central1"
+    ]
+   }
+  },
+  {
+   "name": "services/95FF-2EF5-5EA1/skus/C001-0002-0001",
+   "skuId": "C001-0002-0001",
+   "description": "Standard Storage Belgium Turbo Replication",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Storage",
+    "resourceGroup": "RegionalStorage",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "pricingExpression": {
+      "usageUnit": "GiBy.mo",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 40000000
+        }
+       }
+      ]
+     },
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "services/95FF-2EF5-5EA1/skus/C001-0002-0002",
+   "skuId": "C001-0002-0002",
+   "description": "Standard Storage Europe Multi-region",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Storage",
+    "resourceGroup": "MultiRegionalStorage",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "eu"
+   ],
+   "pricingInfo": [
+    {
+     "pricingExpression": {
+      "usageUnit": "GiBy.mo",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 26000000
+        }
+       }
+      ]
+     },
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ]
+  }
+ ]
+}

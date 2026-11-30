@@ -1,0 +1,18 @@
+{
+ "backupPlans": [
+  {
+   "name": "projects/example-project-123456/locations/europe-west1/backupPlans/shop-daily",
+   "uid": "00000000-0000-4000-8000-000000000001",
+   "createTime": "2026-03-01T10:00:00Z",
+   "cluster": "projects/example-project-123456/locations/europe-west1/clusters/shop-gke",
+   "retentionPolicy": {
+    "backupRetainDays": 30
+   },
+   "backupSchedule": {
+    "cronSchedule": "0 3 * * *"
+   },
+   "state": "READY",
+   "protectedPodCount": 12
+  }
+ ]
+}

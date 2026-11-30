@@ -7,3 +7,9 @@ import _ "embed"
 //
 //go:embed iam-policy.json
 var IAMPolicy string
+
+// GCPPermissions is the read-only custom role for Google Cloud: the exact permissions CostMap uses, in the format of
+// "gcloud iam roles create --file".
+//
+//go:embed gcp-permissions.json
+var GCPPermissions string

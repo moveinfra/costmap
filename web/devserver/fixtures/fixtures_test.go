@@ -40,6 +40,7 @@ type stateDoc struct {
 		Name       string `json:"name"`
 		Provider   string `json:"provider"`
 		AWSProfile string `json:"aws_profile"`
+		GCPProject string `json:"gcp_project"`
 		CloudID    string `json:"cloud_id"`
 		LastScan   string `json:"last_scan"`
 		Resources  int    `json:"resources"`
@@ -92,11 +93,13 @@ func TestFixturesMatchTheGoTypes(t *testing.T) {
 	strict(t, "plan_pro.json", &license.Plan{})
 	strict(t, "identity_aws.json", &provider.Identity{})
 	strict(t, "identity_upcloud.json", &provider.Identity{})
+	strict(t, "identity_gcp.json", &provider.Identity{})
 	strict(t, "advisor_preview.json", &advice.Preview{})
 	strict(t, "advisor_advice.json", &advice.Advice{})
 	strict(t, "gaps.json", &gapsDoc{})
 	strict(t, "policy.json", &struct {
-		Policy string `json:"policy"`
+		Policy         string `json:"policy"`
+		GCPPermissions string `json:"gcp_permissions"`
 	}{})
 	strict(t, "export_lines.json", &view.LinesDocument{})
 	for _, cur := range []string{"usd", "eur", "native"} {

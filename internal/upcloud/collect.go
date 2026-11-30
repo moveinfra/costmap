@@ -346,6 +346,17 @@ func (r *run) serverUsage(s *server, now time.Time) (*model.Usage, error) {
 		if h, ok := statHours(v.Total); ok {
 			u.Extra = map[string]float64{"cpu_hours": h}
 			measured = true
+			// UpCloud rounds the percentages to whole numbers, so a lightly used server reads "0 %". The CPU time
+			// of the period is exact: average = CPU hours / (hours in the period x cores). The rounded peak says
+			// nothing then (a peak cannot be below the average), so it is left unset rather than shown as 0 %.
+			if cores := serverCores(s); cores > 0 {
+				if avg, ok := cpuAverage(h, float64(u.Days)*24, cores); ok {
+					u.CPUAvg = &avg
+					if u.CPUMax != nil && *u.CPUMax < avg {
+						u.CPUMax = nil
+					}
+				}
+			}
 		}
 	}
 

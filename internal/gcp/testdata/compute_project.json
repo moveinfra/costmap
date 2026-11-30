@@ -1,0 +1,1 @@
+{"kind": "compute#project", "id": "123456789012", "creationTimestamp": "2026-01-01T02:00:00.000-08:00", "name": "example-project-123456", "selfLink": "https://www.googleapis.com/compute/v1/projects/example-project-123456", "defaultNetworkTier": "PREMIUM"}

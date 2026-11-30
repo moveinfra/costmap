@@ -1,0 +1,32 @@
+{
+ "kind": "compute#routerAggregatedList",
+ "items": {
+  "regions/europe-west1": {
+   "routers": [
+    {
+     "kind": "compute#router",
+     "id": "5001",
+     "creationTimestamp": "2026-03-01T09:00:00.000-07:00",
+     "name": "nat-router",
+     "region": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-west1",
+     "network": "https://www.googleapis.com/compute/v1/projects/example-project-123456/global/networks/default",
+     "selfLink": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-west1/routers/nat-router",
+     "nats": [
+      {
+       "name": "egress-nat",
+       "natIpAllocateOption": "AUTO_ONLY",
+       "sourceSubnetworkIpRangesToNat": "ALL_SUBNETWORKS_ALL_IP_RANGES"
+      }
+     ]
+    },
+    {
+     "id": "5002",
+     "name": "bgp-only",
+     "region": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-west1",
+     "network": "https://www.googleapis.com/compute/v1/projects/example-project-123456/global/networks/default",
+     "selfLink": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-west1/routers/bgp-only"
+    }
+   ]
+  }
+ }
+}

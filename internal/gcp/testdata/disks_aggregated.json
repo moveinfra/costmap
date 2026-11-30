@@ -1,0 +1,19 @@
+{
+  "kind": "compute#diskAggregatedList",
+  "items": {
+    "zones/europe-west1-b": {
+      "disks": [
+        {"kind": "compute#disk", "id": "7001", "creationTimestamp": "2026-06-01T09:00:00.000-07:00", "name": "web-1", "sizeGb": "20", "zone": "https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b", "status": "READY", "selfLink": "https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b/disks/web-1", "sourceImage": "https://www.googleapis.com/compute/v1/projects/debian-cloud/global/images/debian-12-bookworm-v20261110", "type": "https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b/diskTypes/pd-balanced", "users": ["https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b/instances/web-1"], "physicalBlockSizeBytes": "4096"},
+        {"id": "7002", "creationTimestamp": "2026-03-01T09:00:00.000-07:00", "name": "batch-1", "sizeGb": "10", "zone": "https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b", "status": "READY", "selfLink": "https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b/disks/batch-1", "type": "https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b/diskTypes/pd-standard", "users": ["https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b/instances/batch-1"]},
+        {"id": "7003", "creationTimestamp": "2026-01-10T09:00:00.000-07:00", "name": "old-worker", "sizeGb": "50", "zone": "https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b", "status": "READY", "selfLink": "https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b/disks/old-worker", "type": "https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b/diskTypes/pd-ssd", "users": ["https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b/instances/old-worker"]},
+        {"id": "7004", "creationTimestamp": "2026-02-01T09:00:00.000-07:00", "name": "orphan-data", "sizeGb": "200", "zone": "https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b", "status": "READY", "lastDetachTimestamp": "2026-05-01T09:00:00.000-07:00", "selfLink": "https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b/disks/orphan-data", "type": "https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b/diskTypes/pd-ssd", "labels": {"env": "prod"}},
+        {"id": "7005", "creationTimestamp": "2026-02-01T09:00:00.000-07:00", "name": "fast-1", "sizeGb": "100", "zone": "https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b", "status": "READY", "selfLink": "https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b/disks/fast-1", "type": "https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b/diskTypes/hyperdisk-balanced", "provisionedIops": "3600"}
+      ]
+    },
+    "regions/europe-west1": {
+      "disks": [
+        {"id": "7006", "creationTimestamp": "2026-02-01T09:00:00.000-07:00", "name": "ha-data", "sizeGb": "100", "region": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-west1", "replicaZones": ["https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b", "https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-c"], "status": "READY", "selfLink": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-west1/disks/ha-data", "type": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-west1/diskTypes/pd-balanced"}
+      ]
+    }
+  }
+}

@@ -260,8 +260,29 @@ func ebsUnattached(c *scanIndex, r *model.Resource) (model.Finding, bool) {
 		Title:    "Not attached to any instance.",
 		Evidence: sentence("Volume state: available.", volumeSpec(r)),
 	}
+	if kubernetesVolume(r) {
+		f.Title = "Kubernetes volume not attached to any instance."
+		f.Evidence = sentence("Volume state: available.", volumeSpec(r),
+			"Its tags or name show a Kubernetes persistent volume: it is detached while no pod uses it, for example when a deployment is scaled to zero.",
+			"Check in the cluster (kubectl get pv) whether its claim still exists before deleting it.")
+	}
 	c.exactOwn(&f, r)
 	return f, true
+}
+
+// kubernetesVolume tells whether an EBS volume was created by Kubernetes: the tags of the EBS CSI driver or of the
+// in-tree provisioner, or a name such as "...-dynamic-pvc-<uuid>" (seen 2026-11-30 on 24 volumes with only a Name tag).
+func kubernetesVolume(r *model.Resource) bool {
+	for k := range r.Tags {
+		if strings.HasPrefix(k, "kubernetes.io/created-for/") || k == "CSIVolumeName" || strings.HasPrefix(k, "ebs.csi.aws.com/") {
+			return true
+		}
+	}
+	name := r.Tags["Name"]
+	if name == "" {
+		name = r.Name
+	}
+	return strings.Contains(name, "dynamic-pv") || strings.HasPrefix(name, "pvc-")
 }
 
 // volumeType returns the EBS volume type from Type or, when that is empty, Attrs["volume_type"].

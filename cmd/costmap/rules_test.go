@@ -213,10 +213,10 @@ func TestPageAndCommandExportTheSameJSON(t *testing.T) {
 		if err := json.Unmarshal([]byte(cli), &keys); err != nil {
 			t.Fatal(err)
 		}
-		if len(keys) != 3 || doc.SchemaVersion != 1 || doc.Tree == nil || len(doc.Tree.Accounts) != 2 || len(doc.Scans) != 2 || len(doc.Scans[0].Resources) == 0 {
+		if len(keys) != 3 || doc.SchemaVersion != 1 || doc.Tree == nil || len(doc.Tree.Accounts) != 3 || len(doc.Scans) != 3 || len(doc.Scans[0].Resources) == 0 {
 			t.Fatalf("setting %q: the document is not {schema_version, tree, scans}: keys %d", setting, len(keys))
 		}
-		// The demo accounts are in USD and EUR: the tree follows the setting as "costmap tree" does.
+		// The demo accounts are in USD (AWS, Google Cloud) and EUR: the tree follows the setting as "costmap tree" does.
 		want := map[string]string{"": "EUR", "USD": "USD", "EUR": "EUR", "native": ""}[setting]
 		if doc.Tree.Currency != want || (setting == "native") != (len(doc.Tree.Totals.ByCurrency) == 2) {
 			t.Errorf("setting %q: tree currency %q, by currency %d", setting, doc.Tree.Currency, len(doc.Tree.Totals.ByCurrency))

@@ -1,0 +1,465 @@
+{
+ "skus": [
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0001-0001",
+   "skuId": "A001-0001-0001",
+   "description": "N2 Instance Core running in Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N2Standard",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 34773000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0001-0002",
+   "skuId": "A001-0001-0002",
+   "description": "N2 Instance Ram running in Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N2Standard",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4661000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0001-0003",
+   "skuId": "A001-0001-0003",
+   "description": "Spot Preemptible N2 Instance Core running in Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N2Standard",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 8000000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0001-0004",
+   "skuId": "A001-0001-0004",
+   "description": "Commitment v1: N2 Cpu in Belgium for 1 Year",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Commit1Yr"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 21000000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0001-0005",
+   "skuId": "A001-0001-0005",
+   "description": "E2 Instance Core running in Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 23976000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0001-0006",
+   "skuId": "A001-0001-0006",
+   "description": "E2 Instance Ram running in Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 3213000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0001-0007",
+   "skuId": "A001-0001-0007",
+   "description": "N2 Custom Instance Core running in Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N2Custom",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 36511000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0001-0008",
+   "skuId": "A001-0001-0008",
+   "description": "N2 Custom Instance Ram running in Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N2Custom",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4894000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0001-0009",
+   "skuId": "A001-0001-0009",
+   "description": "N2 Sole Tenancy Instance Core running in Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N2Standard",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 41700000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0002-0001",
+   "skuId": "A001-0002-0001",
+   "description": "Balanced PD Capacity in Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Storage",
+    "resourceGroup": "SSD",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.mo",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 110000000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte month",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1"
+    ]
+   }
+  }
+ ],
+ "nextPageToken": "page-2"
+}

@@ -1,0 +1,17 @@
+{
+ "error": {
+  "code": 403,
+  "message": "Permission 'compute.disks.list' denied on 'projects/example-project-123456'",
+  "status": "PERMISSION_DENIED",
+  "details": [
+   {
+    "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+    "reason": "IAM_PERMISSION_DENIED",
+    "domain": "compute.googleapis.com",
+    "metadata": {
+     "permission": "compute.disks.list"
+    }
+   }
+  ]
+ }
+}

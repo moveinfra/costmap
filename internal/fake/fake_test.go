@@ -22,6 +22,7 @@ import (
 var (
 	awsAcct = config.Account{ID: "demo-aws", Name: "Demo shop", Provider: ID}
 	upAcct  = config.Account{ID: "demo-up", Name: "Demo UpCloud shop", Provider: ID}
+	gcpAcct = config.Account{ID: "demo-gcp", Name: "Demo GCP shop", Provider: ID}
 
 	// testNow is day 20 of a month, 14:35 UTC: 470 whole hours of the month have passed.
 	testNow = time.Date(2026, 11, 20, 14, 35, 12, 0, time.UTC)
@@ -44,10 +45,10 @@ func scanOf(t *testing.T, acct config.Account, now time.Time) *model.Scan {
 	return s
 }
 
-// flavours runs fn for the AWS-like and the UpCloud-like sample.
+// flavours runs fn for the AWS-like, the UpCloud-like and the Google Cloud-like sample.
 func flavours(t *testing.T, fn func(t *testing.T, s *model.Scan)) {
 	t.Helper()
-	for _, acct := range []config.Account{awsAcct, upAcct} {
+	for _, acct := range []config.Account{awsAcct, upAcct, gcpAcct} {
 		t.Run(acct.Name, func(t *testing.T) { fn(t, scanOf(t, acct, testNow)) })
 	}
 }
@@ -112,6 +113,8 @@ func TestIdentity(t *testing.T) {
 		{config.Account{Name: ""}, "123456789012"},
 		{upAcct, "demo-shop"},
 		{config.Account{Name: "my UPCLOUD test"}, "demo-shop"},
+		{gcpAcct, "example-project-123456"},
+		{config.Account{Name: "Google Cloud trial"}, "example-project-123456"},
 	} {
 		id, err := p.Check(context.Background(), tc.acct)
 		if err != nil {
@@ -292,6 +295,9 @@ func TestResourcesAreConsistent(t *testing.T) {
 		if s.Currency == "EUR" {
 			native = "upcloud"
 		}
+		if s.CloudID == "example-project-123456" {
+			native = "gcp"
+		}
 		ids := map[string]bool{}
 		for _, r := range all(s) {
 			if r.ID == "" {
@@ -392,7 +398,8 @@ func TestNoRealIdentifiers(t *testing.T) {
 		}
 		for _, m := range hostLike.FindAllString(text, -1) {
 			// moveinfra.eu is the public source of the EU-cloud prices (euprices.URL), not an identifier of the sample.
-			if !strings.HasSuffix(m, "example.com") && !strings.HasPrefix(m, "com.amazonaws.") && m != "moveinfra.eu" {
+			// The ids of Google Cloud resources are full resource names under the API host of the service.
+			if !strings.HasSuffix(m, "example.com") && !strings.HasPrefix(m, "com.amazonaws.") && m != "moveinfra.eu" && !strings.HasSuffix(m, ".googleapis.com") {
 				t.Errorf("host name %s is not under example.com", m)
 			}
 		}
@@ -1313,5 +1320,45 @@ func TestAlternatives(t *testing.T) {
 	}
 	if withAlts != 14 {
 		t.Errorf("%d resources with alternatives, want 14 (10 running EC2 instances on demand, 4 UpCloud servers)", withAlts)
+	}
+}
+
+func TestGCPSampleContent(t *testing.T) {
+	s := scanOf(t, gcpAcct, testNow)
+	if s.Provider != "demo" || s.CloudID != "example-project-123456" || s.Currency != "USD" || s.HoursPerMonth != "730" {
+		t.Errorf("header %q %q %q %q", s.Provider, s.CloudID, s.Currency, s.HoursPerMonth)
+	}
+	kinds := map[string]int{}
+	for _, r := range s.Resources {
+		kinds[r.Kind]++
+	}
+	for _, k := range []string{"gcp.compute.instance", "gcp.compute.disk", "gcp.compute.address", "gcp.compute.ephemeral-ip",
+		"gcp.compute.snapshot", "gcp.compute.forwarding-rule", "gcp.sql.instance", "gcp.storage.bucket", "gcp.gke.cluster"} {
+		if kinds[k] == 0 {
+			t.Errorf("no %s in the sample", k)
+		}
+	}
+	web := byName(t, s, "gcp.compute.instance", "web-1")
+	if web.ID != "//compute.googleapis.com/projects/example-project-123456/zones/europe-west1-b/instances/web-1" || web.Type != "n2-standard-4" {
+		t.Errorf("web-1: %s %s (the page's screenshots open this id)", web.ID, web.Type)
+	}
+	for _, tc := range []struct {
+		kind, name, component string
+		want                  model.Micros
+	}{
+		{"gcp.compute.instance", "web-1", "Instance hours (vCPU)", model.FromFloat(4 * 0.034773 * 730)},
+		{"gcp.compute.instance", "web-1", "Instance hours (memory)", model.FromFloat(16 * 0.004661 * 730)},
+		{"gcp.compute.instance", "batch-1", "Instance hours (vCPU)", model.FromFloat(1 * 0.023976 * 730)},
+		{"gcp.compute.disk", "orphan-data", "Storage (pd-ssd)", model.FromFloat(200 * 0.187)},
+		{"gcp.compute.address", "spare-ip", "Static IPv4 reserved, not in use", 7_300_000},
+		{"gcp.gke.cluster", "shop-gke", "Cluster management fee", 73_000_000},
+		{"gcp.sql.instance", "shop-db", "Storage (standard storage)", 37_400_000},
+	} {
+		if l := line(t, byName(t, s, tc.kind, tc.name), tc.component); l.Amount != tc.want {
+			t.Errorf("%s %s / %s = %d, want %d", tc.kind, tc.name, tc.component, l.Amount, tc.want)
+		}
+	}
+	if web.Attrs["smaller_type"] != "n2-standard-2" || web.Attrs["smaller_monthly"] != "77.99" {
+		t.Errorf("web-1 attrs %v", web.Attrs)
 	}
 }

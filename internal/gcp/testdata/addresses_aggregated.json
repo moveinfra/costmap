@@ -1,0 +1,12 @@
+{
+  "kind": "compute#addressAggregatedList",
+  "items": {
+    "regions/europe-west1": {
+      "addresses": [
+        {"kind": "compute#address", "id": "8001", "creationTimestamp": "2026-04-01T09:00:00.000-07:00", "name": "spare-ip", "address": "203.0.113.30", "status": "RESERVED", "region": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-west1", "selfLink": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-west1/addresses/spare-ip", "networkTier": "PREMIUM", "addressType": "EXTERNAL", "ipVersion": "IPV4"},
+        {"id": "8002", "creationTimestamp": "2026-04-01T09:00:00.000-07:00", "name": "batch-ip", "address": "203.0.113.20", "status": "IN_USE", "region": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-west1", "selfLink": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-west1/addresses/batch-ip", "users": ["https://www.googleapis.com/compute/v1/projects/example-project-123456/zones/europe-west1-b/instances/batch-1"], "networkTier": "PREMIUM", "addressType": "EXTERNAL"},
+        {"id": "8003", "name": "internal-1", "address": "10.132.0.50", "status": "RESERVED", "region": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-west1", "selfLink": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-west1/addresses/internal-1", "addressType": "INTERNAL", "purpose": "GCE_ENDPOINT"}
+      ]
+    }
+  }
+}

@@ -60,3 +60,22 @@ func TestStatFixtures(t *testing.T) {
 		t.Error("unknown series found")
 	}
 }
+
+func TestCPUAverageFromHours(t *testing.T) {
+	// The real answer of a small web server: "0 %" average and maximum, 8.6 hours of CPU in 30 days on 1 core.
+	got, ok := cpuAverage(8.6, 30*24, 1)
+	if !ok || got != 1.19 {
+		t.Fatalf("cpuAverage = %v, %v; want 1.19", got, ok)
+	}
+	if got, _ := cpuAverage(48, 24, 2); got != 100 {
+		t.Errorf("capped: got %v", got)
+	}
+	if _, ok := cpuAverage(1, 0, 1); ok {
+		t.Error("zero period accepted")
+	}
+	for plan, want := range map[string]int{"1xCPU-1GB": 1, "4xCPU-8GB": 4, "DEV-1xCPU-1GB": 1, "custom": 0} {
+		if got := serverCores(&server{Plan: plan}); got != want {
+			t.Errorf("serverCores(%q) = %d, want %d", plan, got, want)
+		}
+	}
+}

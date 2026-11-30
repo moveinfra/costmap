@@ -1,0 +1,51 @@
+{
+ "services": [
+  {
+   "name": "projects/example-project-123456/locations/europe-west1/services/api",
+   "uid": "00000000-0000-4000-8000-000000000002",
+   "createTime": "2026-03-01T10:00:00Z",
+   "ingress": "INGRESS_TRAFFIC_ALL",
+   "uri": "https://api-abc123-ew.a.run.app",
+   "scaling": {},
+   "template": {
+    "scaling": {
+     "minInstanceCount": 2,
+     "maxInstanceCount": 10
+    },
+    "containers": [
+     {
+      "image": "europe-docker.pkg.dev/example/api:1",
+      "resources": {
+       "limits": {
+        "cpu": "1000m",
+        "memory": "512Mi"
+       },
+       "cpuIdle": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "projects/example-project-123456/locations/europe-west1/services/web",
+   "uid": "00000000-0000-4000-8000-000000000003",
+   "createTime": "2026-03-01T10:00:00Z",
+   "template": {
+    "scaling": {
+     "maxInstanceCount": 100
+    },
+    "containers": [
+     {
+      "resources": {
+       "limits": {
+        "cpu": "1",
+        "memory": "512Mi"
+       },
+       "cpuIdle": true
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "backups": [
+  {
+   "name": "projects/example-project-123456/locations/europe-west1/backupPlans/shop-daily/backups/b1",
+   "state": "SUCCEEDED",
+   "sizeBytes": "10737418240"
+  },
+  {
+   "name": ".../b2",
+   "state": "SUCCEEDED",
+   "sizeBytes": "5368709120"
+  },
+  {
+   "name": ".../b3",
+   "state": "FAILED",
+   "sizeBytes": "0"
+  }
+ ]
+}

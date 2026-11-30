@@ -12,9 +12,11 @@ import (
 // demoNow is the clock of the demo data in these tests.
 var demoNow = time.Date(2026, 11, 30, 10, 0, 0, 0, time.UTC)
 
-// demoTree is the tree of "costmap demo": the two made-up accounts with their findings.
+// demoTree is the tree of "costmap demo": the AWS and UpCloud accounts of the demo with their findings.
 func demoTree(currency string) *view.Tree {
-	scans := fake.Scans(demoNow)
+	// The layout tests and the golden files were made with the AWS and UpCloud accounts of the demo; the Google
+	// Cloud account (USD, like AWS) adds rows but no layout case of its own, so it is left out here.
+	scans := fake.Scans(demoNow)[:2]
 	for _, s := range scans {
 		findings.Annotate(s, demoNow)
 	}

@@ -489,8 +489,8 @@ func TestDemoIsWiredToNothingReal(t *testing.T) {
 	if err := a.seedDemo(); err != nil {
 		t.Fatal(err)
 	}
-	if n := len(a.st.LatestScans()); n != 2 {
-		t.Errorf("demo scans: %d, want 2", n)
+	if n := len(a.st.LatestScans()); n != 3 {
+		t.Errorf("demo scans: %d, want 3", n)
 	}
 
 	// The normal wiring keeps the real providers and the profile list.
@@ -764,5 +764,63 @@ func TestUIAndAdviseRefuseStrayArguments(t *testing.T) {
 		if code != exitUsage || out != "" || !strings.Contains(errw, `costmap `+name+`: unexpected argument "extra"`) {
 			t.Errorf("%s: code %d, stdout %q, stderr %q", name, code, out, errw)
 		}
+	}
+}
+
+// TestAddGoogleCloudAccount: "accounts add gcp" stores the project, the key path (absolute) and the quota project,
+// never a secret, and refuses a missing or malformed project id and a project that is already connected.
+func TestAddGoogleCloudAccount(t *testing.T) {
+	a, _ := testApp(t)
+	a.provs["gcp"] = &stub{}
+	var out, errw bytes.Buffer
+	for _, args := range [][]string{nil, {"--project", "Bad_Project"}, {"--project", "example-project-123456", "--quota-project", "x"}} {
+		if code := a.accountAdd("gcp", args, a.st.Config(), &out, &errw); code != exitUsage {
+			t.Errorf("%v: code %d", args, code)
+		}
+	}
+	args := []string{"--project", "example-project-123456", "--credentials", "key.json", "--quota-project", "example-quota-654321"}
+	if code := a.accountAdd("gcp", args, a.st.Config(), &out, &errw); code != exitOK {
+		t.Fatalf("code %d, stderr %q", code, errw.String())
+	}
+	accts := a.st.Config().Accounts
+	if len(accts) != 1 {
+		t.Fatalf("accounts %+v", accts)
+	}
+	ac := accts[0]
+	if ac.Provider != "gcp" || ac.GCPProject != "example-project-123456" || ac.GCPQuotaProject != "example-quota-654321" ||
+		!filepath.IsAbs(ac.GCPCredentials) || ac.SecretRef != "" || ac.Name != "Google Cloud example-project-123456" || !strings.HasPrefix(ac.ID, "gcp-") {
+		t.Errorf("account %+v", ac)
+	}
+	// The same project again: refused (by the free plan's limit here, by the duplicate check with a larger plan).
+	errw.Reset()
+	if code := a.accountAdd("gcp", []string{"--project", "example-project-123456"}, a.st.Config(), &out, &errw); code == exitOK || len(a.st.Config().Accounts) != 1 {
+		t.Errorf("second add: code %d, %q", code, errw.String())
+	}
+}
+
+func TestSetGoogleCloudQuotaProject(t *testing.T) {
+	a, _ := testApp(t)
+	cfg := a.st.Config()
+	cfg.Accounts = []config.Account{{ID: "gcp-1", Name: "G", Provider: "gcp", GCPProject: "example-project-123456"}, {ID: "aws-1", Name: "A", Provider: "aws", AWSProfile: "p"}}
+	if err := a.st.SaveConfig(cfg); err != nil {
+		t.Fatal(err)
+	}
+	var out, errw bytes.Buffer
+	for _, args := range [][]string{{"accounts", "set"}, {"accounts", "set", "gcp-1"}, {"accounts", "set", "gcp-1", "--quota-project", "Bad"}} {
+		if code := a.cmdAccounts(args[1:], &out, &errw); code != exitUsage {
+			t.Errorf("%v: %d", args, code)
+		}
+	}
+	if code := a.cmdAccounts([]string{"set", "aws-1", "--quota-project", "example-quota-654321"}, &out, &errw); code != exitFail {
+		t.Errorf("aws account: %d", code)
+	}
+	if code := a.cmdAccounts([]string{"set", "gcp-1", "--quota-project", "example-quota-654321"}, &out, &errw); code != exitOK {
+		t.Fatalf("set: %d %s", code, errw.String())
+	}
+	if q := a.st.Config().Accounts[0].GCPQuotaProject; q != "example-quota-654321" {
+		t.Errorf("quota %q", q)
+	}
+	if code := a.cmdAccounts([]string{"set", "gcp-1", "--quota-project", ""}, &out, &errw); code != exitOK || a.st.Config().Accounts[0].GCPQuotaProject != "" {
+		t.Errorf("clear: %d", code)
 	}
 }

@@ -1,0 +1,47 @@
+{
+ "kind": "storage#buckets",
+ "items": [
+  {
+   "kind": "storage#bucket",
+   "id": "example-shop-assets",
+   "name": "example-shop-assets",
+   "projectNumber": "123456789012",
+   "timeCreated": "2026-02-01T10:00:00.000Z",
+   "updated": "2026-02-01T10:00:00.000Z",
+   "location": "EUROPE-WEST1",
+   "locationType": "region",
+   "storageClass": "STANDARD",
+   "etag": "CAE=",
+   "labels": {
+    "env": "prod"
+   }
+  },
+  {
+   "kind": "storage#bucket",
+   "id": "example-shop-backups",
+   "name": "example-shop-backups",
+   "timeCreated": "2026-02-01T10:00:00.000Z",
+   "location": "EU",
+   "locationType": "multi-region",
+   "storageClass": "NEARLINE"
+  },
+  {
+   "kind": "storage#bucket",
+   "id": "example-shop-empty",
+   "name": "example-shop-empty",
+   "timeCreated": "2026-10-01T10:00:00.000Z",
+   "location": "EUROPE-WEST1",
+   "locationType": "region",
+   "storageClass": "STANDARD"
+  },
+  {
+   "kind": "storage#bucket",
+   "id": "example-shop-media",
+   "name": "example-shop-media",
+   "timeCreated": "2026-02-01T10:00:00.000Z",
+   "location": "EU",
+   "locationType": "multi-region",
+   "storageClass": "MULTI_REGIONAL"
+  }
+ ]
+}

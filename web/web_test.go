@@ -70,7 +70,9 @@ func TestFilesFollowTheContentPolicy(t *testing.T) {
 var linkTargets = []string{"https://moveinfra.eu/eu-cloud-prices/", "https://moveinfra.eu/", "https://moveinfra.eu/costmap/",
 	"https://moveinfra.eu/?ref=costmap#call",
 	// The page of the UpCloud Control Panel where API tokens are made ("Open the API tokens page").
-	"https://hub.upcloud.com/account/api-tokens"}
+	"https://hub.upcloud.com/account/api-tokens",
+	// The read-only custom role for Google Cloud in the public source ("docs/gcp-permissions.json on GitHub").
+	"https://github.com/moveinfra/costmap/blob/main/docs/gcp-permissions.json", "https://cloud.google.com/sdk/docs/install"}
 
 func TestPageReferencesOnlyEmbeddedFiles(t *testing.T) {
 	html := read(t, "index.html")

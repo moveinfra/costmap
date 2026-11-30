@@ -16,6 +16,7 @@ import (
 	"os/exec"
 	"os/signal"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"strings"
 	"syscall"
@@ -31,6 +32,7 @@ import (
 	"github.com/moveinfra/costmap/internal/fake"
 	"github.com/moveinfra/costmap/internal/findings"
 	"github.com/moveinfra/costmap/internal/fx"
+	"github.com/moveinfra/costmap/internal/gcp"
 	"github.com/moveinfra/costmap/internal/license"
 	"github.com/moveinfra/costmap/internal/model"
 	"github.com/moveinfra/costmap/internal/provider"
@@ -69,6 +71,11 @@ Usage:
   costmap accounts list
   costmap accounts add aws --profile NAME [--name LABEL]
   costmap accounts add upcloud [--name LABEL] [--token-env VAR]
+  costmap accounts add gcp --project PROJECT_ID [--credentials KEY_FILE] [--quota-project PROJECT_ID] [--name LABEL]
+                                  Google Cloud: Application Default Credentials (gcloud auth
+                                  application-default login), or a service-account key file
+  costmap accounts set ID --quota-project PROJECT_ID
+                                  Google Cloud: change the quota project of an account ("" for the default)
   costmap accounts remove ID
   costmap scan [--account ID] [--metrics all|cost|off] [--regions a,b] [--refresh-prices]
   costmap tree [--currency EUR|USD|native] [--account ID] [--depth N] [--show-free] [--no-color]
@@ -84,7 +91,8 @@ Usage:
   costmap csv | lines             export one row per cost line, as CSV or as JSON
   costmap advise [--no-redact] [--model ID] [--yes]     CostMap Pro: ask the AI advisor about the latest scans
   costmap license show | install KEY | remove     show the edition and plan; keys are for CostMap Pro
-  costmap policy                  print the read-only AWS policy CostMap needs
+  costmap policy [gcp]            print the read-only AWS policy CostMap needs, or with "gcp" the read-only
+                                  Google Cloud role, for "gcloud iam roles create"
   costmap version
 
 All amounts are estimates at public list prices unless marked "billed". Scans stay on this computer. The only
@@ -103,6 +111,9 @@ type app struct {
 	rates    func(ctx context.Context) fx.Rates // the EUR/USD rate; tests replace it
 }
 
+// gcpProjectRE is a Google Cloud project id, with the domain prefix of older projects (the rule of the server).
+var gcpProjectRE = regexp.MustCompile(`^([a-z0-9][a-z0-9.-]{0,60}[a-z0-9]:)?[a-z][a-z0-9-]{4,28}[a-z0-9]$`)
+
 func main() { os.Exit(run(os.Args[1:], os.Stdout, os.Stderr)) }
 
 func run(args []string, out, errw io.Writer) int {
@@ -118,6 +129,10 @@ func run(args []string, out, errw io.Writer) int {
 		fmt.Fprintln(out, "costmap", version)
 		return exitOK
 	case "policy":
+		if len(args) > 0 && args[0] == "gcp" {
+			fmt.Fprint(out, docs.GCPPermissions)
+			return exitOK
+		}
 		fmt.Fprint(out, docs.IAMPolicy)
 		return exitOK
 	case "demo":
@@ -197,6 +212,7 @@ func open(dir string, demo bool) (*app, error) {
 	a.provs = map[string]provider.Provider{
 		"aws":     awsp.New(cache),
 		"upcloud": upcloud.New(a.check.Get),
+		"gcp":     gcp.New(cache),
 		fake.ID:   fake.New(),
 	}
 	return a, nil
@@ -237,15 +253,16 @@ func (a *app) secretOf(acct config.Account) string {
 // profiles.
 func (a *app) deps() server.Deps {
 	d := server.Deps{
-		Store:     a.st,
-		Providers: a.provs,
-		Edition:   a.ed,
-		Rates:     a.rates,
-		Policy:    docs.IAMPolicy,
-		Version:   version,
-		Now:       time.Now,
-		OnScan:    func(s *model.Scan) { findings.Annotate(s, time.Now()) },
-		Checked:   findings.CheckedFor,
+		Store:          a.st,
+		Providers:      a.provs,
+		Edition:        a.ed,
+		Rates:          a.rates,
+		Policy:         docs.IAMPolicy,
+		GCPPermissions: docs.GCPPermissions,
+		Version:        version,
+		Now:            time.Now,
+		OnScan:         func(s *model.Scan) { findings.Annotate(s, time.Now()) },
+		Checked:        findings.CheckedFor,
 	}
 	if a.check != nil {
 		d.CheckSecrets = a.check
@@ -253,6 +270,7 @@ func (a *app) deps() server.Deps {
 	if !a.demo {
 		d.AWSProfiles = awsp.ListProfiles
 		d.AWSSetup = awssetup.New()
+		d.GCPLogin = gcp.NewLogin()
 	}
 	return d
 }
@@ -310,7 +328,7 @@ func cmdDemo(args []string, out, errw io.Writer) int {
 		fmt.Fprintln(errw, "costmap:", err)
 		return exitFail
 	}
-	fmt.Fprintln(out, "Demo data: two made-up accounts. Nothing here is real, no cloud account is contacted and nothing is kept.")
+	fmt.Fprintln(out, "Demo data: three made-up accounts. Nothing here is real, no cloud account is contacted and nothing is kept.")
 	return a.cmdUI(args, out, errw)
 }
 
@@ -396,7 +414,7 @@ func demoApp(ctx context.Context, dir string, rates func(context.Context) fx.Rat
 	return a, nil
 }
 
-// seedDemo stores the two made-up accounts with one scan of each and a few made-up earlier scans (fake.Earlier).
+// seedDemo stores the three made-up accounts with one scan of each and a few made-up earlier scans (fake.Earlier).
 func (a *app) seedDemo() error {
 	cfg := a.st.Config()
 	cfg.Accounts = append([]config.Account(nil), fake.DemoAccounts...)
@@ -455,8 +473,11 @@ func (a *app) cmdAccounts(args []string, out, errw io.Writer) int {
 		}
 		for _, ac := range cfg.Accounts {
 			src := ac.AWSProfile
-			if ac.Provider == "upcloud" {
+			switch ac.Provider {
+			case "upcloud":
 				src = strings.SplitN(ac.SecretRef, ":", 2)[0]
+			case "gcp":
+				src = ac.GCPProject
 			}
 			fmt.Fprintf(out, "%-16s %-8s %-24s %s\n", ac.ID, ac.Provider, ac.Name, src)
 		}
@@ -496,14 +517,16 @@ func (a *app) cmdAccounts(args []string, out, errw io.Writer) int {
 		}
 		fmt.Fprintln(out, "Removed", args[1])
 		return exitOK
+	case "set":
+		return a.accountSet(args[1:], cfg, out, errw)
 	case "add":
 		if len(args) < 2 {
-			fmt.Fprintln(errw, "usage: costmap accounts add aws|upcloud ...")
+			fmt.Fprintln(errw, "usage: costmap accounts add aws|upcloud|gcp ...")
 			return exitUsage
 		}
 		return a.accountAdd(args[1], args[2:], cfg, out, errw)
 	}
-	fmt.Fprintln(errw, "usage: costmap accounts list|add|remove")
+	fmt.Fprintln(errw, "usage: costmap accounts list|add|set|remove")
 	return exitUsage
 }
 
@@ -513,6 +536,9 @@ func (a *app) accountAdd(prov string, args []string, cfg config.File, out, errw 
 	profile := fs.String("profile", "", "AWS profile name from the shared AWS config")
 	name := fs.String("name", "", "label for this account")
 	tokenEnv := fs.String("token-env", "", "UpCloud: read the API token from this environment variable at every scan instead of storing it")
+	project := fs.String("project", "", "Google Cloud: the project id to scan")
+	credentials := fs.String("credentials", "", "Google Cloud: path of a service-account key file (default: Application Default Credentials)")
+	quota := fs.String("quota-project", "", "Google Cloud: the project requests with user credentials are counted against (default: the ADC quota project, else --project)")
 	if err := fs.Parse(args); err != nil {
 		return exitUsage
 	}
@@ -555,8 +581,31 @@ func (a *app) accountAdd(prov string, args []string, cfg config.File, out, errw 
 			}
 			acct.SecretRef = ref
 		}
+	case "gcp":
+		if !gcpProjectRE.MatchString(*project) || (*quota != "" && !gcpProjectRE.MatchString(*quota)) {
+			fmt.Fprintln(errw, "usage: costmap accounts add gcp --project PROJECT_ID [--credentials KEY_FILE] [--quota-project PROJECT_ID] [--name LABEL]")
+			return exitUsage
+		}
+		acct.ID, acct.GCPProject, acct.GCPQuotaProject = newID("gcp"), *project, *quota
+		if *credentials != "" {
+			abs, err := filepath.Abs(*credentials)
+			if err != nil {
+				fmt.Fprintln(errw, "costmap: --credentials:", err)
+				return exitUsage
+			}
+			acct.GCPCredentials = abs
+		}
+		if acct.Name == "" {
+			acct.Name = "Google Cloud " + *project
+		}
+		for _, ac := range cfg.Accounts {
+			if ac.Provider == "gcp" && ac.GCPProject == *project {
+				fmt.Fprintf(errw, "costmap: project %s is already connected as %s\n", *project, ac.ID)
+				return exitFail
+			}
+		}
 	default:
-		fmt.Fprintf(errw, "costmap: unknown provider %q (aws, upcloud)\n", prov)
+		fmt.Fprintf(errw, "costmap: unknown provider %q (aws, upcloud, gcp)\n", prov)
 		return exitUsage
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
@@ -597,6 +646,9 @@ func (a *app) accountAdd(prov string, args []string, cfg config.File, out, errw 
 		return exitFail
 	}
 	fmt.Fprintf(out, "Connected %s (%s, %s) as %s\n", acct.Name, prov, id.CloudID, acct.ID)
+	if id.Principal != "" {
+		fmt.Fprintln(out, "Signed in as", id.Principal)
+	}
 	for _, w := range id.Warnings {
 		fmt.Fprintln(out, "Note:", w)
 	}
@@ -683,7 +735,7 @@ func (a *app) cmdScan(args []string, out, errw io.Writer) int {
 		// entries before they are printed or stored.
 		secret := a.secretOf(acct)
 		scan, err := p.Scan(ctx, acct, opt, func(e provider.Event) {
-			if e.Status == "denied" || e.Status == "failed" {
+			if e.Status == "denied" || e.Status == "failed" || (e.Status == "skipped" && strings.HasPrefix(e.Message, "Enable the ")) {
 				fmt.Fprintf(errw, "  %s: %s %s\n", clean(e.Scope), e.Status, clean(secrets.Redact(e.Message, secret)))
 			}
 		})
@@ -1286,4 +1338,49 @@ func (a *app) cmdLicense(args []string, out, errw io.Writer) int {
 	}
 	fmt.Fprintln(errw, "usage: costmap license show|install KEY|remove")
 	return exitUsage
+}
+
+// accountSet changes what can change after an account was added: the quota project of a Google Cloud account.
+func (a *app) accountSet(args []string, cfg config.File, out, errw io.Writer) int {
+	const use = "usage: costmap accounts set ID --quota-project PROJECT_ID"
+	if len(args) < 1 || strings.HasPrefix(args[0], "-") {
+		fmt.Fprintln(errw, use)
+		return exitUsage
+	}
+	id := args[0]
+	fs := flag.NewFlagSet("accounts set", flag.ContinueOnError)
+	fs.SetOutput(errw)
+	quota := fs.String("quota-project", "", "Google Cloud: the project requests with user credentials are counted against (empty: the default)")
+	if err := fs.Parse(args[1:]); err != nil {
+		return exitUsage
+	}
+	set := false
+	fs.Visit(func(f *flag.Flag) { set = set || f.Name == "quota-project" })
+	if !set || fs.NArg() > 0 || (*quota != "" && !gcpProjectRE.MatchString(*quota)) {
+		fmt.Fprintln(errw, use)
+		return exitUsage
+	}
+	for i := range cfg.Accounts {
+		ac := &cfg.Accounts[i]
+		if ac.ID != id {
+			continue
+		}
+		if ac.Provider != "gcp" {
+			fmt.Fprintf(errw, "costmap: %s is not a Google Cloud account\n", id)
+			return exitFail
+		}
+		ac.GCPQuotaProject = *quota
+		if err := a.st.SaveConfig(cfg); err != nil {
+			fmt.Fprintln(errw, "costmap:", err)
+			return exitFail
+		}
+		if *quota == "" {
+			fmt.Fprintf(out, "%s: requests with user credentials are counted against the default quota project again.\n", id)
+		} else {
+			fmt.Fprintf(out, "%s: requests with user credentials are counted against %s. The next scan reads the prices again.\n", id, *quota)
+		}
+		return exitOK
+	}
+	fmt.Fprintf(errw, "costmap: no account with id %q\n", id)
+	return exitFail
 }

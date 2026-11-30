@@ -85,7 +85,7 @@ var ignoredTypes = map[string]map[string]bool{
 		"network-interface", "launch-template", "placement-group", "prefix-list", "vpc-peering-connection",
 		"vpc-flow-log", "customer-gateway", "vpn-gateway", "egress-only-internet-gateway",
 		"transit-gateway-route-table"),
-	"iam":                  set("role", "user"),
+	"iam":                  set("role", "user", "policy", "instance-profile", "oidc-provider", "saml-provider"),
 	"rds":                  set("pg", "og", "subgrp", "cluster-pg", "secgrp", "es"),
 	"memorydb":             set("parametergroup", "acl", "user"),
 	"elasticache":          set("user", "usergroup", "parametergroup", "subnetgroup", "securitygroup"),
@@ -100,10 +100,15 @@ var ignoredTypes = map[string]map[string]bool{
 	"elasticloadbalancing": set("targetgroup", "listener", "listener-rule"),
 	"dynamodb":             set("table/index", "table/stream"),
 	"ecs":                  set("task-definition", "capacity-provider", "task-set"),
-	"eks":                  set("addon", "access-entry", "podidentityassociation", "identityproviderconfig"),
-	"lambda":               set("layer", "code-signing-config"),
-	"kms":                  set("alias"),
-	"elasticfilesystem":    set("access-point"),
+	"eks": set("addon", "access-entry", "podidentityassociation", "identityproviderconfig",
+		// Pods run on the node group's EC2 instances (or Fargate, priced per pod by AWS but not tagged as a
+		// billable object); their cost is on the instances. Seen 2026-11-30: 253 tagged pods in one account.
+		"pod"),
+	"cloudformation":    set("stack", "stackset"),
+	"ses":               set("identity", "configuration-set"),
+	"lambda":            set("layer", "code-signing-config"),
+	"kms":               set("alias"),
+	"elasticfilesystem": set("access-point"),
 }
 
 func set(items ...string) map[string]bool {

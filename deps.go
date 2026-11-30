@@ -32,4 +32,6 @@ import (
 	_ "github.com/aws/aws-sdk-go-v2/service/sqs"
 	_ "github.com/aws/aws-sdk-go-v2/service/sts"
 	_ "github.com/zalando/go-keyring"
+	_ "golang.org/x/oauth2"
+	_ "golang.org/x/oauth2/google"
 )

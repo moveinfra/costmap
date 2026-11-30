@@ -1,0 +1,4 @@
+{"items": [
+  {"kind": "sql#instance", "state": "RUNNABLE", "databaseVersion": "POSTGRES_15", "settings": {"tier": "db-custom-2-7680", "dataDiskSizeGb": "100", "dataDiskType": "PD_SSD", "availabilityType": "REGIONAL", "activationPolicy": "ALWAYS", "edition": "ENTERPRISE", "userLabels": {"env": "prod"}}, "name": "shop-db", "region": "europe-west1", "gceZone": "europe-west1-b", "project": "example-project-123456", "instanceType": "CLOUD_SQL_INSTANCE", "createTime": "2026-02-01T10:00:00.000Z", "ipAddresses": [{"type": "PRIVATE", "ipAddress": "10.20.0.3"}], "selfLink": "https://sqladmin.googleapis.com/v1/projects/example-project-123456/instances/shop-db"},
+  {"kind": "sql#instance", "state": "RUNNABLE", "databaseVersion": "SQLSERVER_2019_STANDARD", "settings": {"tier": "db-custom-2-7680", "dataDiskSizeGb": "50", "dataDiskType": "PD_SSD", "availabilityType": "ZONAL"}, "name": "reports-mssql", "region": "europe-west1", "createTime": "2026-02-01T10:00:00.000Z"}
+]}

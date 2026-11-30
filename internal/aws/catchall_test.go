@@ -357,6 +357,10 @@ func TestIgnoreListMatchesTheResearchNote(t *testing.T) {
 		"ecs:task-definition", "ecs:capacity-provider", "ecs:task-set",
 		"eks:addon", "eks:access-entry", "eks:podidentityassociation", "eks:identityproviderconfig",
 		"lambda:layer", "lambda:code-signing-config", "kms:alias", "elasticfilesystem:access-point",
+		// Seen in a real account on 2026-11-30: tagged EKS pods (cost is on the nodes) and free IAM, CloudFormation and
+		// SES objects.
+		"eks:pod", "iam:policy", "iam:instance-profile", "iam:oidc-provider", "iam:saml-provider",
+		"cloudformation:stack", "cloudformation:stackset", "ses:identity", "ses:configuration-set",
 	}
 	n := 0
 	for _, types := range ignoredTypes {

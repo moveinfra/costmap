@@ -84,6 +84,8 @@ func ProviderLabel(id string) string {
 		return "AWS"
 	case "upcloud":
 		return "UpCloud"
+	case "gcp":
+		return "Google Cloud"
 	case "demo":
 		return "Demo"
 	}

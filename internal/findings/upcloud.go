@@ -71,29 +71,43 @@ const (
 	upLowCPUDays = 30
 )
 
-// upcloudServerLowCPU flags a started server whose CPU peak in UpCloud's monthly statistics is under 5%.
-// The statistics API gives whole percentages and no memory metric, and CPU alone does not prove that a server is
-// unused, so the finding carries no saving.
+// upcloudServerLowCPU flags a started server whose CPU in UpCloud's monthly statistics stays under 5%: the peak when
+// UpCloud reports a usable one, else the average, which the provider computes exactly from the CPU time of the period
+// (UpCloud rounds its percentages to whole numbers, so a "0 %" peak below that average is not kept). There is no
+// memory metric, and CPU alone does not prove that a server is unused, so the finding carries no saving.
 // Reads: Kind, State ("started"), Created, Usage.Days, Usage.CPUMax, Usage.CPUAvg.
 func upcloudServerLowCPU(c *scanIndex, r *model.Resource) (model.Finding, bool) {
 	if r.Kind != kindUpServer || r.State != "started" {
 		return model.Finding{}, false
 	}
 	u := r.Usage
-	if u == nil || u.Days < upLowCPUDays || u.CPUMax == nil || !c.olderThan(r, upLowCPUDays*day) {
+	if u == nil || u.Days < upLowCPUDays || !c.olderThan(r, upLowCPUDays*day) {
 		return model.Finding{}, false
 	}
-	if !(*u.CPUMax >= 0 && *u.CPUMax < upLowCPUMaxPercent) {
+	var evidence, title string
+	switch {
+	case u.CPUMax != nil:
+		if !(*u.CPUMax >= 0 && *u.CPUMax < upLowCPUMaxPercent) {
+			return model.Finding{}, false
+		}
+		title = "CPU peak under 5% in the last month."
+		evidence = fmt.Sprintf("CPU peak %s%% in UpCloud's monthly statistics", num(*u.CPUMax))
+		if u.CPUAvg != nil && *u.CPUAvg >= 0 {
+			evidence += fmt.Sprintf(", average %s%%", num(*u.CPUAvg))
+		}
+	case upExactCPUAvg(u):
+		if !(*u.CPUAvg >= 0 && *u.CPUAvg < upLowCPUMaxPercent) {
+			return model.Finding{}, false
+		}
+		title = "CPU average under 5% in the last month."
+		evidence = fmt.Sprintf("CPU average %s%% over 30 days, from the CPU time in UpCloud's statistics", num(*u.CPUAvg))
+	default:
 		return model.Finding{}, false
-	}
-	evidence := fmt.Sprintf("CPU peak %s%% in UpCloud's monthly statistics", num(*u.CPUMax))
-	if u.CPUAvg != nil && *u.CPUAvg >= 0 {
-		evidence += fmt.Sprintf(", average %s%%", num(*u.CPUAvg))
 	}
 	f := model.Finding{
 		Code: codeUpServerLowCPU, Badge: "low-cpu", RuleSource: sourceCostMap,
-		Title: "CPU peak under 5% in the last month.",
-		Evidence: sentence(evidence+".", "UpCloud reports whole percentages and no memory use.",
+		Title: title,
+		Evidence: sentence(evidence+".", "UpCloud reports no memory use.",
 			"Saving not computed: CPU alone does not show whether the server can be removed or made smaller."),
 	}
 	return f, true
@@ -129,6 +143,15 @@ func upcloudStorageUnattached(c *scanIndex, r *model.Resource) (model.Finding, b
 		Title:    "Not attached to any server.",
 		Evidence: sentence(spec, "UpCloud bills a detached storage device by its size."),
 	}
+	// UpCloud's Kubernetes CSI driver names its volumes "pvc-<uuid>". Such a volume is detached whenever no pod uses
+	// it (a scaled-down deployment, a node group at 0 nodes), so detached does not mean forgotten. Seen 2026-11-30:
+	// 215 of 393 storages in one account.
+	if strings.HasPrefix(r.Name, "pvc-") {
+		f.Title = "Kubernetes volume not attached to any server."
+		f.Evidence = sentence(spec, "UpCloud bills a detached storage device by its size.",
+			"Its name shows a Kubernetes persistent volume: it is detached while no pod uses it, for example when its node group is scaled to zero.",
+			"Check in the cluster (kubectl get pv) whether its claim still exists before deleting it.")
+	}
 	c.exactOwn(&f, r)
 	return f, true
 }
@@ -151,4 +174,14 @@ func upcloudIPUnattached(c *scanIndex, r *model.Resource) (model.Finding, bool) 
 	}
 	c.exactOwn(&f, r)
 	return f, true
+}
+
+// upExactCPUAvg is true when the usage has an average computed from the CPU time of the period (Extra["cpu_hours"]),
+// not only UpCloud's rounded percentage.
+func upExactCPUAvg(u *model.Usage) bool {
+	if u == nil || u.CPUAvg == nil {
+		return false
+	}
+	_, ok := u.Extra["cpu_hours"]
+	return ok
 }

@@ -1,0 +1,29 @@
+{
+ "kind": "compute#addressList",
+ "items": [
+  {
+   "id": "8101",
+   "creationTimestamp": "2026-04-01T09:00:00.000-07:00",
+   "name": "shop-lb-ip",
+   "address": "198.51.100.7",
+   "status": "IN_USE",
+   "selfLink": "https://www.googleapis.com/compute/v1/projects/example-project-123456/global/addresses/shop-lb-ip",
+   "users": [
+    "https://www.googleapis.com/compute/v1/projects/example-project-123456/global/forwardingRules/shop-https"
+   ],
+   "networkTier": "PREMIUM",
+   "addressType": "EXTERNAL",
+   "ipVersion": "IPV4"
+  },
+  {
+   "id": "8102",
+   "creationTimestamp": "2026-04-01T09:00:00.000-07:00",
+   "name": "spare-global",
+   "address": "198.51.100.9",
+   "status": "RESERVED",
+   "selfLink": "https://www.googleapis.com/compute/v1/projects/example-project-123456/global/addresses/spare-global",
+   "addressType": "EXTERNAL",
+   "ipVersion": "IPV4"
+  }
+ ]
+}

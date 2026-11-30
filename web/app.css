@@ -604,6 +604,7 @@ details.card > summary h2 { display: inline; }
 .btn.cta-btn { border-color: var(--teal); color: var(--teal); background: var(--panel); }
 .btn.cta-btn:hover { background: var(--teal-bg); }
 .cta .hint { font-size: 12.5px; }
+.cta .cta-offer { flex-basis: 100%; font-size: 13px; font-weight: 600; color: var(--teal); }
 .cta-link { font-weight: 600; font-size: 13px; }
 .sec-title { font-size: 16px; margin-top: 6px; }
 .table td.best .amt { color: var(--teal); font-weight: 700; }
@@ -631,3 +632,4 @@ details.card > summary h2 { display: inline; }
 .prices tr.eu td { background: color-mix(in srgb, var(--teal-bg) 55%, transparent); }
 .badge.eu { background: var(--teal-bg); border-color: var(--teal-border); color: var(--teal); }
 .pricebar .pb-range { fill: var(--s1); opacity: 0.35; }
+.notice .who { margin-top: 4px; font-weight: 600; overflow-wrap: anywhere; }

@@ -1,0 +1,517 @@
+{
+ "skus": [
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0002-0002",
+   "skuId": "A001-0002-0002",
+   "description": "Storage PD Capacity in Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Storage",
+    "resourceGroup": "PDStandard",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.mo",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 44000000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte month",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0002-0003",
+   "skuId": "A001-0002-0003",
+   "description": "SSD backed PD Capacity in Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Storage",
+    "resourceGroup": "SSD",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.mo",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 187000000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte month",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0002-0004",
+   "skuId": "A001-0002-0004",
+   "description": "Regional Balanced PD Capacity in Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Storage",
+    "resourceGroup": "SSD",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.mo",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 220000000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte month",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0002-0005",
+   "skuId": "A001-0002-0005",
+   "description": "Storage PD Snapshot in EU",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Storage",
+    "resourceGroup": "PDSnapshot",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "eu"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.mo",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 29000000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte month",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "eu"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0002-0006",
+   "skuId": "A001-0002-0006",
+   "description": "Regional Storage PD Snapshot in Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Storage",
+    "resourceGroup": "PDSnapshot",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.mo",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 26000000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte month",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0003-0001",
+   "skuId": "A001-0003-0001",
+   "description": "External IP Charge on a Standard VM",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Network",
+    "resourceGroup": "IpAddress",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1",
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 5000000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1",
+     "us-central1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0003-0002",
+   "skuId": "A001-0003-0002",
+   "description": "External IP Charge on a Spot Preemptible VM",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Network",
+    "resourceGroup": "IpAddress",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1",
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2500000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1",
+     "us-central1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0003-0003",
+   "skuId": "A001-0003-0003",
+   "description": "Static Ip Charge",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Network",
+    "resourceGroup": "IpAddress",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1",
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 10000000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1",
+     "us-central1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0004-0001",
+   "skuId": "A001-0004-0001",
+   "description": "Network Load Balancing: Forwarding Rule Minimum Service Charge in Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Network",
+    "resourceGroup": "LoadBalancing",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 25000000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0004-0002",
+   "skuId": "A001-0004-0002",
+   "description": "Network Load Balancing: Forwarding Rule Additional Service Charge in Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Network",
+    "resourceGroup": "LoadBalancing",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 10000000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "europe-west1"
+    ]
+   }
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A001-0004-0003",
+   "skuId": "A001-0004-0003",
+   "description": "Global External Application Load Balancer Forwarding Rule Minimum",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Network",
+    "resourceGroup": "LoadBalancing",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "global"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 25000000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ],
+   "serviceProviderName": "Google",
+   "geoTaxonomy": {
+    "type": "REGIONAL",
+    "regions": [
+     "global"
+    ]
+   }
+  }
+ ],
+ "nextPageToken": ""
+}

@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"path/filepath"
 	"regexp"
 	"sort"
 	"strconv"
@@ -36,6 +37,7 @@ const (
 	demoProvider    = license.DemoProvider
 	awsProvider     = "aws"
 	upcloudProvider = "upcloud"
+	gcpProvider     = "gcp"
 
 	checkTimeout = 30 * time.Second
 	// previewTimeout bounds GET /api/advisor/preview. The preview is built on this computer and sends nothing (the
@@ -49,8 +51,11 @@ const (
 )
 
 var (
-	regionRE = regexp.MustCompile(`^[a-z0-9-]{1,40}$`)
-	modelRE  = regexp.MustCompile(`^[A-Za-z0-9._:\[\]-]{0,100}$`)
+	// gcpProjectRE is a Google Cloud project id (6 to 30 characters), with the domain prefix of older projects
+	// ("example.com:my-project").
+	gcpProjectRE = regexp.MustCompile(`^([a-z0-9][a-z0-9.-]{0,60}[a-z0-9]:)?[a-z][a-z0-9-]{4,28}[a-z0-9]$`)
+	regionRE     = regexp.MustCompile(`^[a-z0-9-]{1,40}$`)
+	modelRE      = regexp.MustCompile(`^[A-Za-z0-9._:\[\]-]{0,100}$`)
 )
 
 type apiError struct {
@@ -133,16 +138,19 @@ func cleanText(s string, max int) (string, bool) {
 // ---- state ----
 
 type accountView struct {
-	ID         string     `json:"id"`
-	Name       string     `json:"name"`
-	Provider   string     `json:"provider"`
-	AWSProfile string     `json:"aws_profile"`
-	CloudID    string     `json:"cloud_id"`
-	LastScan   *time.Time `json:"last_scan"`
-	Resources  int        `json:"resources"`
-	Gaps       int        `json:"gaps"`
-	Scanning   bool       `json:"scanning"`
-	Locked     bool       `json:"locked"` // beyond the plan's account limit: kept, not scanned
+	ID         string `json:"id"`
+	Name       string `json:"name"`
+	Provider   string `json:"provider"`
+	AWSProfile string `json:"aws_profile"`
+	GCPProject string `json:"gcp_project,omitempty"`
+	// GCPQuotaProject is the quota project set for a Google Cloud account (empty: the default).
+	GCPQuotaProject string     `json:"gcp_quota_project,omitempty"`
+	CloudID         string     `json:"cloud_id"`
+	LastScan        *time.Time `json:"last_scan"`
+	Resources       int        `json:"resources"`
+	Gaps            int        `json:"gaps"`
+	Scanning        bool       `json:"scanning"`
+	Locked          bool       `json:"locked"` // beyond the plan's account limit: kept, not scanned
 	// LastError is the message of the last scan of the account when that scan failed since CostMap was started;
 	// empty otherwise. The stored scan, if any, is then an older one.
 	LastError string `json:"last_error,omitempty"`
@@ -183,7 +191,7 @@ func (s *Server) accountViews(cfg config.File, plan license.Plan, scans []*model
 	failed := s.lastFailures()
 	out := make([]accountView, 0, len(cfg.Accounts))
 	for _, a := range cfg.Accounts {
-		v := accountView{ID: a.ID, Name: a.Name, Provider: a.Provider, AWSProfile: a.AWSProfile,
+		v := accountView{ID: a.ID, Name: a.Name, Provider: a.Provider, AWSProfile: a.AWSProfile, GCPProject: a.GCPProject, GCPQuotaProject: a.GCPQuotaProject,
 			Scanning: scanning[a.ID], Locked: locked[a.ID], LastError: failed[a.ID]}
 		if sc := latest[a.ID]; sc != nil {
 			t := sc.Finished
@@ -261,6 +269,11 @@ type accountRequest struct {
 	Name       string `json:"name"`
 	AWSProfile string `json:"aws_profile"`
 	Token      string `json:"token"`
+	// Google Cloud: the project id, the path of a service-account key file (empty: Application Default
+	// Credentials) and the quota project for user credentials (empty: the default, see config.Account).
+	GCPProject      string `json:"gcp_project"`
+	GCPCredentials  string `json:"gcp_credentials"`
+	GCPQuotaProject string `json:"gcp_quota_project"`
 }
 
 // String keeps a request out of any log or error text by accident: the token is never printed.
@@ -293,10 +306,39 @@ func (s *Server) validAccountRequest(w http.ResponseWriter, req *accountRequest)
 			return false
 		}
 		req.AWSProfile = ""
+	case gcpProvider:
+		req.AWSProfile, req.Token = "", "" // Google Cloud accounts never take a pasted secret
+		req.GCPProject = strings.TrimSpace(req.GCPProject)
+		if !gcpProjectRE.MatchString(req.GCPProject) {
+			fail(w, http.StatusBadRequest, "bad_request", "Enter a Google Cloud project id (6 to 30 lowercase letters, digits and hyphens).")
+			return false
+		}
+		req.GCPQuotaProject = strings.TrimSpace(req.GCPQuotaProject)
+		if req.GCPQuotaProject != "" && !gcpProjectRE.MatchString(req.GCPQuotaProject) {
+			fail(w, http.StatusBadRequest, "bad_request", "Enter the quota project as a Google Cloud project id, or leave it empty.")
+			return false
+		}
+		path, ok := cleanText(req.GCPCredentials, 1024)
+		if req.GCPCredentials != "" && (!ok || !filepath.IsAbs(path)) {
+			fail(w, http.StatusBadRequest, "bad_request", "Enter the full path of the service-account key file, or leave it empty to use Application Default Credentials.")
+			return false
+		}
+		req.GCPCredentials = ""
+		if ok {
+			req.GCPCredentials = filepath.Clean(path)
+		}
 	default:
 		req.AWSProfile, req.Token = "", ""
 	}
+	if req.Provider != gcpProvider {
+		req.GCPProject, req.GCPCredentials, req.GCPQuotaProject = "", "", ""
+	}
 	return true
+}
+
+// gcpFields copies the Google Cloud part of a request into an account.
+func (a accountRequest) gcpFields(acct *config.Account) {
+	acct.GCPProject, acct.GCPCredentials, acct.GCPQuotaProject = a.GCPProject, a.GCPCredentials, a.GCPQuotaProject
 }
 
 func randomHex(n int) string {
@@ -311,6 +353,7 @@ func (s *Server) checkAccount(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	acct := config.Account{ID: "check", Name: "check", Provider: req.Provider, AWSProfile: req.AWSProfile}
+	req.gcpFields(&acct)
 	if req.Token != "" {
 		// Providers read tokens only through a reference. A token under check is not an account yet, so it must not
 		// reach the keychain or the secrets file: it is held in memory under a throwaway reference for the duration
@@ -359,13 +402,15 @@ func (s *Server) createAccount(w http.ResponseWriter, r *http.Request) {
 	defer s.cfgMu.Unlock()
 	cfg := s.d.Store.Config()
 	for _, a := range cfg.Accounts {
-		if a.Provider == req.Provider && (req.Provider == demoProvider || (req.Provider == awsProvider && a.AWSProfile == req.AWSProfile)) {
+		if a.Provider == req.Provider && (req.Provider == demoProvider || (req.Provider == awsProvider && a.AWSProfile == req.AWSProfile) ||
+			(req.Provider == gcpProvider && a.GCPProject == req.GCPProject)) {
 			fail(w, http.StatusBadRequest, "bad_request", "This account is already connected.")
 			return
 		}
 	}
 
 	acct := config.Account{Name: name, Provider: req.Provider, AWSProfile: req.AWSProfile}
+	req.gcpFields(&acct)
 	for {
 		acct.ID = req.Provider + "-" + randomHex(4)
 		taken := false
@@ -409,7 +454,7 @@ func (s *Server) createAccount(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]accountView{
-		"account": {ID: acct.ID, Name: acct.Name, Provider: acct.Provider, AWSProfile: acct.AWSProfile},
+		"account": {ID: acct.ID, Name: acct.Name, Provider: acct.Provider, AWSProfile: acct.AWSProfile, GCPProject: acct.GCPProject},
 	})
 }
 
@@ -907,7 +952,7 @@ func (s *Server) putSettings(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) getPolicy(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, http.StatusOK, map[string]string{"policy": s.d.Policy})
+	writeJSON(w, http.StatusOK, map[string]string{"policy": s.d.Policy, "gcp_permissions": s.d.GCPPermissions})
 }
 
 func (s *Server) postLicense(w http.ResponseWriter, r *http.Request) {

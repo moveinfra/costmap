@@ -1,0 +1,204 @@
+{
+ "skus": [
+  {
+   "name": "services/E505-1604-58F8/skus/E001-0001-0001",
+   "skuId": "E001-0001-0001",
+   "description": "Regional Internal Application Load Balancer Forwarding Rule Minimum Service Charge in Finland",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Network",
+    "resourceGroup": "LoadBalancing",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-north1"
+   ],
+   "pricingInfo": [
+    {
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 25000000
+        }
+       }
+      ]
+     },
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "services/E505-1604-58F8/skus/E001-0001-0002",
+   "skuId": "E001-0001-0002",
+   "description": "Network Load Balancing: Forwarding Rule Minimum Service Charge in Finland",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Network",
+    "resourceGroup": "LoadBalancing",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-north1"
+   ],
+   "pricingInfo": [
+    {
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 25000000
+        }
+       }
+      ]
+     },
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "services/E505-1604-58F8/skus/E001-0001-0003",
+   "skuId": "E001-0001-0003",
+   "description": "Network Load Balancing: Forwarding Rule Additional Service Charge in Finland",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Network",
+    "resourceGroup": "LoadBalancing",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-north1"
+   ],
+   "pricingInfo": [
+    {
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 10000000
+        }
+       }
+      ]
+     },
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "services/E505-1604-58F8/skus/E001-0001-0004",
+   "skuId": "E001-0001-0004",
+   "description": "Network Load Balancing: Data Processing Charge in Finland",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Network",
+    "resourceGroup": "LoadBalancing",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-north1"
+   ],
+   "pricingInfo": [
+    {
+     "pricingExpression": {
+      "usageUnit": "GiBy",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 8000000
+        }
+       }
+      ]
+     },
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "services/E505-1604-58F8/skus/E001-0002-0001",
+   "skuId": "E001-0002-0001",
+   "description": "Static Ip Charge",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Network",
+    "resourceGroup": "IpAddress",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-north1",
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 10000000
+        }
+       }
+      ]
+     },
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "services/E505-1604-58F8/skus/E001-0003-0001",
+   "skuId": "E001-0003-0001",
+   "description": "NAT Gateway: Uptime charge",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Network",
+    "resourceGroup": "NAT",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1",
+    "europe-north1"
+   ],
+   "pricingInfo": [
+    {
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 1400000
+        }
+       }
+      ]
+     },
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ]
+  }
+ ]
+}

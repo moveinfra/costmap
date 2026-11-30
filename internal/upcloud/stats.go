@@ -1,6 +1,7 @@
 package upcloud
 
 import (
+	"math"
 	"strconv"
 	"strings"
 )
@@ -102,4 +103,35 @@ func (a *statAnswer) variable(title string) (statVariable, bool) {
 		}
 	}
 	return statVariable{}, false
+}
+
+// cpuAverage is the average CPU use in percent from the CPU time of a period: cpuHours of CPU time over periodHours
+// on cores cores. It is false when an input makes no sense. The result is capped at 100.
+func cpuAverage(cpuHours, periodHours float64, cores int) (float64, bool) {
+	if cpuHours < 0 || periodHours <= 0 || cores <= 0 {
+		return 0, false
+	}
+	avg := cpuHours / (periodHours * float64(cores)) * 100
+	if avg > 100 {
+		avg = 100
+	}
+	return math.Round(avg*100) / 100, true
+}
+
+// serverCores is the number of CPU cores of a server: core_number when the answer has it, else the plan name
+// ("2xCPU-4GB" -> 2). 0 when neither tells.
+func serverCores(s *server) int {
+	if s.CoreNumber.Set && s.CoreNumber.V > 0 {
+		return int(s.CoreNumber.V)
+	}
+	if i := strings.Index(s.Plan, "xCPU"); i > 0 {
+		j := i
+		for j > 0 && s.Plan[j-1] >= '0' && s.Plan[j-1] <= '9' {
+			j--
+		}
+		if n, err := strconv.Atoi(s.Plan[j:i]); err == nil && n > 0 {
+			return n
+		}
+	}
+	return 0
 }

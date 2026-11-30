@@ -1,0 +1,40 @@
+{
+ "kind": "compute#forwardingRuleAggregatedList",
+ "items": {
+  "regions/europe-west1": {
+   "forwardingRules": [
+    {
+     "kind": "compute#forwardingRule",
+     "id": "6001",
+     "creationTimestamp": "2026-04-01T09:00:00.000-07:00",
+     "name": "internal-api",
+     "region": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-west1",
+     "IPAddress": "10.132.0.60",
+     "IPProtocol": "TCP",
+     "ports": [
+      "80"
+     ],
+     "backendService": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-west1/backendServices/api",
+     "loadBalancingScheme": "INTERNAL",
+     "selfLink": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-west1/forwardingRules/internal-api"
+    }
+   ]
+  },
+  "regions/europe-north1": {
+   "forwardingRules": [
+    {
+     "id": "6201",
+     "creationTimestamp": "2026-04-01T09:00:00.000-07:00",
+     "name": "north-nlb",
+     "region": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-north1",
+     "IPAddress": "203.0.113.80",
+     "IPProtocol": "TCP",
+     "portRange": "80-80",
+     "target": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-north1/targetPools/web",
+     "loadBalancingScheme": "EXTERNAL",
+     "selfLink": "https://www.googleapis.com/compute/v1/projects/example-project-123456/regions/europe-north1/forwardingRules/north-nlb"
+    }
+   ]
+  }
+ }
+}

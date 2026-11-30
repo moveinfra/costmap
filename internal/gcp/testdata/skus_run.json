@@ -1,0 +1,173 @@
+{
+ "skus": [
+  {
+   "name": "services/152E-C115-5142/skus/R001-0001-0001",
+   "skuId": "R001-0001-0001",
+   "description": "CPU Allocation Time (tier 1)",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1",
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "pricingExpression": {
+      "usageUnit": "s",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 18000
+        }
+       }
+      ]
+     },
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "services/152E-C115-5142/skus/R001-0001-0002",
+   "skuId": "R001-0001-0002",
+   "description": "Memory Allocation Time (tier 1)",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1",
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "pricingExpression": {
+      "usageUnit": "GiBy.s",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2000
+        }
+       }
+      ]
+     },
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "services/152E-C115-5142/skus/R001-0001-0003",
+   "skuId": "R001-0001-0003",
+   "description": "Idle Min-Instance CPU Allocation Time (tier 1)",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1",
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "pricingExpression": {
+      "usageUnit": "s",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2000
+        }
+       }
+      ]
+     },
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "services/152E-C115-5142/skus/R001-0001-0004",
+   "skuId": "R001-0001-0004",
+   "description": "Idle Min-Instance Memory Allocation Time (tier 1)",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1",
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "pricingExpression": {
+      "usageUnit": "GiBy.s",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 200
+        }
+       }
+      ]
+     },
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "services/152E-C115-5142/skus/R001-0001-0005",
+   "skuId": "R001-0001-0005",
+   "description": "CPU Request Time (tier 1)",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "pricingExpression": {
+      "usageUnit": "s",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 24000
+        }
+       }
+      ]
+     },
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ]
+  }
+ ]
+}

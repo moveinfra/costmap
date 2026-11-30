@@ -67,7 +67,7 @@ shots.push(
   { name: "detail-rds-desktop", route: RDS, ready: DETAIL_READY, full: true },
   // Another display currency than that of the account: the hint and every amount in both.
   { name: "detail-eur-desktop", route: IDLE, ready: DETAIL_READY, steps: [["click", "#cur-eur"], ["waitText", "#tab-panel .about-pop", "Shown in EUR"]], after: [["click", "#cur-usd"], ["waitText", ".pill.est", "$"]] },
-  { name: "detail-prices-eur-desktop", route: IDLE + "?tab=prices", ready: "#prices-table", steps: [["click", "#cur-eur"], ["waitText", "#prices-table", "≈"]], after: [["click", "#cur-usd"], ["waitText", ".pill.est", "$"]] },
+  { name: "detail-prices-eur-desktop", route: IDLE + "?tab=prices", ready: "#prices-table", steps: [["click", "#cur-eur"], ["waitText", "#prices-table", "€"]], after: [["click", "#cur-usd"], ["waitText", ".pill.est", "$"]] },
   // The donut of the categories with one row focused from the keyboard: its slice and its row are highlighted.
   { name: "home-donut-focus-desktop", route: "#/", ready: ".donut-fig", steps: [["sleep", 800], ["focus", ".donut-legend li:nth-child(2) .dl-row"], ["wait", ".donut.has-hi .slice-link.hi"], ["sleep", 250]], after: [["blur"]] },
   { name: "home-donut-focus-desktop-dark", route: "#/", ready: ".donut-fig", dark: true, steps: [["sleep", 800], ["focus", ".donut-legend li:nth-child(2) .dl-row"], ["wait", ".donut.has-hi .slice-link.hi"], ["sleep", 250]], after: [["blur"]] },
@@ -80,7 +80,7 @@ shots.push(
   // The resource page: one number with "Compare", the totals at the bottom of the Cost tab, no summary sentence.
   { name: "detail-header-desktop", route: ATTACHED, ready: DETAIL_READY, steps: [["wait", "#eu-from"], ["absent", "#compare-link"], ["absent", "#conclusion"], ["absent", "#tile-billed"], ["absent", "#tile-with"], ["absent", "#attached-items"], ["wait", "#tab-panel .cost-totals"]] },
   // The comparison: the section of the overview, its page, and the part of the Prices tab, with the call.
-  { name: "home-eu-desktop", route: "#/", ready: "#eu-compare", steps: [["waitText", "#eu-coverage", "Compared "], ["wait", "#call-btn[href='https://moveinfra.eu/?ref=costmap#call']"], ["scrollTo", "#eu-compare"]] },
+  { name: "home-eu-desktop", route: "#/", ready: "#eu-compare", steps: [["waitText", "#eu-coverage", "Compared "], ["wait", "#call-btn[href='https://moveinfra.eu/?ref=costmap#call']"], ["waitText", "#eu-compare .cta-offer", "Get CostMap Pro free for one month after the call."], ["scrollTo", "#eu-compare"]] },
   { name: "home-eu-phone-dark", route: "#/", ready: "#eu-compare", view: PHONE, dark: true, steps: [["scrollTo", "#eu-compare"]] },
   { name: "compare-eq-desktop", route: "#/compare", ready: "#eu-summary", steps: [["click", ".eq-btn"], ["wait", ".eq-row:not([hidden])"], ["sleep", 200], ["waitText", "#main", "Not compared"]] },
   { name: "prices-eu-desktop", route: ATTACHED + "?tab=prices", ready: "#prices-table", steps: [["wait", "#prices-table tr.eu"], ["waitText", "#prices-table", "EU-owned clouds"], ["waitText", "#eu-foot", "CC BY 4.0"], ["absent", "#eu-prices-table"], ["scrollTo", "#prices-table tbody.eu-group"]] },
@@ -90,7 +90,7 @@ shots.push(
     steps: [["waitText", "#prices-table", "Other EU clouds"], ["waitText", "#prices-table", "Hetzner"], ["absent", "#prices-table tr.eu"], ["absent", "#eu-from"], ["absent", "#call-btn"], ["absent", "a[href*='ref=costmap']"]] }))),
   { name: "prices-upcloud-storage-desktop", route: res("01aa1111-2222-4333-8444-555566660002") + "?tab=prices", ready: "#prices-table", steps: [["waitText", "#prices-table", "Other EU clouds"], ["absent", "#eu-from"]] },
   // The green "from ... on EU clouds" of a header opens its panel with the four providers and the call; Esc closes it.
-  { name: "detail-eu-from-desktop", route: ATTACHED, ready: "#eu-from", steps: [["click", "#eu-from > summary"], ["wait", "#eu-from[open] #eu-from-call[href='https://moveinfra.eu/?ref=costmap#call']"], ["waitText", "#eu-from .eu-pop", "Want the details and a fixed price for the move?"]] },
+  { name: "detail-eu-from-desktop", route: ATTACHED, ready: "#eu-from", steps: [["click", "#eu-from > summary"], ["wait", "#eu-from[open] #eu-from-call[href='https://moveinfra.eu/?ref=costmap#call']"], ["waitText", "#eu-from .eu-pop", "Want the details and a fixed price for the move?"], ["waitText", "#eu-from .eu-pop .cta-offer", "CostMap Pro free for one month"]] },
   { name: "detail-eu-from-phone", route: ATTACHED, ready: "#eu-from", view: PHONE, steps: [["click", "#eu-from > summary"], ["wait", "#eu-from[open] .eu-mini"]] },
   { name: "account-eu-from-desktop", route: ACCT, ready: "#eu-from-acct", steps: [["waitText", "#eu-from-acct", "of the cost"], ["click", "#eu-from-acct > summary"], ["wait", "#eu-from-acct[open] #eu-from-acct-call"]] },
   { name: "home-eu-from-desktop", route: "#/", ready: "#eu-from-all", steps: [["waitText", "#eu-from-all", "of the cost"], ["click", "#eu-from-all > summary"], ["wait", "#eu-from-all[open] .eu-mini li.best"]] },
@@ -98,7 +98,7 @@ shots.push(
   { name: "home-360", route: "#/", ready: ".summary", view: SMALL },
   { name: "kind-360", route: KIND, ready: ".table.list", view: SMALL },
   { name: "drawer-phone", route: ACCT, ready: ".summary", view: PHONE, steps: [["click", "#menu-btn"], ["sleep", 300]] },
-  { name: "add-desktop", route: "#/add", ready: "#add-aws", steps: [["wait", "#soon-google-cloud[aria-disabled=true]"], ["absent", ".choice.soon[href]"], ["absent", "a.choice.soon"]] },
+  { name: "add-desktop", route: "#/add", ready: "#add-aws", steps: [["wait", "a#add-gcp[href='#/add/gcp']"], ["absent", "#soon-google-cloud"], ["wait", "#soon-microsoft-azure[aria-disabled=true]"], ["absent", ".choice.soon[href]"], ["absent", "a.choice.soon"]] },
   { name: "add-phone", route: "#/add", ready: "#add-aws", view: PHONE, full: true },
   { name: "add-phone-dark", route: "#/add", ready: "#add-aws", view: PHONE, dark: true, full: true },
   { name: "add-desktop-dark", route: "#/add", ready: "#add-aws", dark: true },
@@ -136,6 +136,18 @@ shots.push(
   { name: "add-aws-mfa-desktop", scenario: "empty,mfa", route: "#/add/aws", ready: "#setup-base", steps: [["select", "#setup-base", "staging"], ["click", "#setup-start"], ["waitText", "#setup-stop", "MFA code"], ["absent", "#setup-open"]] },
   { name: "add-aws-stackfail-desktop", scenario: "empty,stackfail", route: "#/add/aws", ready: "#setup-base", steps: [["select", "#setup-base", "default"], ["click", "#setup-start"], ["wait", "#setup-poll"], ["click", "#setup-poll"], ["waitText", "#setup-status", "ROLLBACK_COMPLETE", 30000], ["waitText", "#setup-status", "Invalid principal"], ["absent", "#setup-write"]] },
   { name: "add-aws-manual-desktop", scenario: "empty", route: "#/add/aws", ready: "#aws-manual", full: true, steps: [["click", "#aws-manual > summary"], ["wait", "#policy-text"]] },
+  // Google Cloud: the command to sign in with its copy button, the project, Check access with the identity it
+  // found (and a project it may not read), the role folded with its link.
+  ...[["desktop", DESKTOP], ["phone", PHONE]].flatMap(([size, view]) => [false, true].map((dark) => ({ name: `add-gcp-${size}${dark ? "-dark" : ""}`, scenario: "empty", route: "#/add/gcp", ready: "#gcp-project", view, dark,
+    steps: [["waitText", "#gcp-cmd", "gcloud auth application-default login"], ["wait", "#gcp-copy"], ["wait", "#gcp-key"], ["wait", "#gcp-quota"], ["wait", "#gcp-perms"]] }))),
+  { name: "add-gcp-check-desktop", scenario: "empty", route: "#/add/gcp", ready: "#gcp-project", steps: [["type", "#gcp-project", "example-project-123456"], ["click", "#gcp-check"], ["waitText", "#gcp-identity", "jane@example.com"], ["waitText", "#gcp-identity", "Example Shop"], ["wait", "#gcp-add:not([disabled])"]] },
+  { name: "add-gcp-error-desktop", scenario: "empty", route: "#/add/gcp", ready: "#gcp-project", errorsExpected: true, steps: [["type", "#gcp-project", "broken-project"], ["click", "#gcp-check"], ["waitText", "#gcp-identity", "resourcemanager.projects.get"], ["wait", "#gcp-add[disabled]"]] },
+  { name: "add-gcp-perms-desktop", scenario: "empty", route: "#/add/gcp", ready: "#gcp-perms", full: true, steps: [["click", "#gcp-perms > summary"], ["wait", "#gcp-perms-text"], ["waitText", "#gcp-perms", "roles/cloudsql.viewer"], ["wait", "#gcp-perms-link[href='https://github.com/moveinfra/costmap/blob/main/docs/gcp-permissions.json']"]] },
+  // Google Cloud: "Sign in with Google" runs gcloud (faked by the dev server for 3 seconds), then checks the access
+  // again; without gcloud the install link. The quota project of a connected project in Settings.
+  { name: "add-gcp-signin-desktop", scenario: "empty", route: "#/add/gcp", ready: "#gcp-signin", steps: [["type", "#gcp-project", "example-project-123456"], ["click", "#gcp-signin"], ["waitText", "#gcp-signin-status", "A browser window opened"], ["waitText", "#gcp-identity", "jane@example.com", 15000]] },
+  { name: "add-gcp-nogcloud-desktop", scenario: "empty,nogcloud", route: "#/add/gcp", ready: "#gcp-signin", steps: [["click", "#gcp-signin"], ["wait", "#gcp-install[href='https://cloud.google.com/sdk/docs/install']"], ["wait", "#gcp-cmd"]] },
+  { name: "settings-gcp-desktop", scenario: "gcp", route: "#/settings", ready: "#gcp-settings", steps: [["type", "#gcp-quota-gcp-5e6f7a", "example-quota-654321"], ["click", "#gcp-quota-save-gcp-5e6f7a"], ["waitText", "#gcp-settings", "Saved. The next scan reads the prices again"]] },
   { name: "add-upcloud-empty-phone", scenario: "empty", route: "#/add/upcloud", ready: "#up-open", view: PHONE, steps: [["waitText", "#up-advice", "allowed IP range"]] },
   // The AI review of one resource: the button, what would be sent, the answer.
   { name: "detail-ai-consent-desktop", scenario: "pro", route: IDLE + "?tab=ai", ready: "#ai-ask", steps: [["click", "#ai-ask"], ["wait", "#ai-send"]] },
@@ -150,6 +162,7 @@ const DEMO_VOLUME = demoRes("arn:aws:ec2:eu-central-1:123456789012:volume/vol-09
 const DEMO_LOGS = demoRes("arn:aws:logs:eu-central-1:123456789012:log-group:/aws/lambda/order-events");
 const DEMO_ENDPOINT = demoRes("arn:aws:ec2:eu-central-1:123456789012:vpc-endpoint/vpce-0a48c77e4e3633a9f");
 const DEMO_SERVER = demoRes("00130994-1a6d-4679-8a3f-d087d95580e4");
+const DEMO_GCP_WEB = demoRes("//compute.googleapis.com/projects/example-project-123456/zones/europe-west1-b/instances/web-1");
 const DEMO_JENKINS = demoRes("arn:aws:ec2:eu-central-1:123456789012:instance/i-0f4a2d3d9b84b4699");
 const demoPages = [
   ["home", "#/", ".summary .total"], ["account", "#/a/demo-aws", ".summary .total"], ["upcloud", "#/a/demo-upcloud", ".summary .total"],
@@ -167,6 +180,10 @@ for (const [name, route, ready] of demoPages) {
 demoShots.push(
   { name: "demo-add-aws-desktop", route: "#/add/aws", ready: "#demo-note", steps: [["absent", "#aws-add"], ["absent", "#up-token"], ["absent", "#policy-text"],
     ["waitText", "#demo-note", "The demo cannot connect real accounts. Run costmap without demo to connect one."]] },
+  { name: "demo-add-gcp-desktop", route: "#/add/gcp", ready: "#demo-note", steps: [["absent", "#gcp-project"], ["absent", "#gcp-add"]] },
+  // The made-up Google Cloud project: its account page and an instance with its finding and the EU clouds.
+  { name: "demo-account-gcp-desktop", route: "#/a/demo-gcp", ready: ".summary .total", steps: [["waitText", ".side-title", "example-project-123456"]] },
+  { name: "demo-detail-gcp-desktop", route: DEMO_GCP_WEB, ready: DETAIL_READY, steps: [["waitText", "#main", "n2-standard-4"], ["wait", "#eu-from"]] },
   // The detail opened from a link, with nothing clicked before: a volume names the instance it is attached to,
   // a log group with nothing but an upper bound shows "up to", not "not priced", units follow their quantity.
   { name: "demo-detail-attached-to-desktop", route: DEMO_VOLUME, ready: DETAIL_READY, steps: [["waitText", "#attached-to", "api-1"], ["noText", "#attached-to", "arn:aws"]] },
@@ -269,6 +286,8 @@ class Page {
       case "clickText": await this.wait(a); return this.eval(`[...document.querySelectorAll(${q})].find((e) => e.textContent.includes(${JSON.stringify(b)})).click()`);
       case "wait": return this.wait(a, b);
       case "select": await this.wait(a); return this.eval(`(() => { const e = document.querySelector(${q}); e.value = ${JSON.stringify(b)}; e.dispatchEvent(new Event("change")); })()`);
+      // "type" fills a text field as typing would: the value, then an input event.
+      case "type": await this.wait(a); return this.eval(`(() => { const e = document.querySelector(${q}); e.value = ${JSON.stringify(b)}; e.dispatchEvent(new Event("input")); })()`);
       case "waitText": return this.waitText(a, b, c);
       case "sleep": return sleep(a);
       // The box scrolls neither sideways itself nor holds anything wider than it (the navigation column).

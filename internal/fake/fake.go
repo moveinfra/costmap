@@ -1,6 +1,7 @@
 // Package fake is the demo provider. It contacts no cloud: it returns a fixed, internally consistent sample scan so
 // that CostMap can be tried without credentials. The account name selects the flavour: a name that contains
-// "upcloud" (any case) gives an UpCloud-like scan in EUR, every other name an AWS-like scan in USD.
+// "upcloud" (any case) gives an UpCloud-like scan in EUR, one that contains "gcp" or "google" a Google Cloud-like scan
+// in USD, every other name an AWS-like scan in USD.
 //
 // The sample uses the list prices recorded in docs/research/aws-pricing.md and docs/research/upcloud-api.md on
 // PriceDate. Every cost line says "Demo data" in its Source. Identifiers are made up: the AWS account id is the
@@ -58,6 +59,9 @@ func (p *Provider) Check(ctx context.Context, acct config.Account) (provider.Ide
 	if isUpCloud(acct) {
 		return provider.Identity{CloudID: upcloudUser, Detail: "Demo account with UpCloud-like sample data. No cloud is contacted."}, nil
 	}
+	if isGCP(acct.Name) {
+		return provider.Identity{CloudID: gcpProject, Detail: "Demo account with Google Cloud-like sample data. No cloud is contacted."}, nil
+	}
 	return provider.Identity{CloudID: awsAccount, Detail: "Demo account with AWS-like sample data. No cloud is contacted."}, nil
 }
 
@@ -70,9 +74,12 @@ func (p *Provider) Scan(ctx context.Context, acct config.Account, _ provider.Opt
 	}
 	now := p.clock()
 	var s *sample
-	if isUpCloud(acct) {
+	switch {
+	case isUpCloud(acct):
 		s = buildUpCloud(now)
-	} else {
+	case isGCP(acct.Name):
+		s = buildGCP(now)
+	default:
 		s = buildAWS(now)
 	}
 	send := func(ev provider.Event) {
@@ -166,10 +173,11 @@ type step struct {
 	gap       *model.Gap // set when the step ends in a gap instead of "done"
 }
 
-// DemoAccounts are the two made-up accounts of "costmap demo": one of each flavour.
+// DemoAccounts are the three made-up accounts of "costmap demo": one of each flavour.
 var DemoAccounts = []config.Account{
 	{ID: "demo-aws", Name: "Demo AWS", Provider: ID},
 	{ID: "demo-upcloud", Name: "Demo UpCloud", Provider: ID},
+	{ID: "demo-gcp", Name: "Demo GCP", Provider: ID},
 }
 
 // Scans returns one scan of each demo account as it would be at now, without the delays of the simulated scan.

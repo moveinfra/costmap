@@ -1,0 +1,70 @@
+{
+ "skus": [
+  {
+   "name": "services/5490-F7B7-8DF6/skus/F001-0001-0001",
+   "skuId": "F001-0001-0001",
+   "description": "Backup for GKE Backup Management in Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "ApplicationServices",
+    "resourceGroup": "BackupManagement",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "pricingExpression": {
+      "usageUnit": "mo",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "1",
+         "nanos": 0
+        }
+       }
+      ]
+     },
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "name": "services/5490-F7B7-8DF6/skus/F001-0001-0002",
+   "skuId": "F001-0001-0002",
+   "description": "Backup for GKE Backup Storage in Belgium",
+   "category": {
+    "serviceDisplayName": "x",
+    "resourceFamily": "Storage",
+    "resourceGroup": "BackupStorage",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "pricingExpression": {
+      "usageUnit": "GiBy.mo",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 28000000
+        }
+       }
+      ]
+     },
+     "effectiveTime": "2026-11-28T08:00:00.000Z"
+    }
+   ]
+  }
+ ]
+}

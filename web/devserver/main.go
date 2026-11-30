@@ -46,13 +46,16 @@ type account struct {
 	Name       string `json:"name"`
 	Provider   string `json:"provider"`
 	AWSProfile string `json:"aws_profile"`
-	CloudID    string `json:"cloud_id"`
-	LastScan   string `json:"last_scan"`
-	Resources  int    `json:"resources"`
-	Gaps       int    `json:"gaps"`
-	Scanning   bool   `json:"scanning"`
-	Locked     bool   `json:"locked"`               // beyond the plan's account limit: kept, not scanned
-	LastError  string `json:"last_error,omitempty"` // the message of its last scan when that scan failed
+	GCPProject string `json:"gcp_project,omitempty"`
+	// GCPQuotaProject is the quota project set for a Google Cloud account.
+	GCPQuotaProject string `json:"gcp_quota_project,omitempty"`
+	CloudID         string `json:"cloud_id"`
+	LastScan        string `json:"last_scan"`
+	Resources       int    `json:"resources"`
+	Gaps            int    `json:"gaps"`
+	Scanning        bool   `json:"scanning"`
+	Locked          bool   `json:"locked"`               // beyond the plan's account limit: kept, not scanned
+	LastError       string `json:"last_error,omitempty"` // the message of its last scan when that scan failed
 }
 
 type plan struct {
@@ -107,6 +110,9 @@ type server struct {
 	subs    map[chan event]bool
 	nextID  int
 	polls   int // answers of POST /api/aws/setup/stack so far
+	// gcpLogin is the fake "gcloud auth application-default login": its state and when it was started.
+	gcpLogin      string
+	gcpLoginSince time.Time
 }
 
 func main() {
@@ -154,6 +160,11 @@ func (s *server) applyScenarios() {
 	}
 	if s.scen["scanfail"] && len(s.st.Accounts) > 1 {
 		s.st.Accounts[1].LastError = "Could not sign in to UpCloud: the API token has expired."
+	}
+	if s.scen["gcp"] {
+		// A connected Google Cloud project without a scan yet, for the settings of its quota project.
+		s.st.Accounts = append(s.st.Accounts, account{ID: "gcp-5e6f7a", Name: "shop-gcp", Provider: "gcp",
+			GCPProject: "example-project-123456", CloudID: "example-project-123456"})
 	}
 	if s.scen["nodemo"] {
 		s.st.DemoProvider = false
@@ -221,6 +232,9 @@ func (s *server) routes(web string) http.Handler {
 	mux.HandleFunc("GET /api/advisor/resource/preview", s.handlePreview)
 	mux.HandleFunc("POST /api/advisor/resource", s.handleRun)
 	mux.HandleFunc("POST /api/data/delete", s.handleDataDelete)
+	mux.HandleFunc("PUT /api/accounts/{id}", s.handleUpdateAccount)
+	mux.HandleFunc("GET /api/gcp/login", s.handleGCPLogin)
+	mux.HandleFunc("POST /api/gcp/login", s.handleGCPLogin)
 	mux.HandleFunc("POST /api/aws/setup/start", s.handleSetupStart)
 	mux.HandleFunc("POST /api/aws/setup/stack", s.handleSetupStack)
 	mux.HandleFunc("POST /api/aws/setup/profile", s.handleSetupProfile)
@@ -332,9 +346,13 @@ type accountRequest struct {
 	Name       string `json:"name"`
 	AWSProfile string `json:"aws_profile"`
 	Token      string `json:"token"`
+	// Google Cloud: the project, an optional key file path and an optional quota project.
+	GCPProject      string `json:"gcp_project"`
+	GCPCredentials  string `json:"gcp_credentials"`
+	GCPQuotaProject string `json:"gcp_quota_project"`
 }
 
-// checkIdentity fakes provider.Check: the profile "broken" and the token "bad" fail.
+// checkIdentity fakes provider.Check: the profile "broken", the token "bad" and the project "broken-project" fail.
 func (s *server) checkIdentity(req accountRequest) (fixture string, problem string) {
 	switch req.Provider {
 	case "aws":
@@ -353,6 +371,15 @@ func (s *server) checkIdentity(req accountRequest) (fixture string, problem stri
 			return "", "UpCloud answered 401: authentication failed."
 		}
 		return "identity_upcloud.json", ""
+	case "gcp":
+		project := strings.TrimSpace(req.GCPProject)
+		if project == "" {
+			return "", "Enter a Google Cloud project id."
+		}
+		if project == "broken-project" {
+			return "", "The credentials may not call resourcemanager.projects.get on project broken-project."
+		}
+		return "identity_gcp.json", ""
 	case "demo":
 		return "", ""
 	}
@@ -414,6 +441,9 @@ func (s *server) handleAddAccount(w http.ResponseWriter, r *http.Request) {
 	}
 	s.nextID++
 	a := account{ID: fmt.Sprintf("%s-dev%03d", req.Provider, s.nextID), Name: strings.TrimSpace(req.Name), Provider: req.Provider, AWSProfile: req.AWSProfile, CloudID: id.CloudID}
+	if req.Provider == "gcp" {
+		a.GCPProject = strings.TrimSpace(req.GCPProject)
+	}
 	if a.Name == "" {
 		a.Name = a.ID
 	}
@@ -535,6 +565,10 @@ func (s *server) startScan(ids []string, step time.Duration) {
 			if a.Provider == "upcloud" {
 				regions = []string{"account"}
 				services = []string{"servers", "storages", "networks", "databases", "billing summary"}
+			}
+			if a.Provider == "gcp" {
+				regions = []string{"all regions"}
+				services = []string{"compute instances", "disks", "addresses", "snapshots", "forwarding rules", "cloud sql", "buckets", "gke", "monitoring", "prices"}
 			}
 			total := 0
 			if a.Provider != "aws" {
@@ -1220,4 +1254,61 @@ func (s *server) handleSetupVerify(w http.ResponseWriter, r *http.Request) {
 	time.Sleep(500 * time.Millisecond)
 	sendJSON(w, http.StatusOK, map[string]any{"profile": req.Profile, "account_id": setupAccount,
 		"arn": "arn:aws:sts::111122223333:assumed-role/CostMapReadOnly-CostMapReadOnly-1Q2W3E4R5T6Y/aws-go-sdk-1", "regions": 17})
+}
+
+// handleGCPLogin fakes the sign-in with gcloud: POST starts it, it runs for 3 seconds and then is done. With the
+// scenario "nogcloud" gcloud is not installed.
+func (s *server) handleGCPLogin(w http.ResponseWriter, r *http.Request) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	const cmd = "gcloud auth application-default login"
+	if r.Method == http.MethodPost {
+		if s.scen["nogcloud"] {
+			sendJSON(w, http.StatusOK, map[string]string{"state": "missing", "command": cmd, "install_url": "https://cloud.google.com/sdk/docs/install",
+				"message": "The gcloud CLI is not installed (it is not on PATH)."})
+			return
+		}
+		if s.gcpLogin != "running" {
+			s.gcpLogin, s.gcpLoginSince = "running", time.Now()
+		}
+	}
+	if s.gcpLogin == "running" && time.Since(s.gcpLoginSince) > 3*time.Second {
+		s.gcpLogin = "done"
+	}
+	st := map[string]string{"state": s.gcpLogin, "command": cmd}
+	switch s.gcpLogin {
+	case "":
+		st["state"] = "idle"
+	case "running":
+		st["message"] = "A browser window opened. Finish the sign-in there; CostMap checks the access again when it is done."
+	case "done":
+		st["message"] = "Signed in. The Application Default Credentials are stored on this computer."
+	}
+	sendJSON(w, http.StatusOK, st)
+}
+
+// handleUpdateAccount changes the quota project of a Google Cloud account.
+func (s *server) handleUpdateAccount(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		GCPQuotaProject *string `json:"gcp_quota_project"`
+	}
+	if !decode(w, r, &req) {
+		return
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for i := range s.st.Accounts {
+		a := &s.st.Accounts[i]
+		if a.ID != r.PathValue("id") {
+			continue
+		}
+		if a.Provider != "gcp" || req.GCPQuotaProject == nil {
+			sendError(w, http.StatusBadRequest, "bad_request", "Only the quota project of a Google Cloud account can be changed.")
+			return
+		}
+		a.GCPQuotaProject = strings.TrimSpace(*req.GCPQuotaProject)
+		sendJSON(w, http.StatusOK, map[string]any{"account": a})
+		return
+	}
+	sendError(w, http.StatusNotFound, "not_found", "No such account.")
 }

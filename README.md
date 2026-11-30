@@ -1,13 +1,13 @@
 # CostMap
 
-CostMap is one local Go binary that reads your AWS and UpCloud accounts and shows the resources it finds with an
+CostMap is one local Go binary that reads your AWS, Google Cloud and UpCloud accounts and shows the resources it finds with an
 estimated monthly cost at public list prices. It prints a tree in the terminal and serves a web page on this computer
 only. It only reads: it never creates, changes or deletes anything in a cloud account.
 
 The amounts are estimates, not an invoice. CostMap does not find everything in an account and does not price
 everything it finds; the sections "What is scanned" and "What no estimate covers" say where the limits are.
 
-- **Read-only.** List, Describe and Get calls on AWS, GET requests on UpCloud. No Cost Explorer, nothing that writes.
+- **Read-only.** List, Describe and Get calls on AWS, GET requests on Google Cloud and UpCloud. No Cost Explorer, nothing that writes.
 - **Local.** Scans stay on this computer. No telemetry, no account, no licence server.
 - **Honest numbers.** What cannot be read is "not scanned", what cannot be priced is "not priced"; neither is ever a
   silent zero.
@@ -62,7 +62,7 @@ and `make eu-prices` (refreshes the built-in copy of the EU Cloud Price Index, s
 bin/costmap demo
 ```
 
-This opens the page with two made-up accounts. No cloud account is contacted. The demo keeps its data in a temporary
+This opens the page with three made-up accounts (AWS-, UpCloud- and Google Cloud-like). No cloud account is contacted. The demo keeps its data in a temporary
 directory that is removed when the command stops. The page still asks the European Central Bank for the EUR/USD
 reference rate (see "Network connections"). The demo cannot connect real accounts: its "Add an account" page says so
 and shows no connect form. Run `costmap` without `demo` to connect one. So that the charts over time have something
@@ -90,6 +90,7 @@ tag. The bundle needs no inline script or style and makes no request outside its
 bin/costmap policy                                  # print the read-only AWS policy CostMap needs
 bin/costmap accounts add aws --profile NAME         # connect an AWS profile
 bin/costmap accounts add upcloud                    # connect UpCloud; asks for the API token
+bin/costmap accounts add gcp --project PROJECT_ID   # connect Google Cloud (after gcloud auth application-default login)
 bin/costmap scan                                    # read the accounts
 bin/costmap tree                                    # show the result in the terminal
 bin/costmap                                         # or open the local page
@@ -100,7 +101,7 @@ bin/costmap                                         # or open the local page
 The page has three columns. On the far left, a rail: the overview of all accounts, one badge per connected account
 (two letters of its name, the provider, and a bar under it: green when the last scan read everything, amber when it
 has gaps or resources without a price, red when it failed, grey before the first scan, moving while a scan runs), a
-"+" that adds an AWS or UpCloud account (other providers are shown as coming soon), and Advisor and Settings at the bottom. Next to
+"+" that adds an AWS, Google Cloud or UpCloud account (other providers are shown as coming soon), and Advisor and Settings at the bottom. Next to
 it, the navigation of the selected account: its overview, findings, what is not priced, what was not scanned, the
 scan, and one group per category with its resource kinds and their counts. On the right, the page itself, under a
 breadcrumb with the currency switch, the time of the scan, Rescan and Export.
@@ -153,7 +154,7 @@ the navigation open from the Menu button.
 ## On EU clouds
 
 `costmap compare` and the page "On EU clouds" (`#/compare`, and a section of the overview of all accounts) put the
-AWS resources of the latest scans next to their nearest equivalents on the EU-owned clouds UpCloud, Hetzner,
+AWS and Google Cloud resources of the latest scans next to their nearest equivalents on the EU-owned clouds UpCloud, Hetzner,
 Scaleway and OVHcloud, at list prices. It is an estimate, not a quote. The prices are a copy of MoveInfra's
 [EU Cloud Price Index](https://moveinfra.eu/eu-cloud-prices/) of 2026-11-21 built into the binary
 (`internal/eucompare/index.json`, CC BY 4.0, "EU Cloud Price Index by MoveInfra"; a subset, values unchanged), so
@@ -169,6 +170,9 @@ equivalents:
 - **EBS volumes** at the provider's block storage price per GB, whatever their type; **S3 Standard** at its object
   storage price per GB (other storage classes are named as not compared); **load balancers** at one managed load
   balancer each; **EKS clusters** at one control plane (Hetzner: three small servers you run).
+- **Google Cloud** by the same rules: Compute Engine instances by their vCPU and memory, Cloud SQL like RDS,
+  persistent disks and Cloud Storage Standard per GB, one load balancer per priced forwarding rule (the rules covered
+  by the minimum charge of another are free and not listed), one control plane per GKE cluster.
 - **Not compared**, and listed with the reason, never dropped: public IPv4 addresses, NAT gateways, snapshots,
   licensed operating systems and database engines, and services without an equivalent in the index. Data transfer is
   on AWS an upper bound only and is in no total. The totals say "Compared: N of M AWS resources, X% of the AWS run
@@ -178,8 +182,8 @@ equivalents:
 
 `costmap compare [--currency EUR|USD|native] [--format text|json|csv]` prints the totals per provider, every row and
 the reasons; `--format json` is the answer of `GET /api/compare`. The page and the command line offer a call about
-the move: a plain link to https://moveinfra.eu/?ref=costmap#call ("Book a free call about the move"), which opens
-only when you click it; nothing is sent. `make eu-prices EU_PRICES=<checkout of moveinfra/eu-cloud-prices>`
+the move: a plain link to https://moveinfra.eu/?ref=costmap#call ("Book a free call about the move", with the line "Get CostMap Pro free for one month after the
+call."), which opens only when you click it; nothing is sent. `make eu-prices EU_PRICES=<checkout of moveinfra/eu-cloud-prices>`
 refreshes the copy of the index from a local checkout.
 
 ## Commands
@@ -192,6 +196,8 @@ refreshes the copy of the index from a local checkout.
 | `costmap accounts list` | List the connected accounts. |
 | `costmap accounts add aws --profile NAME [--name LABEL]` | Connect the AWS account behind a named profile. |
 | `costmap accounts add upcloud [--name LABEL] [--token-env VAR]` | Connect an UpCloud account. |
+| `costmap accounts add gcp --project PROJECT_ID [--credentials KEY_FILE] [--quota-project PROJECT_ID] [--name LABEL]` | Connect a Google Cloud project, with Application Default Credentials or a service-account key file (see "Connecting accounts"). |
+| `costmap accounts set ID --quota-project PROJECT_ID` | Change the quota project of a Google Cloud account. |
 | `costmap accounts remove ID` | Remove an account, its stored scans and its stored token. |
 | `costmap scan [--account ID] [--metrics all\|cost\|off] [--regions a,b] [--refresh-prices]` | Read the connected accounts and store the result. |
 | `costmap tree [--currency EUR\|USD\|native] [--account ID] [--depth N] [--show-free] [--no-color]` | Print the latest scans as a tree. |
@@ -201,7 +207,7 @@ refreshes the copy of the index from a local checkout.
 | `costmap csv`, `costmap lines` | Export one row per cost line, as CSV or as JSON (`schema_version` and `lines`). |
 | `costmap advise [--no-redact] [--model ID] [--yes]` | The AI advisor of the official build. The open edition has none: it says so, sends nothing and ends with exit code 4. |
 | `costmap license show`, `costmap license install KEY`, `costmap license remove` | `show` prints the edition and its plan. The open edition has no licence keys: `install` and `remove` end with exit code 4. |
-| `costmap policy` | Print the read-only AWS policy. |
+| `costmap policy`, `costmap policy gcp` | Print the read-only AWS policy, or the read-only Google Cloud role (`docs/gcp-permissions.json`). |
 | `costmap version` | Print the version. |
 
 Exit codes: 0 success, 1 failure, 2 wrong usage, 3 the scan finished but parts could not be read, 4 beyond the plan
@@ -265,6 +271,39 @@ https://hub.upcloud.com/account/api-tokens (Account, API tokens; in a workspace:
 where the token is made; paste it, "Check access", then add. By default the token is stored in the system keychain. With
 `--token-env VAR` nothing is stored: CostMap reads the token from that environment variable at every scan.
 
+**Google Cloud.** CostMap reads one project per account and sends only GET requests; a test fails if the code
+names any other method, and the HTTP client refuses anything but a GET before it leaves the computer (the OAuth token
+exchange of the Google sign-in library is the one exception). It signs in in one of two ways:
+
+- **Application Default Credentials** (the default): install the gcloud CLI and run
+  `gcloud auth application-default login` once, or press "Sign in with Google" on the page: CostMap then runs that
+  one command itself (found on PATH, no shell, nothing else of gcloud), a browser window opens for the sign-in, and
+  the page checks the access again when it is done. Without gcloud the page links to its install guide. CostMap never
+  enables an API or changes anything in a project. CostMap then acts with the roles of your Google account; "Check
+  access" on the page, and `costmap accounts add gcp`, say which account that is. Requests made with user
+  credentials carry a quota project (the `x-goog-user-project` header), which must have the APIs below enabled and in
+  which your account needs `serviceusage.services.use` (`roles/serviceusage.serviceUsageConsumer`): the one given
+  with `--quota-project` (on the page "Billing/quota project, optional"), else the quota project of the Application
+  Default Credentials, else the scanned project.
+- **A service-account key file** (`--credentials KEY_FILE`, on the page its full path): only keys of type
+  `service_account` are accepted. CostMap stores the path, not the key, and reads the file at every check and scan.
+  Requests of a service account carry no quota project.
+
+The identity needs `roles/viewer`, `roles/cloudsql.viewer`, `roles/gkebackup.viewer` and `roles/run.viewer` on the
+project, or the custom role in
+`docs/gcp-permissions.json` (`costmap policy gcp` prints it), which holds the permissions CostMap uses and no other; a test
+derives them from the source and fails when the two differ. Create it with gcloud (`iam roles create` with the file) and
+grant it on the project. To tell which organization a project
+belongs to (only the official build needs this), CostMap reads the project and the folders above it
+(`resourcemanager.projects.get`, `resourcemanager.folders.get`). The APIs used are Compute Engine, Cloud SQL Admin,
+Cloud Storage, Kubernetes Engine, Backup for GKE, Cloud Run Admin, Cloud Monitoring, Cloud Resource Manager and Cloud Billing (the public price
+catalog, which needs no permission). An API that is not enabled is a "not scanned" entry that names the API and the
+project to enable it in, with a link to that page of the Google Cloud console; it never fails the scan. The price
+catalog needs only the Cloud Billing API, enabled in the quota project: to leave the scanned project unchanged, use a
+project of your own as the quota project. It can be changed after the account was added, in Settings (Google
+Cloud) or with `costmap accounts set ID --quota-project PROJECT_ID` (an empty value returns to the default); the next
+scan reads the prices again.
+
 ## What is scanned
 
 ### AWS
@@ -310,6 +349,28 @@ Container registries, managed inference services and network peerings are not re
 resource-usage counters show any of them, the scan reports them as "not scanned"; they are in no total. An UpCloud
 service that is in neither list is not reported at all.
 
+### Google Cloud
+
+CostMap reads Compute Engine instances (all zones; the machine type gives vCPU and memory, custom types are read from
+their name), persistent disks, static external IP addresses (regional and global) and the ephemeral external
+addresses of instances, disk snapshots, forwarding rules (regional and global; they stand for the load balancers),
+Cloud SQL instances, Cloud Storage buckets, GKE clusters, Cloud NAT gateways (on Cloud Routers), Backup for GKE
+plans (with the sizes of their kept backups) and Cloud Run services. Internal addresses are free and not listed.
+A NAT gateway is priced per VM that uses it (the running VMs without an external address in its network and region,
+at most 32); a Backup for GKE plan by its protected pods, with the storage of its backups as an "up to" amount
+(backups of a disk share data); a Cloud Run service only for its minimum instances, which bill all the time:
+requests and further instance time are usage, which CostMap does not read. With metrics,
+it reads the CPU utilisation of running instances for the last 30 days (average, peak and 99.5th percentile of the
+hourly peaks) and the size of each bucket per storage class (`storage/total_bytes`) from Cloud Monitoring.
+
+Not read: Cloud Functions, App Engine, BigQuery, Pub/Sub, Filestore, Memorystore, Spanner, Cloud DNS, VPN and
+Interconnect, internet egress, Artifact Registry and the other services; they are in no total.
+Not priced, with the reason: Spot VMs, sole-tenant nodes, GPUs and local SSDs (noted on the instance), custom types
+with extended memory, shared-core N1 types, Hyperdisk and extreme persistent disks, archive snapshots, SQL Server and
+Enterprise Plus editions of Cloud SQL and its shared-core tiers, data processed by load balancers, Autopilot pod
+resources, Cloud Storage operations, retrieval and network, data processed by NAT gateways, Cloud Run services
+without minimum instances, and buckets whose size could not be read.
+
 ### When a call fails
 
 A call that is denied, throttled or fails becomes a "not scanned" entry with the reason; it is never shown as zero.
@@ -317,7 +378,8 @@ The tree and the page list these entries under "Not scanned (N)" in the account 
 scan read everything has no such group.
 A total above such an entry is marked "at least". The one exception is an entry marked "information only": a read
 that adds no resource and no amount to the estimate failed (on UpCloud the account name, the resource counters, the
-billed amounts, the transfer allowance or the server statistics). Such an entry is listed, and the total above it
+billed amounts, the transfer allowance or the server statistics; on Google Cloud the CPU utilisation and the bucket
+sizes, whose buckets then say why they are not priced). Such an entry is listed, and the total above it
 stays as it is. `costmap scan` ends with exit code 3 when the scan has any "not scanned" entry.
 
 ## How the amounts are computed
@@ -325,7 +387,7 @@ stays as it is. `costmap scan` ends with exit code 3 when the scan has any "not 
 Every cost line says what it is based on, with its formula and its price source.
 
 - **List price.** The configuration found now, at the public on-demand list price, for a full month. A month is 730
-  hours for AWS. For UpCloud it is 672 hours for fixed server plans and their backup add-on, and 720 hours for
+  hours for AWS and Google Cloud. For UpCloud it is 672 hours for fixed server plans and their backup add-on, and 720 hours for
   everything else.
 - **Measured.** Usage read from the provider for a stated window, at list price. On AWS these lines cover the data
   processed by NAT gateways and VPC endpoints in the last 30 days. Measured usage is not extrapolated to a longer
@@ -342,7 +404,11 @@ Every cost line says what it is based on, with its formula and its price source.
 
 **Prices.** AWS prices come from the AWS Price List Query API (`pricing:GetProducts`) and are cached on this
 computer: a price that was found for 7 days, a "no price" answer for 1 day. `costmap scan --refresh-prices` ignores
-the cache. UpCloud prices come from the price list of the UpCloud API at every scan.
+the cache. UpCloud prices come from the price list of the UpCloud API at every scan. Google Cloud prices are the on-demand
+list prices in USD of the public Cloud Billing catalog (`services.skus.list`), matched by the description of each
+SKU in the region of the resource (machine families by their vCPU and memory SKUs, disks and storage per GB-month,
+addresses and cluster fees per hour); a SKU that cannot be found, or several that match with different prices, leave
+the resource not priced with the reason. The catalog is cached for 7 days; `--refresh-prices` reads it again.
 
 **Basis.** The word next to an amount says what its counted lines are: "list" (list price), "usage" (measured) or
 "mixed" for both. Only lines that are part of the estimate count, so an "up to" line never changes the word: a
@@ -351,7 +417,7 @@ basis word. A resource without any counted line whose lines are free or included
 "included", for example a stopped EC2 instance; the resource lists, the detail and the Findings table show it the same way. An
 account without any counted line has no basis word.
 
-**Currency.** AWS amounts are in USD, UpCloud amounts in the currency of the UpCloud account. `costmap tree`,
+**Currency.** AWS and Google Cloud amounts are in USD, UpCloud amounts in the currency of the UpCloud account. `costmap tree`,
 `costmap findings` and the page show the currency of `--currency` (or of the currency switch of the page: EUR, USD
 or Native), else the saved currency setting, which is what the switch saves. Without either they show the accounts'
 own currency when all scanned accounts share one, and EUR when they do not; the terminal and the page use the same
@@ -402,12 +468,18 @@ allowance.
 - `cost`: only the metrics needed for prices.
 - `off`: no CloudWatch request. Resources whose price depends on a metric are then not priced or carry a note.
 
+On Google Cloud the same setting chooses what CostMap reads from Cloud Monitoring (`timeSeries.list`, two requests
+for the CPU of all instances and one for the sizes of all buckets): `all` reads both, `cost` the bucket sizes only,
+`off` nothing, and buckets are then not priced.
+
 ## Findings
 
 `costmap findings` and the Findings page list resources that look unused or oversized, each with the numbers behind
 it. Examples: EC2 instances with almost no CPU and network activity for 14 days, unattached EBS volumes, EBS
 snapshots older than 90 days that no machine image uses, NAT gateways without traffic for 30 days, RDS instances
-without connections for 14 days, stopped UpCloud servers that are still billed.
+without connections for 14 days, stopped UpCloud servers that are still billed; on Google Cloud, instances with a
+CPU peak under 5%, instances of 4 vCPU or more whose CPU stayed at or under 40% (half the size would do), unattached
+persistent disks, static IP addresses that are reserved but not used, and snapshots older than 90 days.
 
 A rule runs on a resource only when the scan has the data the rule needs, for example measured usage for the whole
 window. Below the findings, `costmap findings` and the Findings page list the rules under "Checked" and "Not checked":
@@ -426,7 +498,7 @@ configuration directory of the operating system (`~/Library/Application Support`
 
 | Path | Content |
 |---|---|
-| `config.json` | Connected accounts and settings. No secrets: an account holds the name of an AWS profile, or a reference to where the UpCloud token is kept. |
+| `config.json` | Connected accounts and settings. No secrets: an account holds the name of an AWS profile, a reference to where the UpCloud token is kept, or a Google Cloud project id with the path of a service-account key file. |
 | `scans/<account id>/` | The last 60 scans of each account as JSON: resource names, identifiers, configuration facts and the estimates. |
 
 Public prices and the ECB rate are cached in the `costmap` folder of the user cache directory, or in
@@ -450,6 +522,13 @@ CostMap connects to:
   calls), CloudWatch `GetMetricStatistics`, and the Price List Query API in `us-east-1` (with `eu-central-1` as
   fallback). The AWS SDK may contact further AWS endpoints to obtain the credentials of the profile.
 - **UpCloud**, `api.upcloud.com`, with the API token, GET requests only.
+- **Google Cloud**, with Application Default Credentials or the service-account key: GET requests to
+  `compute.googleapis.com`, `sqladmin.googleapis.com`, `storage.googleapis.com`, `container.googleapis.com`,
+  `monitoring.googleapis.com`, `gkebackup.googleapis.com`, `run.googleapis.com`, `cloudbilling.googleapis.com` (the
+  public price catalog) and
+  `cloudresourcemanager.googleapis.com`; with user credentials also `openidconnect.googleapis.com` to show which
+  Google account signs in. The Google sign-in library exchanges the credentials for a token at
+  `oauth2.googleapis.com` and, without other credentials, may ask the metadata server of a Google Cloud VM.
 - **The European Central Bank**, `www.ecb.europa.eu`, to download the daily reference rate file. No account data is
   sent.
 - **AWS, with the profile you pick to create the access from the page**: `sts:GetCallerIdentity`, `iam:GetRole` and

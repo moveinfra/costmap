@@ -657,7 +657,7 @@ func TestCheckedAndCodes(t *testing.T) {
 		if rl.run == nil || rl.inScope == nil || rl.text == "" || rl.one == "" || rl.many == "" {
 			t.Errorf("incomplete rule %q", rl.code)
 		}
-		if rl.provider != providerAWS && rl.provider != providerUpCloud {
+		if rl.provider != providerAWS && rl.provider != providerUpCloud && rl.provider != providerGCP {
 			t.Errorf("rule %q: provider %q", rl.code, rl.provider)
 		}
 	}

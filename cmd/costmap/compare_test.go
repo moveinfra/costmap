@@ -11,7 +11,7 @@ import (
 	"github.com/moveinfra/costmap/internal/eucompare"
 )
 
-// demoTestApp is a test app with the two made-up accounts of "costmap demo" stored.
+// demoTestApp is a test app with the three made-up accounts of "costmap demo" stored.
 func demoTestApp(t *testing.T) *app {
 	t.Helper()
 	a, _ := testApp(t)
@@ -37,7 +37,7 @@ func TestCompareCommand(t *testing.T) {
 		"Not compared:", "NAT gateway: no direct equivalent in the index",
 		"Demo UpCloud is already on an EU-owned cloud (UpCloud): not compared.",
 		"prices of " + snap.Generated, "CC BY 4.0",
-		eucompare.CallText + ": " + eucompare.CallURL,
+		eucompare.CallText + ": " + eucompare.CallURL + "\n" + eucompare.CallOffer,
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("compare output lacks %q:\n%s", want, out)

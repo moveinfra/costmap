@@ -10,19 +10,20 @@ import (
 
 // Reasons a resource is not compared. The page and the command line print them as they are.
 const (
-	ReasonNoEquivalent = "No equivalent in the EU Cloud Price Index"
-	ReasonIPv4         = "Public IPv4 address: the index has no price for it"
-	ReasonNAT          = "NAT gateway: no direct equivalent in the index"
-	ReasonSnapshot     = "Snapshots and images: the index has no snapshot price"
-	ReasonLicensedOS   = "Licensed operating system (Windows, RHEL, SUSE): EU list prices are for Linux"
-	ReasonLicensedDB   = "Licensed database engine (Oracle, SQL Server, Db2)"
-	ReasonUnknownType  = "Instance type or class not in the price index"
-	ReasonTooLarge     = "No EU server of this size"
-	ReasonNotPriced    = "Not priced on AWS: nothing to compare"
-	ReasonUpperOnly    = "Only an upper bound on AWS, which is never in a total"
-	ReasonNoStandardS3 = "No S3 Standard storage; other storage classes are not compared"
-	ReasonGWLB         = "Gateway Load Balancer: no equivalent in the index"
-	ReasonNoCurrency   = "Its price is in a currency CostMap cannot convert"
+	ReasonNoEquivalent  = "No equivalent in the EU Cloud Price Index"
+	ReasonIPv4          = "Public IPv4 address: the index has no price for it"
+	ReasonNAT           = "NAT gateway: no direct equivalent in the index"
+	ReasonSnapshot      = "Snapshots and images: the index has no snapshot price"
+	ReasonLicensedOS    = "Licensed operating system (Windows, RHEL, SUSE): EU list prices are for Linux"
+	ReasonLicensedDB    = "Licensed database engine (Oracle, SQL Server, Db2)"
+	ReasonUnknownType   = "Instance type or class not in the price index"
+	ReasonTooLarge      = "No EU server of this size"
+	ReasonNotPriced     = "Not priced on AWS or Google Cloud: nothing to compare"
+	ReasonUpperOnly     = "Only an upper bound on AWS, which is never in a total"
+	ReasonNoStandardGCS = "No Cloud Storage Standard; other storage classes are not compared"
+	ReasonNoStandardS3  = "No S3 Standard storage; other storage classes are not compared"
+	ReasonGWLB          = "Gateway Load Balancer: no equivalent in the index"
+	ReasonNoCurrency    = "Its price is in a currency CostMap cannot convert"
 )
 
 // cell is the estimate of one EU provider for one resource, in EUR per month: low and high differ only for a rough
@@ -113,6 +114,75 @@ func (ix *Index) match(r *model.Resource) matched {
 	case "aws.ebs.snapshot", "aws.rds.snapshot", "aws.ec2.ami":
 		return matched{reason: ReasonSnapshot}
 	}
+	if strings.HasPrefix(r.Kind, "gcp.") {
+		return ix.matchGCP(r)
+	}
+	return matched{reason: ReasonNoEquivalent}
+}
+
+// matchGCP compares a Google Cloud resource with the rules of its AWS counterpart.
+func (ix *Index) matchGCP(r *model.Resource) matched {
+	switch r.Kind {
+	case "gcp.compute.instance":
+		vcpu, _ := strconv.ParseFloat(r.Attrs["vcpu"], 64)
+		mem, _ := strconv.ParseFloat(r.Attrs["memory_gib"], 64)
+		if !linux(r) {
+			return matched{reason: ReasonLicensedOS}
+		}
+		if !(vcpu > 0) || !(mem > 0) {
+			return matched{reason: ReasonUnknownType}
+		}
+		arch := "x86"
+		if r.Attrs["arch"] == "arm" {
+			arch = "arm"
+		}
+		return ix.server(r.Type, vcpu, mem, arch, r.Attrs["shared_core"] == "true")
+	case "gcp.compute.disk":
+		gb, _ := strconv.ParseFloat(r.Attrs["size_gb"], 64)
+		if !(gb > 0) {
+			return matched{reason: ReasonNoEquivalent}
+		}
+		return ix.unit(gb, "GB", func(s Services) *UnitPrice { return s.BlockGBMonth }, nil, gbText(gb)+" "+strings.TrimSpace(r.Type))
+	case "gcp.storage.bucket":
+		gb := 0.0
+		std := func(l *model.CostLine) bool { return l.Component == "Standard storage" }
+		other := false
+		for i := range r.Lines {
+			l := &r.Lines[i]
+			switch {
+			case !counted(l):
+			case std(l):
+				gb += l.Quantity
+			default:
+				other = true
+			}
+		}
+		if !(gb > 0) {
+			return matched{reason: ReasonNoStandardGCS}
+		}
+		m := ix.unit(gb, "GB", func(s Services) *UnitPrice { return s.ObjectGBMonth }, std, gbText(gb)+" Cloud Storage Standard")
+		if other {
+			m.rest = "Other storage classes (Nearline, Coldline, Archive) are not compared"
+		}
+		return m
+	case "gcp.compute.forwarding-rule":
+		return ix.unit(1, "", func(s Services) *UnitPrice { return s.LoadBalancer }, nil, "1 load balancer")
+	case "gcp.gke.cluster":
+		return ix.kubernetes()
+	case "gcp.sql.instance":
+		vcpu, _ := strconv.ParseFloat(r.Attrs["vcpu"], 64)
+		mem, _ := strconv.ParseFloat(r.Attrs["memory_gib"], 64)
+		if !(vcpu > 0) {
+			return matched{reason: ReasonUnknownType}
+		}
+		return ix.databaseOf(r, Server{Name: r.Type, VCPU: vcpu, MemoryGiB: mem})
+	case "gcp.compute.address", "gcp.compute.ephemeral-ip":
+		return matched{reason: ReasonIPv4}
+	case "gcp.compute.snapshot":
+		return matched{reason: ReasonSnapshot}
+	case "gcp.compute.nat":
+		return matched{reason: ReasonNAT}
+	}
 	return matched{reason: ReasonNoEquivalent}
 }
 
@@ -149,14 +219,19 @@ func (ix *Index) instance(r *model.Resource) matched {
 	if !ok || !(spec.MemoryGiB > 0) {
 		return matched{reason: ReasonUnknownType}
 	}
-	allowShared := spec.Category == "shared" || spec.Category == "burstable"
+	return ix.server(r.Type, spec.VCPU, spec.MemoryGiB, spec.Arch, spec.Category == "shared" || spec.Category == "burstable")
+}
+
+// server compares the instance hours of a server of the given size with the cheapest EU server of at least that
+// size.
+func (ix *Index) server(typ string, vcpu, mem float64, arch string, allowShared bool) matched {
 	m := matched{
 		part:  func(l *model.CostLine) bool { return strings.HasPrefix(l.Component, "Instance hours") },
-		what:  r.Type + ": " + num(spec.VCPU) + " vCPU, " + num(spec.MemoryGiB) + " GiB",
+		what:  typ + ": " + num(vcpu) + " vCPU, " + num(mem) + " GiB",
 		cells: map[string]cell{},
 	}
 	for _, p := range ix.Providers {
-		s, n, ok := matchServer(ix.Servers[p.ID], spec.VCPU, spec.MemoryGiB, spec.Arch, allowShared)
+		s, n, ok := matchServer(ix.Servers[p.ID], vcpu, mem, arch, allowShared)
 		if !ok {
 			return matched{reason: ReasonTooLarge}
 		}
@@ -218,7 +293,7 @@ func storageGB(r *model.Resource) float64 {
 }
 
 func (ix *Index) database(r *model.Resource) matched {
-	engine, ok := dbEngine(r.Attrs["engine"])
+	_, ok := dbEngine(r.Attrs["engine"])
 	if !ok {
 		if strings.TrimSpace(r.Attrs["engine"]) == "" {
 			return matched{reason: "Database engine not known"}
@@ -228,6 +303,18 @@ func (ix *Index) database(r *model.Resource) matched {
 	spec, ok := ix.spec(r.Type)
 	if !ok || !(spec.VCPU > 0) {
 		return matched{reason: ReasonUnknownType}
+	}
+	return ix.databaseOf(r, spec)
+}
+
+// databaseOf compares a database instance of the given size (an RDS class or a Cloud SQL tier).
+func (ix *Index) databaseOf(r *model.Resource, spec Server) matched {
+	engine, ok := dbEngine(r.Attrs["engine"])
+	if !ok {
+		if strings.TrimSpace(r.Attrs["engine"]) == "" {
+			return matched{reason: "Database engine not known"}
+		}
+		return matched{reason: ReasonLicensedDB}
 	}
 	count := 1.0
 	ha := strings.EqualFold(r.Attrs["multi_az"], "yes") || strings.EqualFold(r.Attrs["multi_az"], "true")

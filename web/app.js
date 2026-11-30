@@ -273,7 +273,8 @@
   // demo, whose scans were made up on one day and do not age) the scan is named by its date, not by how long ago
   // it was.
   function accountFacts(a, nowMs, fixed) {
-    var facts = [providerLabel(a.provider) + (a.cloud_id ? " " + a.cloud_id : ""), a.aws_profile ? "profile " + a.aws_profile : ""];
+    var facts = [providerLabel(a.provider) + (a.cloud_id ? " " + a.cloud_id : ""), a.aws_profile ? "profile " + a.aws_profile : "",
+      a.gcp_project && a.gcp_project !== a.cloud_id ? "project " + a.gcp_project : ""];
     if (a.scanning) facts.push("scanning");
     else if (validTime(a.last_scan) !== null) facts.push((fixed ? "made-up scan of " + fmtDate(a.last_scan) : "scanned " + fmtAgo(a.last_scan, nowMs)) + ": " + plural(a.resources || 0, "resource", "resources") + (a.gaps ? ", " + plural(a.gaps, "gap", "gaps") : ""));
     else facts.push("not scanned yet");
@@ -281,7 +282,13 @@
     return facts.filter(Boolean);
   }
 
-  function providerLabel(p) { return p === "aws" ? "AWS" : p === "upcloud" ? "UpCloud" : p === "demo" ? "Demo" : p || ""; }
+  function providerLabel(p) { return p === "aws" ? "AWS" : p === "upcloud" ? "UpCloud" : p === "gcp" ? "Google Cloud" : p === "demo" ? "Demo" : p || ""; }
+
+  // providerBadge is the short provider word under the letters of an account's badge in the rail.
+  function providerBadge(p) { return p === "upcloud" ? "UC" : p === "aws" ? "AWS" : p === "gcp" ? "GCP" : providerLabel(p); }
+
+  // ADD_PROVIDERS are the providers that have a flow under #/add/<id>.
+  var ADD_PROVIDERS = ["aws", "upcloud", "gcp", "demo"];
 
   // secretPlace names where an UpCloud token is stored, from secret_backend of GET /api/state.
   function secretPlace(backend) {
@@ -482,7 +489,7 @@
         if (!r.id) r.page = "overview";
         return r;
       case "add":
-        r.page = "add"; r.provider = parts[1] === "aws" || parts[1] === "upcloud" || parts[1] === "demo" ? parts[1] : "";
+        r.page = "add"; r.provider = ADD_PROVIDERS.indexOf(parts[1]) >= 0 ? parts[1] : "";
         return r;
       case "costs":
         if (params.r) { r.page = "resource"; r.id = params.r; }
@@ -853,7 +860,7 @@
   function pickTab(want, tabs) { return tabs.indexOf(want) >= 0 ? want : tabs[0]; }
 
   // UNATTACHED_KINDS are the kinds that cost money on their own while nothing uses them: a disk without a server.
-  var UNATTACHED_KINDS = { "aws.ebs.volume": 1, "upcloud.storage": 1 };
+  var UNATTACHED_KINDS = { "aws.ebs.volume": 1, "upcloud.storage": 1, "gcp.compute.disk": 1 };
 
   // conclusionOf is the one line under the numbers of a resource page, made from the answer of GET /api/resource
   // alone: the estimate, the measured CPU, what it is attached to and the findings. "$33.29 a month. CPU 31% on
@@ -1215,6 +1222,13 @@
   // UPCLOUD_TOKENS_URL is the page of the UpCloud Control Panel where API tokens are made (Account > API tokens;
   // in a workspace: Workspace settings > API tokens). UPCLOUD_ADVICE is the one line of advice beside it.
   var UPCLOUD_TOKENS_URL = "https://hub.upcloud.com/account/api-tokens";
+  // EU_COMPARED are the providers whose resources the server compares with the EU clouds (eu_compare).
+  var EU_COMPARED = { aws: 1, gcp: 1 };
+  // The Google Cloud flow: the command that signs in Application Default Credentials, the custom role on GitHub
+  // and the roles that are enough.
+  var GCP_ADC_CMD = "gcloud auth application-default login";
+  var GCP_PERMS_URL = "https://github.com/moveinfra/costmap/blob/main/docs/gcp-permissions.json";
+  var GCP_ROLES = "Read-only access is enough: roles/viewer and roles/cloudsql.viewer on the project, or the custom role in gcp-permissions.json. With your own Google account and a quota project, also roles/serviceusage.serviceUsageConsumer on the quota project.";
   var UPCLOUD_ADVICE = "Set an expiry and an allowed IP range. UpCloud tokens cannot be read-only; CostMap sends only GET requests.";
 
   // The setup of an AWS account asks for the stack every SETUP_POLL_MS while the page is open, for at most
@@ -1222,7 +1236,7 @@
   var SETUP_POLL_MS = 4000;
 
   // COMING_SOON are the providers the "Add an account" page names as planned, as tiles that cannot be chosen.
-  var COMING_SOON = ["Google Cloud", "Microsoft Azure", "Hetzner", "Scaleway", "OVHcloud", "DigitalOcean"];
+  var COMING_SOON = ["Microsoft Azure", "Hetzner", "Scaleway", "OVHcloud", "DigitalOcean"];
   var SETUP_POLL_MAX_MS = 30 * 60 * 1000;
 
   // setupPhase says which step of the AWS setup is next: "pick" (no base profile signed in yet, or it cannot be
@@ -1276,6 +1290,33 @@
   var CALL_URL = "https://moveinfra.eu/?ref=costmap#call";
   var CALL_TEXT = "Book a free call about the move";
   var CALL_SUB = "opens moveinfra.eu";
+  var CALL_OFFER = "Get CostMap Pro free for one month after the call.";
+  var GCLOUD_INSTALL_URL = "https://cloud.google.com/sdk/docs/install";
+
+  // LINK_RE finds the addresses a message from the server may hold that the page turns into links: the pages of the
+  // Google Cloud console where an API is enabled, and the install guide of the gcloud CLI. Any other text stays text.
+  var LINK_RE = /https:\/\/(?:console\.cloud\.google\.com\/apis\/library\/|cloud\.google\.com\/sdk\/)[A-Za-z0-9._~%\/?=&-]*[A-Za-z0-9\/=_-]/g;
+
+  // textLinks splits a message into text and link parts: [{text}] or {url}.
+  function textLinks(s) {
+    s = String(s == null ? "" : s);
+    var out = [], last = 0, m;
+    LINK_RE.lastIndex = 0;
+    while ((m = LINK_RE.exec(s)) !== null) {
+      if (m.index > last) out.push({ text: s.slice(last, m.index) });
+      out.push({ url: m[0] });
+      last = m.index + m[0].length;
+    }
+    if (last < s.length || !out.length) out.push({ text: s.slice(last) });
+    return out;
+  }
+
+  // linkText builds a message with its links (opened in a new tab, which the local page leaves to the system browser).
+  function linkText(s) {
+    return textLinks(s).map(function (p) {
+      return p.url ? h("a", { href: p.url, target: "_blank", rel: "noopener noreferrer", class: "msg-link", text: p.url.indexOf("console.cloud.google.com") >= 0 ? "Open the API page" : p.url }) : document.createTextNode(p.text);
+    });
+  }
   var PRO_TEXT = "Available in CostMap Pro (the official build)";
   var STATIC_EXPORTS = { csv: "data/export.csv", json: "data/export.json", "lines-json": "data/export-lines.json" };
 
@@ -1368,9 +1409,11 @@
     listRows: listRows, sortRows: sortRows, topBy: topBy, resourceRows: resourceRows, compositionOf: compositionOf, historyView: historyView,
     hoursFor: hoursFor, niceScale: niceScale, fmtAxis: fmtAxis, fmtDay: fmtDay, reportOf: reportOf, reportText: reportText, lineSentence: lineSentence,
     TABS: TABS, fmtWhole: fmtWhole, summaryTotal: summaryTotal, summaryDetail: summaryDetail, euRowOf: euRowOf, rangeText: rangeText,
-    pctWords: pctWords, compareView: compareView, euOptions: euOptions, euFromOf: euFromOf, euOthersOf: euOthersOf, othersOptions: othersOptions, compareCells: compareCells, CALL_URL: CALL_URL, hasUsage: hasUsage, tabsFor: tabsFor, pickTab: pickTab, conclusionOf: conclusionOf, pricesView: pricesView, diffText: diffText, memText: memText,
+    pctWords: pctWords, compareView: compareView, euOptions: euOptions, euFromOf: euFromOf, euOthersOf: euOthersOf, othersOptions: othersOptions, compareCells: compareCells, CALL_URL: CALL_URL, CALL_OFFER: CALL_OFFER, textLinks: textLinks, hasUsage: hasUsage, tabsFor: tabsFor, pickTab: pickTab, conclusionOf: conclusionOf, pricesView: pricesView, diffText: diffText, memText: memText,
     DONUT_MAX: DONUT_MAX, CATEGORY_SLOT: CATEGORY_SLOT, foldParts: foldParts, donutShares: donutShares, donutArcs: donutArcs, arcPath: arcPath,
-    UPCLOUD_TOKENS_URL: UPCLOUD_TOKENS_URL, UPCLOUD_ADVICE: UPCLOUD_ADVICE, setupPhase: setupPhase, stackLine: stackLine, COMING_SOON: COMING_SOON, profilePreview: profilePreview
+    UPCLOUD_TOKENS_URL: UPCLOUD_TOKENS_URL, UPCLOUD_ADVICE: UPCLOUD_ADVICE, setupPhase: setupPhase, stackLine: stackLine, COMING_SOON: COMING_SOON, profilePreview: profilePreview,
+    providerLabel: providerLabel, providerBadge: providerBadge, gcpRequest: gcpRequest, GCP_ADC_CMD: GCP_ADC_CMD, GCP_PERMS_URL: GCP_PERMS_URL,
+    GCP_ROLES: GCP_ROLES, EU_COMPARED: EU_COMPARED, ADD_PROVIDERS: ADD_PROVIDERS
   };
   if (typeof module === "object" && module && module.exports) { module.exports = pure; return; }
 
@@ -1426,9 +1469,9 @@
   }
 
   // codeBlock is a block of text to copy: a policy, the lines of a config file.
-  function codeBlock(id, label, text, copyLabel) {
+  function codeBlock(id, label, text, copyLabel, copyId) {
     var pre = h("pre", { class: "code", id: id, tabindex: "0", "aria-label": label, text: text });
-    var btn = h("button", { type: "button", class: "btn small", id: id + "-copy", text: copyLabel || "Copy" });
+    var btn = h("button", { type: "button", class: "btn small", id: copyId || id + "-copy", text: copyLabel || "Copy" });
     btn.addEventListener("click", function () { copyText(text, btn, copyLabel || "Copy"); });
     return h("div", { class: "codebox" }, h("div", { class: "codehead" }, h("span", { class: "hint", text: label }), btn), pre);
   }
@@ -1737,7 +1780,7 @@
       var label = initials(a.name || a.id) + ": " + (a.name || a.id) + ", " + providerLabel(a.provider) + ", " + healthWords(health) + (a.locked ? ", over the plan limit: not scanned" : "");
       var badge = h("a", { class: "acct-badge h-" + health + (a.locked ? " locked" : ""), href: href("overview", a.id), title: label, "aria-label": label },
         h("span", { class: "letters", text: initials(a.name || a.id) }),
-        h("span", { class: "prov", text: a.provider === "upcloud" ? "UC" : a.provider === "aws" ? "AWS" : providerLabel(a.provider) }),
+        h("span", { class: "prov", text: providerBadge(a.provider) }),
         a.locked ? icon("lock", "lock") : null,
         h("span", { class: "health", "aria-hidden": "true" }));
       if (scope === a.id && !global) badge.setAttribute("aria-current", "page");
@@ -1861,7 +1904,7 @@
     var out = [];
     var root = scope ? { text: (a && a.name) || scope, href: href("overview", scope) } : { text: "All accounts", href: "#/" };
     switch (r.page) {
-      case "add": return [{ text: "Add an account", href: "#/add" }].concat(r.provider ? [{ text: r.provider === "aws" ? "AWS" : r.provider === "upcloud" ? "UpCloud" : "Demo data" }] : []);
+      case "add": return [{ text: "Add an account", href: "#/add" }].concat(r.provider ? [{ text: r.provider === "demo" ? "Demo data" : providerLabel(r.provider) }] : []);
       case "advisor": return [{ text: "Advisor" }];
       case "settings": return [{ text: "Settings" }];
     }
@@ -2459,12 +2502,18 @@
 
   var EU_NAMES = { upcloud: "UpCloud", hetzner: "Hetzner", scaleway: "Scaleway", ovhcloud: "OVHcloud" };
 
+  // callOffer is the short line under the button of the call: what comes with it (the answer's call.offer, else the
+  // built-in text, so that an older answer still shows it).
+  function callOffer(call) {
+    return h("span", { class: "cta-offer", text: (call && call.offer) || CALL_OFFER });
+  }
+
   // callToAction is the button of the comparison: a plain link to moveinfra.eu that the browser opens in a new tab.
   // Nothing is sent with it. It is shown with the comparison only.
   function callToAction(c, id) {
     var call = (c && c.call) || {};
     return h("div", { class: "cta" }, h("a", { class: "btn cta-btn", id: id || "call-btn", href: call.url || CALL_URL, target: "_blank", rel: "noopener noreferrer", text: call.text || CALL_TEXT }),
-      h("span", { class: "hint", text: call.sub || CALL_SUB }));
+      h("span", { class: "hint", text: call.sub || CALL_SUB }), callOffer(call));
   }
 
   // compareBars draws the summary of the comparison: one row for the compared part of AWS and one per EU provider,
@@ -2525,7 +2574,7 @@
       f.coverage ? h("p", { class: "hint", text: "Compared " + f.coverage.replace(/^for /, "") + "; list prices, excluding VAT, " + EU_INDEX_DATE + "." }) : h("p", { class: "hint", text: "List prices, excluding VAT, " + EU_INDEX_DATE + "." }),
       h("p", { text: "Want the details and a fixed price for the move?" }),
       h("div", { class: "cta" }, h("a", { class: "btn cta-btn", id: id + "-call", href: call.url || CALL_URL, target: "_blank", rel: "noopener noreferrer", text: call.text || CALL_TEXT }),
-        h("span", { class: "hint", text: call.sub || CALL_SUB })));
+        h("span", { class: "hint", text: call.sub || CALL_SUB }), callOffer(call)));
     var box = h("details", { class: "about eu-from", id: id },
       h("summary", null, h("span", { class: "nb", text: "from " + fmtWhole(f.from) }), " on EU clouds", f.coverage ? h("small", { text: " " + f.coverage }) : null), pop);
     box.addEventListener("toggle", function () {
@@ -2634,7 +2683,7 @@
       return;
     }
     var title = a ? a.name || a.id : "All accounts";
-    var sub = a ? [providerLabel(a.provider), a.cloud_id, a.aws_profile ? "profile " + a.aws_profile : ""].filter(Boolean).join(" · ") : plural(accountsOf().length, "account", "accounts");
+    var sub = a ? [providerLabel(a.provider), a.cloud_id, a.aws_profile ? "profile " + a.aws_profile : "", a.gcp_project && a.gcp_project !== a.cloud_id ? "project " + a.gcp_project : ""].filter(Boolean).join(" · ") : plural(accountsOf().length, "account", "accounts");
     append(screen, pageHead(title, sub));
     if (a && a.locked) append(screen, h("p", { class: "notice warn", text: "Over the plan limit: not scanned. " + limitLine() }));
     if (a && a.last_error && accountHealth(a, null, S.lastStatus[a.id]) === "failed") append(screen, h("p", { class: "notice err", role: "alert", text: "The last scan of this account failed: " + a.last_error + (validTime(a.last_scan) !== null ? " Showing the scan before it." : "") }));
@@ -3011,7 +3060,7 @@
     var t = h("div", { class: "tile hero", id: "tile-month" },
       h("span", { class: "tile-value nb" }, h("span", { text: value }), h("small", { class: "per", text: " / month" })), h("span", { class: "tile-sub", text: sub }));
     append(box, t);
-    if (r.provider === "aws") append(t, euFrom(euFromOf(euRowOf(d)), "eu-from"));
+    if (EU_COMPARED[r.provider]) append(t, euFrom(euFromOf(euRowOf(d)), "eu-from"));
     return box;
   }
 
@@ -3600,7 +3649,7 @@
       if (!gaps.length) append(screen, emptyState("Every call of the last scan succeeded.", ""));
       else append(screen, simpleTable("Not scanned", [["Scope"], ["Status"]].concat(a ? [] : [["Account"]]).concat([["What happened"]]), gaps.map(function (x) {
         return h("tr", null, h("td", { class: "mono", "data-label": "Scope", text: x.scope || "" }), h("td", { "data-label": "Status" }, h("span", { class: "badge " + gapBadgeClass(x.status), text: gapWord(x.status) })),
-          a ? null : h("td", { "data-label": "Account", text: x.account_name || "" }), h("td", { "data-label": "What happened", text: x.message || "" }));
+          a ? null : h("td", { "data-label": "Account", text: x.account_name || "" }), h("td", { "data-label": "What happened" }, linkText(x.message || "")));
       })));
       var notes = (g.data.notes || []).filter(function (n) { return !a || n.indexOf(a.name + ": ") === 0 || !accountsOf().some(function (o) { return n.indexOf(o.name + ": ") === 0; }); });
       if (notes.length) {
@@ -3721,7 +3770,7 @@
         count += st.count || 0;
         var label = st.status === "done" ? "done (" + fmtNumber(st.count, 0) + ")" : st.status;
         var li = h("li", null, h("span", { class: "mono", text: sname || rname }), h("span", { class: "st " + st.status, text: label }));
-        if (st.message) append(li, h("span", { class: "msg" + (st.status === "denied" || st.status === "failed" ? "" : " soft"), text: st.message }));
+        if (st.message) append(li, h("span", { class: "msg" + (st.status === "denied" || st.status === "failed" ? "" : " soft") }, linkText(st.message)));
         steps.appendChild(li);
       });
       total += rg.order.length; finished += done; found += count;
@@ -3837,7 +3886,8 @@
       return loadState().then(function () { loadTree(); return acct.id ? startScan([acct.id]) : null; }).then(function () { return acct; });
     }, function (err) {
       button.disabled = false;
-      var text = err.code === "license_required" ? limitLine() + limitAction() : "Could not connect: " + err.message;
+      // A refusal carries its own reason (the plan limit, or the licence server's answer); show it as it came.
+      var text = err.code === "license_required" ? (err.message || limitLine() + limitAction()) : "Could not connect: " + err.message;
       replace(resultEl, h("p", { class: "notice err", role: "alert", text: text }));
       return null;
     });
@@ -3850,9 +3900,10 @@
     return li;
   }
 
-  function identityBox(id) {
-    var box = h("div", { class: "notice ok", role: "status" }, h("strong", { text: "Access works. " }), "Account " + ((id && id.cloud_id) || "unknown") + (id && id.detail ? " · " + id.detail : ""));
-    ((id && id.warnings) || []).forEach(function (w) { append(box, h("div", { class: "hint", text: w })); });
+  function identityBox(id, boxId, what) {
+    var box = h("div", { class: "notice ok", role: "status", id: boxId || null }, h("strong", { text: "Access works. " }), (what || "Account") + " " + ((id && id.cloud_id) || "unknown") + (id && id.detail ? " · " + id.detail : ""));
+    if (id && id.principal) append(box, h("div", { class: "who", text: "Signed in as " + id.principal }));
+    ((id && id.warnings) || []).forEach(function (w) { append(box, h("div", { class: "hint" }, linkText(w))); });
     return box;
   }
 
@@ -3860,7 +3911,7 @@
     var c = S.add;
     if (c.policy == null && !c.policyErr && !c.policyLoading) {
       c.policyLoading = true;
-      api("GET", "/api/policy").then(function (d) { c.policy = (d && d.policy) || ""; }, function (err) { c.policyErr = err; }).then(function () {
+      api("GET", "/api/policy").then(function (d) { c.policy = (d && d.policy) || ""; c.gcpPerms = (d && d.gcp_permissions) || ""; }, function (err) { c.policyErr = err; }).then(function () {
         c.policyLoading = false;
         if (S.route.page === "add") renderPage();
       });
@@ -3868,6 +3919,129 @@
     if (c.policyErr) return h("p", { class: "notice err", role: "alert", text: "Could not load the policy: " + c.policyErr.message });
     if (c.policy == null) return h("p", { class: "muted", role: "status", text: "Loading the policy…" });
     return codeBlock("policy-text", "IAM policy (JSON)", c.policy, "Copy policy");
+  }
+
+  // gcpPermsBlock is the custom role of docs/gcp-permissions.json, from the same answer as the AWS policy.
+  function gcpPermsBlock() {
+    var c = S.add;
+    if (c.policy == null && !c.policyErr) policyBlock(); // starts the one request
+    if (c.policyErr) return h("p", { class: "notice err", role: "alert", text: "Could not load the role: " + c.policyErr.message });
+    if (c.policy == null) return h("p", { class: "muted", role: "status", text: "Loading the role…" });
+    if (!c.gcpPerms) return h("p", { class: "hint", text: "The role is in docs/gcp-permissions.json of the CostMap source." });
+    return codeBlock("gcp-perms-text", "Custom role (JSON)", c.gcpPerms, "Copy role");
+  }
+
+  // gcpRequest is the body of POST /api/accounts/check and /api/accounts for Google Cloud, from the values of the
+  // form: trimmed, and the optional fields left out when empty. problem names what is missing ("" when nothing).
+  function gcpRequest(v) {
+    v = v || {};
+    var body = { provider: "gcp", gcp_project: String(v.project || "").trim() };
+    var key = String(v.key || "").trim(), quota = String(v.quota || "").trim(), name = String(v.name || "").trim();
+    if (key) body.gcp_credentials = key;
+    if (quota) body.gcp_quota_project = quota;
+    if (v.withName) body.name = name || body.gcp_project;
+    var problem = "";
+    if (!body.gcp_project) problem = "Enter the project id first.";
+    else if (!/^([a-z0-9][a-z0-9.-]*[a-z0-9]:)?[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(body.gcp_project)) problem = "A project id has 6 to 30 lowercase letters, digits and hyphens, for example example-project-123456.";
+    else if (quota && !/^([a-z0-9][a-z0-9.-]*[a-z0-9]:)?[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(quota)) problem = "The quota project is a project id too, or leave it empty.";
+    else if (key && !/^(\/|[A-Za-z]:[\\/])/.test(key)) problem = "Enter the full path of the key file, or leave it empty to use gcloud's sign-in.";
+    return { body: body, problem: problem };
+  }
+
+  function gcpFlow() {
+    var result = h("div", { id: "gcp-identity" }), addResult = h("div");
+    var key = h("input", { class: "input", type: "text", id: "gcp-key", name: "gcp-key-file", autocomplete: "off", spellcheck: "false", placeholder: "/path/to/service-account-key.json" });
+    var project = h("input", { class: "input", type: "text", id: "gcp-project", name: "gcp-project", autocomplete: "off", spellcheck: "false", maxlength: "100", placeholder: "for example example-project-123456" });
+    var quota = h("input", { class: "input", type: "text", id: "gcp-quota", name: "gcp-quota-project", autocomplete: "off", spellcheck: "false", maxlength: "100", placeholder: "the scanned project" });
+    var name = h("input", { class: "input", type: "text", id: "gcp-name", name: "gcp-account-name", autocomplete: "off", maxlength: "60", placeholder: "for example prod-gcp" });
+    var add = h("button", { type: "submit", id: "gcp-add", class: "btn primary", text: "Add and scan", disabled: true });
+    var check = h("button", { type: "button", id: "gcp-check", class: "btn", text: "Check access" });
+    function values(withName) { return { project: project.value, key: key.value, quota: quota.value, name: name.value, withName: withName }; }
+    function reset() { add.disabled = true; clear(result); }
+    [key, project, quota].forEach(function (el) { el.addEventListener("input", reset); });
+    // "Sign in with Google": CostMap runs "gcloud auth application-default login" (that one command) and reports
+    // its state; when it is done, the access is checked again.
+    var signin = h("button", { type: "button", id: "gcp-signin", class: "btn primary", text: "Sign in with Google" });
+    var signStatus = h("div", { id: "gcp-signin-status", role: "status" });
+    function showSignin(st) {
+      st = st || {};
+      if (st.state === "running") replace(signStatus, h("p", { class: "notice", text: "A browser window opened. Finish the sign-in there; CostMap checks the access again when it is done." }));
+      else if (st.state === "done") replace(signStatus, h("p", { class: "notice ok", text: st.message || "Signed in." }));
+      else if (st.state === "missing") replace(signStatus, h("div", { class: "notice err", role: "alert" },
+        h("p", { text: "The Google Cloud CLI (gcloud) is not installed. Install it, then sign in again, or run the command below in a terminal." }),
+        h("p", null, h("a", { href: st.install_url || GCLOUD_INSTALL_URL, id: "gcp-install", target: "_blank", rel: "noopener noreferrer", text: "Install the Google Cloud CLI" }))));
+      else if (st.state === "failed") replace(signStatus, h("p", { class: "notice err", role: "alert", text: st.message || "The sign-in failed." }));
+      else clear(signStatus);
+    }
+    function pollSignin() {
+      api("GET", "/api/gcp/login").then(function (st) {
+        showSignin(st);
+        if (st && st.state === "running") { setTimeout(pollSignin, 2000); return; }
+        signin.disabled = false;
+        if (st && st.state === "done" && project.value.trim()) check.click();
+      }, function (err) { signin.disabled = false; replace(signStatus, h("p", { class: "notice err", role: "alert", text: "Could not read the state of the sign-in: " + err.message })); });
+    }
+    signin.addEventListener("click", function () {
+      signin.disabled = true;
+      api("POST", "/api/gcp/login", {}).then(function (st) {
+        showSignin(st);
+        if (st && st.state === "running") setTimeout(pollSignin, 2000);
+        else signin.disabled = false;
+      }, function (err) { signin.disabled = false; replace(signStatus, h("p", { class: "notice err", role: "alert", text: "Could not start the sign-in: " + err.message })); });
+    });
+    check.addEventListener("click", function () {
+      var req = gcpRequest(values(false));
+      if (req.problem) { replace(result, h("p", { class: "notice err", role: "alert", text: req.problem })); return; }
+      check.disabled = true;
+      replace(result, h("p", { class: "muted", role: "status", text: "Checking access…" }));
+      var sent = JSON.stringify(req.body);
+      api("POST", "/api/accounts/check", req.body).then(function (id) {
+        check.disabled = false;
+        if (JSON.stringify(gcpRequest(values(false)).body) !== sent) return;
+        replace(result, identityBox(id, null, "Project"));
+        add.disabled = atLimit();
+        if (!name.value && id && id.cloud_id) name.value = id.cloud_id;
+      }, function (err) {
+        check.disabled = false;
+        replace(result, h("p", { class: "notice err", role: "alert" }, linkText("Could not read project " + req.body.gcp_project + ": " + err.message)));
+      });
+    });
+    var form = h("form", { class: "stack", novalidate: true, on: { submit: function (e) {
+      e.preventDefault();
+      var req = gcpRequest(values(true));
+      if (req.problem) { replace(addResult, h("p", { class: "notice err", role: "alert", text: req.problem })); return; }
+      addAccount(req.body, addResult, add);
+    } } });
+    var perms = h("details", { class: "card fold", id: "gcp-perms" }, h("summary", { text: "Permissions CostMap needs" }),
+      h("div", { class: "stack" },
+        h("p", { class: "hint", text: GCP_ROLES }),
+        h("p", null, h("a", { href: GCP_PERMS_URL, id: "gcp-perms-link", target: "_blank", rel: "noopener noreferrer", text: "docs/gcp-permissions.json on GitHub" })),
+        codeBlock("gcp-role-cmd", "Create the custom role from that file", "gcloud iam roles create costmapReadOnly --project=PROJECT_ID --file=gcp-permissions.json", "Copy"),
+        STATIC ? null : gcpPermsBlock()));
+    if (STATIC) {
+      return [h("ol", { class: "steps-list" },
+        step(1, "Sign in with the Google Cloud CLI", h("p", { class: "hint", text: "Install the Google Cloud CLI (gcloud), then run:" }),
+          codeBlock("gcp-cmd", "Command", GCP_ADC_CMD, "Copy", "gcp-copy"),
+          h("p", { class: "hint", text: "Or use a service-account key file instead." })),
+        step(2, "Enter the project id and check access", h("div", { class: "btnrow" }, earlyAccess("btn small"))),
+        step(3, "Add and scan", h("div", { class: "btnrow" }, earlyAccess("btn primary small")))), perms];
+    }
+    return [h("ol", { class: "steps-list" },
+      step(1, "Sign in with the Google Cloud CLI",
+        h("p", { class: "hint", text: "CostMap runs the Google Cloud CLI (gcloud) to sign you in: a browser window opens for your Google account. CostMap uses the Application Default Credentials it writes and sends only GET requests." }),
+        h("div", { class: "btnrow" }, signin), signStatus,
+        h("p", { class: "hint", text: "Or run this once in a terminal:" }),
+        codeBlock("gcp-cmd", "Command", GCP_ADC_CMD, "Copy", "gcp-copy"),
+        h("label", { class: "field" }, h("span", { text: "Or the path of a service-account key file (optional)" }), key),
+        h("p", { class: "hint", text: "CostMap keeps the path only and reads the file at every scan." })),
+      step(2, "Enter the project and check access",
+        h("label", { class: "field" }, h("span", { text: "Project id" }), project),
+        h("label", { class: "field" }, h("span", { text: "Billing/quota project, optional" }), quota),
+        h("p", { class: "hint", text: "With your own Google account, API calls are counted against this project. Empty: the quota project of your gcloud sign-in, else the scanned project." }),
+        h("div", { class: "btnrow" }, check), result),
+      step(3, "Add and scan",
+        append(form, h("label", { class: "field" }, h("span", { text: "Name in CostMap" }), name),
+          h("div", { class: "btnrow" }, add, h("span", { class: "hint", text: "The first scan starts right away." })), addResult))), perms];
   }
 
   // existingProfileCard is the first and simplest way: a profile whose role or user already has the policy.
@@ -4013,7 +4187,7 @@
       redrawSetup();
       return loadState().then(function () { loadTree(); return acct.id ? startScan([acct.id]) : null; });
     }).catch(function (err) {
-      if (err.code === "license_required") err = new Error(limitLine() + limitAction());
+      if (err.code === "license_required" && !err.message) err = new Error(limitLine() + limitAction());
       stop(err);
     });
   }
@@ -4173,7 +4347,7 @@
   PAGES.add = function () {
     var p = S.route.provider;
     var demo = !!(S.state && S.state.demo === true);
-    var titles = { aws: "Add an AWS account", upcloud: "Add an UpCloud account", demo: "Try with demo data" };
+    var titles = { aws: "Add an AWS account", upcloud: "Add an UpCloud account", gcp: "Add a Google Cloud project", demo: "Try with demo data" };
     var screen = h("div", { class: "page narrow" }, pageHead(titles[p] || "Add an account", "Prices come from public price lists. Nothing leaves this computer unless you ask the Advisor."));
     var limit = atLimit() && !demo;
     if (limit && p !== "demo") {
@@ -4196,6 +4370,7 @@
       var list = h("ul", { class: "choices" },
         choice("aws", "AWS", "A read-only role, created in AWS in one click. Or a profile you have."),
         choice("upcloud", "UpCloud", "An API token. 2 steps."),
+        choice("gcp", "Google Cloud", "Your gcloud sign-in or a service-account key. 3 steps."),
         canDemo() ? choice("demo", "Demo data", "Made-up resources. Free.") : null,
         COMING_SOON.map(function (name) {
           // Not a link and not focusable: a tile that says what is planned, never a way that fails.
@@ -4210,6 +4385,7 @@
     append(screen, h("p", null, h("a", { href: "#/add", text: "← Choose another provider" })));
     if (p === "aws") append(screen, awsFlow());
     else if (p === "upcloud") append(screen, upcloudFlow());
+    else if (p === "gcp") append(screen, gcpFlow());
     else append(screen, canDemo() ? demoFlow() : h("p", { class: "notice", text: "The demo account is already connected." }));
     replace($("main"), screen);
   };
@@ -4365,6 +4541,34 @@
     if (keep && $(keep)) $(keep).focus();
   }
 
+  // gcpSettingsCard lets the quota project of each Google Cloud account be changed after it was added: the project
+  // where the Cloud Billing API (the price catalog) and the other APIs are enabled for requests with user
+  // credentials. Null without Google Cloud accounts.
+  function gcpSettingsCard(st) {
+    var accts = (st.accounts || []).filter(function (a) { return a.provider === "gcp"; });
+    if (!accts.length) return null;
+    var card = h("div", { class: "card", id: "gcp-settings" }, h("h2", { text: "Google Cloud" }),
+      h("p", { class: "hint", text: "Quota project: with your own Google account, API calls are counted against it, and the Cloud Billing API (the price catalog) must be enabled there. Use a project of your own to leave the scanned project unchanged. Empty: the quota project of your gcloud sign-in, else the scanned project." }));
+    accts.forEach(function (a) {
+      var id = controlName(a.id);
+      var input = h("input", { class: "input", type: "text", id: "gcp-quota-" + id, name: "gcp-quota-" + id, autocomplete: "off", spellcheck: "false", maxlength: "100",
+        placeholder: a.gcp_project || "the scanned project", value: a.gcp_quota_project || "" });
+      var note = h("div");
+      append(card, h("form", { class: "stack", novalidate: true, on: { submit: function (e) {
+        e.preventDefault();
+        if (STATIC) { settingsBlocked("accounts"); return; }
+        var q = input.value.trim();
+        if (q && !/^([a-z0-9][a-z0-9.-]*[a-z0-9]:)?[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(q)) { replace(note, h("p", { class: "notice err", role: "alert", text: "A project id has 6 to 30 lowercase letters, digits and hyphens." })); return; }
+        api("PUT", "/api/accounts/" + encodeURIComponent(a.id), { gcp_quota_project: q }).then(function () {
+          a.gcp_quota_project = q;
+          replace(note, h("p", { class: "notice ok", role: "status", text: "Saved. The next scan reads the prices again with this quota project." }));
+        }, function (err) { replace(note, h("p", { class: "notice err", role: "alert", text: "Could not save: " + err.message })); });
+      } } }, h("label", { class: "field" }, h("span", { text: (a.name || a.id) + " (project " + (a.gcp_project || a.cloud_id || "") + "): quota project" }), input),
+        h("div", null, h("button", { type: "submit", class: "btn", id: "gcp-quota-save-" + id, text: "Save quota project" })), note));
+    });
+    return card;
+  }
+
   function renderSettings() {
     var st = S.state || {};
     var settings = st.settings || {};
@@ -4410,6 +4614,7 @@
       note);
 
     var licNote = h("div", null, blocked("licence"));
+    var gcpCard = gcpSettingsCard(st);
     var edition = h("div", { class: "card", id: "edition" }, h("h2", { text: "Edition" }),
       h("p", null, h("strong", { text: "Open edition: " }), accountsWord(plan.max_accounts) + ", no AI Advisor. The demo account does not count."),
       h("p", null, "More accounts and the AI Advisor: ", proLink("edition-pro")),
@@ -4451,7 +4656,7 @@
         }, function (err) { replace(dataNote, h("p", { class: "notice err", role: "alert", text: "Could not delete: " + err.message })); });
       }), dataNote);
 
-    replace($("main"), h("div", { class: "page narrow" }, pageHead("Settings", ""), STATIC ? demoNotice("static-settings-note") : null, accountsCard(blocked("accounts")), general, isOpen() ? edition : lic, data, exportCard(),
+    replace($("main"), h("div", { class: "page narrow" }, pageHead("Settings", ""), STATIC ? demoNotice("static-settings-note") : null, accountsCard(blocked("accounts")), gcpCard, general, isOpen() ? edition : lic, data, exportCard(),
       h("p", { class: "hint", text: "CostMap " + (st.version || "") + ". Read-only. Estimates at list prices; not an invoice." })));
   }
 

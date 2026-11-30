@@ -1,0 +1,18 @@
+{
+ "error": {
+  "code": 403,
+  "message": "Cloud Billing API has not been used in project example-quota-654321 before or it is disabled.",
+  "status": "PERMISSION_DENIED",
+  "details": [
+   {
+    "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+    "reason": "SERVICE_DISABLED",
+    "domain": "googleapis.com",
+    "metadata": {
+     "service": "cloudbilling.googleapis.com",
+     "consumer": "projects/example-quota-654321"
+    }
+   }
+  ]
+ }
+}

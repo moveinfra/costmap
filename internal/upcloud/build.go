@@ -781,6 +781,12 @@ func (b *builder) nodeGroup(c *cluster, g *nodeGroup) model.Resource {
 	}
 	count := g.Count.V
 	r.Attrs["nodes"] = num(count)
+	if count == 0 {
+		// Scaled to zero: nothing runs, so nothing is billed now. Shown as a plain zero, not as "up to 0".
+		r.Lines = append(r.Lines, model.CostLine{Component: "Worker nodes", Quantity: 0, Unit: "nodes", Basis: model.BasisFree,
+			Currency: b.p.currency, Note: "The node group has 0 nodes now, so no worker node is billed."})
+		return r
+	}
 	family := planFamily(g.Plan, b.plans)
 	if g.Plan == "" || family == "custom" {
 		notPriced(&r, "CostMap does not price node groups with a custom plan yet.")

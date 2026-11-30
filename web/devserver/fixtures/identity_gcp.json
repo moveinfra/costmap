@@ -1,0 +1,1 @@
+{"cloud_id": "example-project-123456", "detail": "Google Cloud project Example Shop (number 123456789012)", "principal": "jane@example.com", "org_check": "none", "warnings": ["These are your own Google credentials: CostMap can do what your account may do, but sends only GET requests. For a strictly read-only identity, use a service account with the CostMap role."]}

@@ -1,0 +1,27 @@
+{
+  "title": "CostMap read-only",
+  "description": "What CostMap reads in a Google Cloud project: the inventory, CPU utilisation and bucket sizes, and the project's organization. Grant it on the project (or use roles/viewer, roles/cloudsql.viewer, roles/gkebackup.viewer and roles/run.viewer). resourcemanager.folders.get only matters where the project sits in a folder and the role is also granted on that folder. serviceusage.services.use is needed on the quota project when CostMap signs in with user credentials. The price catalog needs no permission.",
+  "stage": "GA",
+  "includedPermissions": [
+    "cloudsql.instances.list",
+    "compute.addresses.list",
+    "compute.disks.list",
+    "compute.forwardingRules.list",
+    "compute.globalAddresses.list",
+    "compute.globalForwardingRules.list",
+    "compute.instances.list",
+    "compute.machineTypes.get",
+    "compute.projects.get",
+    "compute.routers.list",
+    "compute.snapshots.list",
+    "container.clusters.list",
+    "gkebackup.backupPlans.list",
+    "gkebackup.backups.list",
+    "monitoring.timeSeries.list",
+    "resourcemanager.folders.get",
+    "resourcemanager.projects.get",
+    "run.services.list",
+    "serviceusage.services.use",
+    "storage.buckets.list"
+  ]
+}

@@ -656,7 +656,35 @@ assert.equal(p.profilePreview("123456789012", "admin", "eu-central-1", "arn:aws:
   "[profile costmap-123456789012]\nrole_arn = arn:aws:iam::123456789012:role/R\nsource_profile = admin\nregion = eu-central-1\n");
 
 // The planned providers are named, never offered as a way to connect.
-assert.deepEqual(p.COMING_SOON, ["Google Cloud", "Microsoft Azure", "Hetzner", "Scaleway", "OVHcloud", "DigitalOcean"]);
+assert.deepEqual(p.COMING_SOON, ["Microsoft Azure", "Hetzner", "Scaleway", "OVHcloud", "DigitalOcean"]);
+
+// Google Cloud: a real choice now, with its own route, words and request body.
+assert.equal(p.COMING_SOON.indexOf("Google Cloud"), -1);
+assert.equal(p.parseRoute("#/add/gcp").page, "add");
+assert.equal(p.parseRoute("#/add/gcp").provider, "gcp");
+assert.equal(p.parseRoute("#/add/azure").provider, "");
+assert.equal(p.providerLabel("gcp"), "Google Cloud");
+assert.equal(p.providerBadge("gcp"), "GCP");
+assert.equal(p.providerBadge("aws"), "AWS");
+assert.equal(p.providerBadge("upcloud"), "UC");
+assert.equal(p.GCP_ADC_CMD, "gcloud auth application-default login");
+assert.match(p.GCP_PERMS_URL, /^https:\/\/github\.com\/moveinfra\/costmap\/blob\/main\/docs\/gcp-permissions\.json$/);
+assert.match(p.GCP_ROLES, /roles\/viewer/);
+assert.match(p.GCP_ROLES, /roles\/cloudsql\.viewer/);
+assert.match(p.GCP_ROLES, /roles\/serviceusage\.serviceUsageConsumer/);
+assert.ok(p.EU_COMPARED.gcp && p.EU_COMPARED.aws && !p.EU_COMPARED.upcloud);
+assert.deepEqual(p.gcpRequest({ project: " example-project-123456 " }), { body: { provider: "gcp", gcp_project: "example-project-123456" }, problem: "" });
+assert.deepEqual(p.gcpRequest({ project: "example-project-123456", key: " /keys/sa.json ", quota: "example-quota-123456", name: " prod ", withName: true }),
+  { body: { provider: "gcp", gcp_project: "example-project-123456", gcp_credentials: "/keys/sa.json", gcp_quota_project: "example-quota-123456", name: "prod" }, problem: "" });
+assert.equal(p.gcpRequest({ project: "example-project-123456", withName: true }).body.name, "example-project-123456");
+assert.equal(p.gcpRequest({ project: "example.com:example-project" }).problem, "");
+assert.equal(p.gcpRequest({}).problem, "Enter the project id first.");
+assert.match(p.gcpRequest({ project: "Bad_Project" }).problem, /6 to 30 lowercase/);
+assert.match(p.gcpRequest({ project: "abc" }).problem, /6 to 30 lowercase/);
+assert.match(p.gcpRequest({ project: "example-project-123456", quota: "X" }).problem, /quota project/);
+assert.match(p.gcpRequest({ project: "example-project-123456", key: "sa.json" }).problem, /full path/);
+assert.equal(p.gcpRequest({ project: "example-project-123456", key: "C:\\keys\\sa.json" }).problem, "");
+assert.equal(p.gcpRequest({ project: "example-project-123456" }).body.gcp_credentials, undefined);
 
 // One number per summary: whole units, "≈" when converted, "<€1" for less than one unit that is not zero.
 const whole = [
@@ -681,7 +709,7 @@ const cmp = {
     { id: "upcloud", name: "UpCloud", location: "Frankfurt", low: M(1647010000), high: M(1767010000), diff_pct_low: -30.8, diff_pct_high: -25.8 },
     { id: "hetzner", name: "Hetzner", location: "Falkenstein", low: M(968990000), high: M(968990000), diff_pct_low: -59.3, diff_pct_high: -59.3 },
   ],
-  call: { url: "https://moveinfra.eu/?ref=costmap#call", text: "Book a free call about the move", sub: "opens moveinfra.eu" },
+  call: { url: "https://moveinfra.eu/?ref=costmap#call", text: "Book a free call about the move", sub: "opens moveinfra.eu", offer: "Get CostMap Pro free for one month after the call." },
 };
 const cv = p.compareView(cmp);
 assert.equal(cv.rows.length, 3);
@@ -706,6 +734,15 @@ assert.equal(cells.cells[0].cell.match, "DEV");
 assert.equal(cells.best, 1, "the lowest is marked");
 assert.equal(p.compareCells(cmp, { cells: [{ provider: "hetzner", high: M(5) }, { provider: "upcloud", high: M(5) }] }).best, -1, "a tie marks none");
 assert.equal(p.CALL_URL, "https://moveinfra.eu/?ref=costmap#call");
+assert.equal(p.CALL_OFFER, "Get CostMap Pro free for one month after the call.");
+// Messages with the console page of an API: the address becomes a link; other addresses stay text.
+assert.deepEqual(p.textLinks("Enable the Cloud Billing API in project p-123456. https://console.cloud.google.com/apis/library/cloudbilling.googleapis.com?project=p-123456"),
+  [{ text: "Enable the Cloud Billing API in project p-123456. " }, { url: "https://console.cloud.google.com/apis/library/cloudbilling.googleapis.com?project=p-123456" }]);
+assert.deepEqual(p.textLinks("see https://console.cloud.google.com/apis/library/x.googleapis.com?project=p-1. Then scan."),
+  [{ text: "see " }, { url: "https://console.cloud.google.com/apis/library/x.googleapis.com?project=p-1" }, { text: ". Then scan." }]);
+assert.deepEqual(p.textLinks("https://evil.example.com/apis/library/x and https://console.cloud.google.com/iam-admin"),
+  [{ text: "https://evil.example.com/apis/library/x and https://console.cloud.google.com/iam-admin" }]);
+assert.deepEqual(p.textLinks(""), [{ text: "" }]);
 
 // The resource: Prices also when only the comparison with the EU clouds has something; it replaces the basket rows.
 const euRow = { compared: M(9520000), what: "100 GB gp3", cheapest: 0, cells: [{ provider: "hetzner", name: "Hetzner", plan: "Volumes", location: "Falkenstein", low: M(4400000), high: M(4400000), match: "Volumes, 100 GB", diff_low: M(-5120000), diff_pct_low: -53.8 }] };

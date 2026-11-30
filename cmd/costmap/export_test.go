@@ -45,7 +45,7 @@ func TestExportDemoBundleHoldsEveryAnswerOfTheDemo(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if sum.Accounts != 2 || sum.Resources < 50 || sum.Files < 6*sum.Resources {
+	if sum.Accounts != 3 || sum.Resources < 50 || sum.Files < 6*sum.Resources {
 		t.Fatalf("summary: %+v", sum)
 	}
 
@@ -177,7 +177,7 @@ func TestExportDemoBundleHoldsEveryAnswerOfTheDemo(t *testing.T) {
 		} `json:"accounts"`
 	}
 	getJSON("/"+staticdemo.StateFile, &state)
-	if !state.Demo || len(state.Accounts) != 2 {
+	if !state.Demo || len(state.Accounts) != 3 {
 		t.Errorf("state: %+v", state)
 	}
 	for _, acct := range state.Accounts {

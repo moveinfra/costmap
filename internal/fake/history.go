@@ -3,6 +3,7 @@ package fake
 import (
 	"encoding/json"
 	"math"
+	"strings"
 	"time"
 
 	"github.com/moveinfra/costmap/internal/model"
@@ -26,7 +27,8 @@ var earlier = []struct {
 
 // sized reports whether a cost line is priced by a stored size, which grows over time in the demo.
 func sized(l *model.CostLine) bool {
-	return l.Basis == model.BasisList && (l.Unit == "GB-month" || l.Unit == "GiB")
+	return l.Basis == model.BasisList && (l.Unit == "GB-month" || l.Unit == "GiB-month" || l.Unit == "GiB") &&
+		!strings.HasPrefix(l.Component, "Instance hours")
 }
 
 // Earlier returns made-up earlier scans of a demo account, oldest first, derived from one scan of it: the same

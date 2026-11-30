@@ -16,6 +16,8 @@ const (
 	CallURL  = "https://moveinfra.eu/?ref=costmap#call"
 	CallText = "Book a free call about the move"
 	CallSub  = "opens moveinfra.eu"
+	// CallOffer is the line under the button: what comes with the call.
+	CallOffer = "Get CostMap Pro free for one month after the call."
 )
 
 // Options selects the currency of the comparison: "EUR" or "USD" converts everything to it; empty or "native" uses
@@ -72,6 +74,8 @@ type Call struct {
 	URL  string `json:"url"`
 	Text string `json:"text"`
 	Sub  string `json:"sub"`
+	// Offer is one short line under the button about what comes with the call.
+	Offer string `json:"offer"`
 }
 
 // Total is the estimate of one EU provider for the compared part. Low and High differ when a rough estimate
@@ -155,7 +159,9 @@ var notes = []string{
 		"prices; where a provider has no managed PostgreSQL, a server you run yourself. Database storage at the block " +
 		"storage price.",
 	"EBS volumes at each provider's block storage price per GB, whatever their type; S3 Standard at its object " +
-		"storage price per GB; one managed load balancer per load balancer; one control plane per EKS cluster.",
+		"storage price per GB; one managed load balancer per load balancer; one control plane per EKS cluster. " +
+		"Google Cloud the same way: Compute Engine by vCPU and memory, persistent disks and Cloud Storage Standard per " +
+		"GB, Cloud SQL like RDS, one load balancer per priced forwarding rule, one control plane per GKE cluster.",
 	"Not compared: data transfer (on AWS an upper bound only), public IPv4 addresses, NAT gateways, snapshots, " +
 		"other storage classes and services without an equivalent in the index. They are listed, never dropped.",
 }
@@ -174,7 +180,7 @@ func RowFor(scans []*model.Scan, id, currency string, rates fx.Rates) *Row {
 		}
 		for i := range s.Resources {
 			r := &s.Resources[i]
-			if r.ID != id || r.Provider != "aws" {
+			if r.ID != id || !compared[r.Provider] {
 				continue
 			}
 			c := conv{cur: currency, rates: rates}
@@ -240,9 +246,13 @@ func currencyOf(scans []*model.Scan, opt Options) string {
 	return "EUR"
 }
 
+// compared names the providers whose resources are compared with the EU clouds: AWS and Google Cloud. The fields
+// and words of the comparison say "AWS" for both (the JSON keeps its names for the page and the exports).
+var compared = map[string]bool{"aws": true, "gcp": true}
+
 func hasAWS(s *model.Scan) bool {
 	for i := range s.Resources {
-		if s.Resources[i].Provider == "aws" {
+		if compared[s.Resources[i].Provider] {
 			return true
 		}
 	}
@@ -377,7 +387,7 @@ func pct(a, b model.Micros) *float64 {
 func (ix *Index) build(scans []*model.Scan, opt Options) *Comparison {
 	c := &conv{cur: currencyOf(scans, opt), rates: opt.Rates}
 	out := &Comparison{Currency: c.cur, Index: ix.info(), Notes: notes, Rows: []Row{}, Cheapest: -1, Account: opt.Account,
-		Call: Call{URL: CallURL, Text: CallText, Sub: CallSub}}
+		Call: Call{URL: CallURL, Text: CallText, Sub: CallSub, Offer: CallOffer}}
 	totals := make([]Total, len(ix.Providers))
 	for i, p := range ix.Providers {
 		zero := view.Money{Currency: c.cur}
@@ -411,7 +421,7 @@ func (ix *Index) build(scans []*model.Scan, opt Options) *Comparison {
 				}
 				continue
 			}
-			if r.Provider != "aws" {
+			if !compared[r.Provider] {
 				continue
 			}
 			aws = true

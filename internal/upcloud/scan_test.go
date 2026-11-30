@@ -113,9 +113,11 @@ func TestScanRealAccountFixtures(t *testing.T) {
 	if l := lineOf(t, srv, "Public outbound transfer"); l.Basis != model.BasisFree || l.Quantity != 1.145 || l.Amount != 0 {
 		t.Errorf("transfer line: %+v", l)
 	}
-	// Statistics: "0 %", "0 %", "8.6 hours", Out "1.2 GiB", In "1.4 GiB"; the server is older than 30 days.
+	// Statistics: "0 %", "0 %", "8.6 hours", Out "1.2 GiB", In "1.4 GiB"; the server is older than 30 days. The rounded
+	// "0 %" average is replaced by the exact one from the CPU time (8.6 h / 720 h on 1 core = 1.19 %), and the rounded
+	// "0 %" peak, below that average, is dropped.
 	u := srv.Usage
-	if u == nil || u.Days != 30 || u.CPUAvg == nil || *u.CPUAvg != 0 || u.CPUMax == nil || *u.CPUMax != 0 || u.CPUP99 != nil ||
+	if u == nil || u.Days != 30 || u.CPUAvg == nil || *u.CPUAvg != 1.19 || u.CPUMax != nil || u.CPUP99 != nil ||
 		u.Extra["cpu_hours"] != 8.6 || u.NetOutGB == nil || *u.NetOutGB != 1.2 || u.NetInGB == nil || *u.NetInGB != 1.4 {
 		t.Errorf("usage: %+v", u)
 	}

@@ -66,6 +66,11 @@ type Deps struct {
 	// demo) answers those routes with 404.
 	AWSSetup AWSSetupAPI
 	Policy   string // contents of docs/iam-policy.json
+	// GCPPermissions is the contents of docs/gcp-permissions.json (the read-only custom role for Google Cloud).
+	GCPPermissions string
+	// GCPLogin runs "gcloud auth application-default login" for the page (POST /api/gcp/login starts it, GET
+	// reports it); nil in the demo, where the routes answer 404. *gcp.Login.
+	GCPLogin GCPLoginAPI
 	Version  string
 	Now      func() time.Time
 
@@ -537,6 +542,9 @@ func (s *Server) newRoutes() http.Handler {
 	mux.HandleFunc("GET /api/advisor/resource/preview", s.advisorResourcePreview)
 	mux.HandleFunc("POST /api/advisor/resource", s.advisorResourceRun)
 	mux.HandleFunc("POST /api/data/delete", s.deleteData)
+	mux.HandleFunc("PUT /api/accounts/{id}", s.updateAccount)
+	mux.HandleFunc("GET /api/gcp/login", s.gcpLoginStatus)
+	mux.HandleFunc("POST /api/gcp/login", s.gcpLoginStart)
 	s.awsSetupRoutes(mux)
 
 	// The mux answers unknown paths and wrong methods in plain text; the API promises JSON.
