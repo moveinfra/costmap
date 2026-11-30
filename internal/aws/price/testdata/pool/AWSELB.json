@@ -1,0 +1,1120 @@
+[
+ {
+  "product": {
+   "productFamily": "Load Balancer-Application",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "LoadBalancer hourly usage by Application Load Balancer",
+    "usagetype": "LoadBalancerUsage",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Application",
+    "group": "ELB:Balancing"
+   },
+   "sku": "37CUWUT8GSNQEPUV"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "37CUWUT8GSNQEPUV.JRTCKXETXF": {
+     "priceDimensions": {
+      "37CUWUT8GSNQEPUV.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.0225 per Application LoadBalancer-hour (or partial hour)",
+       "appliesTo": [],
+       "rateCode": "37CUWUT8GSNQEPUV.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0225000000"
+       }
+      }
+     },
+     "sku": "37CUWUT8GSNQEPUV",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Gateway",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "LoadBalancer hourly usage by Gateway Load Balancer",
+    "usagetype": "LoadBalancerUsage",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Gateway",
+    "group": "ELB:Balancing"
+   },
+   "sku": "4XCKHVEY2F7FVHE3"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "4XCKHVEY2F7FVHE3.JRTCKXETXF": {
+     "priceDimensions": {
+      "4XCKHVEY2F7FVHE3.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.0125 per Gateway LoadBalancer-hour (or partial hour) US East (N. Virginia)",
+       "appliesTo": [],
+       "rateCode": "4XCKHVEY2F7FVHE3.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0125000000"
+       }
+      }
+     },
+     "sku": "4XCKHVEY2F7FVHE3",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "LoadBalancer hourly usage by Classic Load Balancer",
+    "usagetype": "LoadBalancerUsage",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing",
+    "group": "ELB:Balancing"
+   },
+   "sku": "6XT9C7FFNQ3T39YK"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "6XT9C7FFNQ3T39YK.JRTCKXETXF": {
+     "priceDimensions": {
+      "6XT9C7FFNQ3T39YK.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.025 per LoadBalancer-hour (or partial hour)",
+       "appliesTo": [],
+       "rateCode": "6XT9C7FFNQ3T39YK.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0250000000"
+       }
+      }
+     },
+     "sku": "6XT9C7FFNQ3T39YK",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Gateway",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "Used Gateway Load Balancer capacity units-hr",
+    "usagetype": "EUC1-LCUUsage",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Gateway",
+    "group": "ELB:Balancing"
+   },
+   "sku": "7SZNCGNQXB96YWNH"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "7SZNCGNQXB96YWNH.JRTCKXETXF": {
+     "priceDimensions": {
+      "7SZNCGNQXB96YWNH.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "LCU-Hrs",
+       "endRange": "Inf",
+       "description": "$0.0042 per used Gateway load balancer capacity unit-hour (or partial hour) in EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "7SZNCGNQXB96YWNH.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0042000000"
+       }
+      }
+     },
+     "sku": "7SZNCGNQXB96YWNH",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Network",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "LoadBalancer hourly usage by Network Load Balancer",
+    "usagetype": "EUC1-LoadBalancerUsage",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Network",
+    "group": "ELB:Balancing"
+   },
+   "sku": "86N8GXZDBHR7M87T"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "86N8GXZDBHR7M87T.JRTCKXETXF": {
+     "priceDimensions": {
+      "86N8GXZDBHR7M87T.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.0270 per Network LoadBalancer-hour (or partial hour)",
+       "appliesTo": [],
+       "rateCode": "86N8GXZDBHR7M87T.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0270000000"
+       }
+      }
+     },
+     "sku": "86N8GXZDBHR7M87T",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Gateway",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "Reserved Gateway Load Balancer capacity units-hr",
+    "usagetype": "ReservedLCUUsage",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Gateway",
+    "group": "ELB:Balancing"
+   },
+   "sku": "9AHXFTCYGJPK28YN"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "9AHXFTCYGJPK28YN.JRTCKXETXF": {
+     "priceDimensions": {
+      "9AHXFTCYGJPK28YN.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "ReservedLCU-Hr",
+       "endRange": "Inf",
+       "description": "$0.004 per ReservedLCU-Hr gateway load balancer capacity unit-hour",
+       "appliesTo": [],
+       "rateCode": "9AHXFTCYGJPK28YN.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0040000000"
+       }
+      }
+     },
+     "sku": "9AHXFTCYGJPK28YN",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Application",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "Used Application Load Balancer capacity units-hr",
+    "usagetype": "EUC1-LCUUsage",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Application",
+    "group": "ELB:Balancing"
+   },
+   "sku": "9H4URPBEA563JK89"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "9H4URPBEA563JK89.JRTCKXETXF": {
+     "priceDimensions": {
+      "9H4URPBEA563JK89.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "LCU-Hrs",
+       "endRange": "Inf",
+       "description": "$0.008 per used Application load balancer capacity unit-hour (or partial hour)",
+       "appliesTo": [],
+       "rateCode": "9H4URPBEA563JK89.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0080000000"
+       }
+      }
+     },
+     "sku": "9H4URPBEA563JK89",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Network",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "Reserved Network Load Balancer capacity units-hr",
+    "usagetype": "ReservedLCUUsage",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Network",
+    "group": "ELB:Balancing"
+   },
+   "sku": "AS5EPCYNHYT9UZEZ"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "AS5EPCYNHYT9UZEZ.JRTCKXETXF": {
+     "priceDimensions": {
+      "AS5EPCYNHYT9UZEZ.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "ReservedLCU-Hr",
+       "endRange": "Inf",
+       "description": "$0.006 per reserved Network load balancer capacity unit-hour",
+       "appliesTo": [],
+       "rateCode": "AS5EPCYNHYT9UZEZ.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0060000000"
+       }
+      }
+     },
+     "sku": "AS5EPCYNHYT9UZEZ",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Application",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "Reserved Application Load Balancer capacity units-hr",
+    "usagetype": "ReservedLCUUsage",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Application",
+    "group": "ELB:Balancing"
+   },
+   "sku": "CP5ZUMA7RSCUNUVK"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "CP5ZUMA7RSCUNUVK.JRTCKXETXF": {
+     "priceDimensions": {
+      "CP5ZUMA7RSCUNUVK.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "ReservedLCU-Hr",
+       "endRange": "Inf",
+       "description": "$0.008 per reserved application load balancer capacity unit-hour",
+       "appliesTo": [],
+       "rateCode": "CP5ZUMA7RSCUNUVK.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0080000000"
+       }
+      }
+     },
+     "sku": "CP5ZUMA7RSCUNUVK",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Network",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "TSM hourly usage by Network Load Balancer",
+    "usagetype": "TS-LoadBalancerUsage",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Network",
+    "group": "ELB:Balancing"
+   },
+   "sku": "E5XGQ39XF9YKZHHT"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "E5XGQ39XF9YKZHHT.JRTCKXETXF": {
+     "priceDimensions": {
+      "E5XGQ39XF9YKZHHT.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.005 per associated Network load balancer Trust Store unit-hour",
+       "appliesTo": [],
+       "rateCode": "E5XGQ39XF9YKZHHT.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0050000000"
+       }
+      }
+     },
+     "sku": "E5XGQ39XF9YKZHHT",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Gateway",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "Used Gateway Load Balancer capacity units-hr",
+    "usagetype": "LCUUsage",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Gateway",
+    "group": "ELB:Balancing"
+   },
+   "sku": "EBFBY6XVZMVA2MJP"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "EBFBY6XVZMVA2MJP.JRTCKXETXF": {
+     "priceDimensions": {
+      "EBFBY6XVZMVA2MJP.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "LCU-Hrs",
+       "endRange": "Inf",
+       "description": "$0.0040 per used Gateway load balancer capacity unit-hour (or partial hour) in US East (N. Virginia)",
+       "appliesTo": [],
+       "rateCode": "EBFBY6XVZMVA2MJP.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0040000000"
+       }
+      }
+     },
+     "sku": "EBFBY6XVZMVA2MJP",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Network",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "TSM hourly usage by Network Load Balancer",
+    "usagetype": "EUC1-TS-LoadBalancerUsage",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Network",
+    "group": "ELB:Balancing"
+   },
+   "sku": "FG5FDHXYWP9M8KPD"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "FG5FDHXYWP9M8KPD.JRTCKXETXF": {
+     "priceDimensions": {
+      "FG5FDHXYWP9M8KPD.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.006 per associated Network load balancer Trust Store unit-hour",
+       "appliesTo": [],
+       "rateCode": "FG5FDHXYWP9M8KPD.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0060000000"
+       }
+      }
+     },
+     "sku": "FG5FDHXYWP9M8KPD",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Application",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "TS hourly usage by Application Load Balancer",
+    "usagetype": "EUC1-TS-LoadBalancerUsage",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Application",
+    "group": "ELB:Balancing"
+   },
+   "sku": "HV96QEHTAXCYGREA"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "HV96QEHTAXCYGREA.JRTCKXETXF": {
+     "priceDimensions": {
+      "HV96QEHTAXCYGREA.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.006 per associated Application load balancer Trust Store unit-hour ",
+       "appliesTo": [],
+       "rateCode": "HV96QEHTAXCYGREA.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0060000000"
+       }
+      }
+     },
+     "sku": "HV96QEHTAXCYGREA",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "Data processed by Classic Load Balancer",
+    "usagetype": "EUC1-DataProcessing-Bytes",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing",
+    "group": "ELB:Balancing"
+   },
+   "sku": "K7TCM43VJV3N2RMH"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "K7TCM43VJV3N2RMH.JRTCKXETXF": {
+     "priceDimensions": {
+      "K7TCM43VJV3N2RMH.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB",
+       "endRange": "Inf",
+       "description": "$0.008 per GB Data Processed by the LoadBalancer",
+       "appliesTo": [],
+       "rateCode": "K7TCM43VJV3N2RMH.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0080000000"
+       }
+      }
+     },
+     "sku": "K7TCM43VJV3N2RMH",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Network",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "Used Network Load Balancer capacity units-hr",
+    "usagetype": "EUC1-LCUUsage",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Network",
+    "group": "ELB:Balancing"
+   },
+   "sku": "KWTFFXZYB6ZN45ZY"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "KWTFFXZYB6ZN45ZY.JRTCKXETXF": {
+     "priceDimensions": {
+      "KWTFFXZYB6ZN45ZY.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "LCU-Hrs",
+       "endRange": "Inf",
+       "description": "$0.006 per used Network load balancer capacity unit-hour (or partial hour)",
+       "appliesTo": [],
+       "rateCode": "KWTFFXZYB6ZN45ZY.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0060000000"
+       }
+      }
+     },
+     "sku": "KWTFFXZYB6ZN45ZY",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "Data processed by Classic Load Balancer",
+    "usagetype": "DataProcessing-Bytes",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing",
+    "group": "ELB:Balancing"
+   },
+   "sku": "NZE73RYFQ8ZCZ553"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "NZE73RYFQ8ZCZ553.JRTCKXETXF": {
+     "priceDimensions": {
+      "NZE73RYFQ8ZCZ553.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB",
+       "endRange": "Inf",
+       "description": "$0.008 per GB Data Processed by the LoadBalancer",
+       "appliesTo": [],
+       "rateCode": "NZE73RYFQ8ZCZ553.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0080000000"
+       }
+      }
+     },
+     "sku": "NZE73RYFQ8ZCZ553",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Application",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "Used Application Load Balancer capacity units-hr",
+    "usagetype": "LCUUsage",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Application",
+    "group": "ELB:Balancing"
+   },
+   "sku": "P2XGEJ8N3KU52WA8"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "P2XGEJ8N3KU52WA8.JRTCKXETXF": {
+     "priceDimensions": {
+      "P2XGEJ8N3KU52WA8.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "LCU-Hrs",
+       "endRange": "Inf",
+       "description": "$0.008 per used Application load balancer capacity unit-hour (or partial hour)",
+       "appliesTo": [],
+       "rateCode": "P2XGEJ8N3KU52WA8.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0080000000"
+       }
+      }
+     },
+     "sku": "P2XGEJ8N3KU52WA8",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Gateway",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "LoadBalancer hourly usage by Gateway Load Balancer",
+    "usagetype": "EUC1-LoadBalancerUsage",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Gateway",
+    "group": "ELB:Balancing"
+   },
+   "sku": "RFA8YQG3DAJNHSWN"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "RFA8YQG3DAJNHSWN.JRTCKXETXF": {
+     "priceDimensions": {
+      "RFA8YQG3DAJNHSWN.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.0147 per Gateway LoadBalancer-hour (or partial hour) in EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "RFA8YQG3DAJNHSWN.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0147000000"
+       }
+      }
+     },
+     "sku": "RFA8YQG3DAJNHSWN",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Network",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "Reserved Network Load Balancer capacity units-hr",
+    "usagetype": "EUC1-ReservedLCUUsage",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Network",
+    "group": "ELB:Balancing"
+   },
+   "sku": "S4HBAKJYD4GA65EE"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "S4HBAKJYD4GA65EE.JRTCKXETXF": {
+     "priceDimensions": {
+      "S4HBAKJYD4GA65EE.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "ReservedLCU-Hr",
+       "endRange": "Inf",
+       "description": "$0.006 per reserved Network load balancer capacity unit-hour",
+       "appliesTo": [],
+       "rateCode": "S4HBAKJYD4GA65EE.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0060000000"
+       }
+      }
+     },
+     "sku": "S4HBAKJYD4GA65EE",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Application",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "TS hourly usage by Application Load Balancer",
+    "usagetype": "TS-LoadBalancerUsage",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Application",
+    "group": "ELB:Balancing"
+   },
+   "sku": "T953TK5KT4BSUVBU"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "T953TK5KT4BSUVBU.JRTCKXETXF": {
+     "priceDimensions": {
+      "T953TK5KT4BSUVBU.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.005 per associated Application load balancer Trust Store unit-hour ",
+       "appliesTo": [],
+       "rateCode": "T953TK5KT4BSUVBU.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0050000000"
+       }
+      }
+     },
+     "sku": "T953TK5KT4BSUVBU",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Gateway",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "Reserved Gateway Load Balancer capacity units-hr",
+    "usagetype": "EUC1-ReservedLCUUsage",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Gateway",
+    "group": "ELB:Balancing"
+   },
+   "sku": "UNTTYNW3MQP9BX3D"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "UNTTYNW3MQP9BX3D.JRTCKXETXF": {
+     "priceDimensions": {
+      "UNTTYNW3MQP9BX3D.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "ReservedLCU-Hr",
+       "endRange": "Inf",
+       "description": "$0.0042 per ReservedLCU-Hr gateway load balancer capacity unit-hour",
+       "appliesTo": [],
+       "rateCode": "UNTTYNW3MQP9BX3D.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0042000000"
+       }
+      }
+     },
+     "sku": "UNTTYNW3MQP9BX3D",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Application",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "LoadBalancer hourly usage by Application Load Balancer",
+    "usagetype": "EUC1-LoadBalancerUsage",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Application",
+    "group": "ELB:Balancing"
+   },
+   "sku": "UZQQFKE5Z4MCF9D5"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "UZQQFKE5Z4MCF9D5.JRTCKXETXF": {
+     "priceDimensions": {
+      "UZQQFKE5Z4MCF9D5.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.027 per Application LoadBalancer-hour (or partial hour)",
+       "appliesTo": [],
+       "rateCode": "UZQQFKE5Z4MCF9D5.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0270000000"
+       }
+      }
+     },
+     "sku": "UZQQFKE5Z4MCF9D5",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Network",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "Used Network Load Balancer capacity units-hr",
+    "usagetype": "LCUUsage",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Network",
+    "group": "ELB:Balancing"
+   },
+   "sku": "XZ2DR556MD28P9WJ"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "XZ2DR556MD28P9WJ.JRTCKXETXF": {
+     "priceDimensions": {
+      "XZ2DR556MD28P9WJ.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "LCU-Hrs",
+       "endRange": "Inf",
+       "description": "$0.006 per used Network load balancer capacity unit-hour (or partial hour)",
+       "appliesTo": [],
+       "rateCode": "XZ2DR556MD28P9WJ.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0060000000"
+       }
+      }
+     },
+     "sku": "XZ2DR556MD28P9WJ",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Network",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "LoadBalancer hourly usage by Network Load Balancer",
+    "usagetype": "LoadBalancerUsage",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Network",
+    "group": "ELB:Balancing"
+   },
+   "sku": "YKBGGP5EBGDU9T5W"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "YKBGGP5EBGDU9T5W.JRTCKXETXF": {
+     "priceDimensions": {
+      "YKBGGP5EBGDU9T5W.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.0225 per Network LoadBalancer-hour (or partial hour)",
+       "appliesTo": [],
+       "rateCode": "YKBGGP5EBGDU9T5W.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0225000000"
+       }
+      }
+     },
+     "sku": "YKBGGP5EBGDU9T5W",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "LoadBalancer hourly usage by Classic Load Balancer",
+    "usagetype": "EUC1-LoadBalancerUsage",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing",
+    "group": "ELB:Balancing"
+   },
+   "sku": "YXRJUS9PC7VEJ7CZ"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "YXRJUS9PC7VEJ7CZ.JRTCKXETXF": {
+     "priceDimensions": {
+      "YXRJUS9PC7VEJ7CZ.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.030 per LoadBalancer-hour (or partial hour)",
+       "appliesTo": [],
+       "rateCode": "YXRJUS9PC7VEJ7CZ.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0300000000"
+       }
+      }
+     },
+     "sku": "YXRJUS9PC7VEJ7CZ",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ },
+ {
+  "product": {
+   "productFamily": "Load Balancer-Application",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AWSELB",
+    "groupDescription": "Reserved Application Load Balancer capacity units-hr",
+    "usagetype": "EUC1-ReservedLCUUsage",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Elastic Load Balancing",
+    "operation": "LoadBalancing:Application",
+    "group": "ELB:Balancing"
+   },
+   "sku": "ZRJ53ANPRGYAKQGC"
+  },
+  "publicationDate": "2026-11-25T18:58:32Z",
+  "serviceCode": "AWSELB",
+  "terms": {
+   "OnDemand": {
+    "ZRJ53ANPRGYAKQGC.JRTCKXETXF": {
+     "priceDimensions": {
+      "ZRJ53ANPRGYAKQGC.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "ReservedLCU-Hr",
+       "endRange": "Inf",
+       "description": "$0.008 per reserved Application load balancer capacity unit-hour",
+       "appliesTo": [],
+       "rateCode": "ZRJ53ANPRGYAKQGC.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0080000000"
+       }
+      }
+     },
+     "sku": "ZRJ53ANPRGYAKQGC",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125185832"
+ }
+]

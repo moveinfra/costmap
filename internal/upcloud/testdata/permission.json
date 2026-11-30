@@ -1,0 +1,81 @@
+{
+  "permissions": {
+    "permission": [
+      {
+        "target_identifier": "*",
+        "target_type": "network",
+        "user": "exampleuser1"
+      },
+      {
+        "target_identifier": "*",
+        "target_type": "ssh_key",
+        "user": "exampleuser1"
+      },
+      {
+        "target_identifier": "*",
+        "target_type": "managed_inference",
+        "user": "exampleuser1"
+      },
+      {
+        "target_identifier": "*",
+        "target_type": "server",
+        "user": "exampleuser1"
+      },
+      {
+        "target_identifier": "*",
+        "target_type": "managed_database",
+        "user": "exampleuser1"
+      },
+      {
+        "target_identifier": "*",
+        "target_type": "managed_container_registry",
+        "user": "exampleuser1"
+      },
+      {
+        "target_identifier": "*",
+        "target_type": "managed_object_storage",
+        "user": "exampleuser1"
+      },
+      {
+        "target_identifier": "*",
+        "target_type": "storage",
+        "user": "exampleuser1"
+      },
+      {
+        "target_identifier": "*",
+        "target_type": "managed_loadbalancer",
+        "user": "exampleuser1"
+      },
+      {
+        "target_identifier": "*",
+        "target_type": "tag_access",
+        "user": "exampleuser1"
+      },
+      {
+        "target_identifier": "*",
+        "target_type": "interface",
+        "user": "exampleuser1"
+      },
+      {
+        "target_identifier": "*",
+        "target_type": "managed_kubernetes",
+        "user": "exampleuser1"
+      },
+      {
+        "target_identifier": "*",
+        "target_type": "network_gateway",
+        "user": "exampleuser1"
+      },
+      {
+        "target_identifier": "*",
+        "target_type": "file_storage",
+        "user": "exampleuser1"
+      },
+      {
+        "target_identifier": "*",
+        "target_type": "router",
+        "user": "exampleuser1"
+      }
+    ]
+  }
+}

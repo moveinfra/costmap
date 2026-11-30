@@ -1,0 +1,209 @@
+{
+  "stats": {
+    "stat": [
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 17546736,
+        "service": "server_public",
+        "start_time": "2026-11-01T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 26773556,
+        "service": "server_public",
+        "start_time": "2026-11-02T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 32241340,
+        "service": "server_public",
+        "start_time": "2026-11-03T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 23140428,
+        "service": "server_public",
+        "start_time": "2026-11-04T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 26707500,
+        "service": "server_public",
+        "start_time": "2026-11-05T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 26631313,
+        "service": "server_public",
+        "start_time": "2026-11-06T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 24319267,
+        "service": "server_public",
+        "start_time": "2026-11-07T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 17925696,
+        "service": "server_public",
+        "start_time": "2026-11-08T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 35674213,
+        "service": "server_public",
+        "start_time": "2026-11-09T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 23577364,
+        "service": "server_public",
+        "start_time": "2026-11-10T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 116384270,
+        "service": "server_public",
+        "start_time": "2026-11-11T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 45077353,
+        "service": "server_public",
+        "start_time": "2026-11-12T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 31806783,
+        "service": "server_public",
+        "start_time": "2026-11-13T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 31319475,
+        "service": "server_public",
+        "start_time": "2026-11-14T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 31470165,
+        "service": "server_public",
+        "start_time": "2026-11-15T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 88838311,
+        "service": "server_public",
+        "start_time": "2026-11-16T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 37544906,
+        "service": "server_public",
+        "start_time": "2026-11-17T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 28829411,
+        "service": "server_public",
+        "start_time": "2026-11-18T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 38979381,
+        "service": "server_public",
+        "start_time": "2026-11-19T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 41149952,
+        "service": "server_public",
+        "start_time": "2026-11-20T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 37136509,
+        "service": "server_public",
+        "start_time": "2026-11-21T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 67878839,
+        "service": "server_public",
+        "start_time": "2026-11-22T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 53682077,
+        "service": "server_public",
+        "start_time": "2026-11-23T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 65392354,
+        "service": "server_public",
+        "start_time": "2026-11-24T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 59001774,
+        "service": "server_public",
+        "start_time": "2026-11-25T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 82458637,
+        "service": "server_public",
+        "start_time": "2026-11-26T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 47114948,
+        "service": "server_public",
+        "start_time": "2026-11-27T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 40810904,
+        "service": "server_public",
+        "start_time": "2026-11-28T00:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 29586749,
+        "service": "server_public",
+        "start_time": "2026-11-29T00:00:00Z",
+        "zone": "fi-hel1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+ "index": "MoveInfra EU Cloud Price Index",
+ "date": "2026-11",
+ "generated": "2026-11-21",
+ "currency": "EUR",
+ "source": "https://moveinfra.eu/eu-cloud-prices/",
+ "providers": [
+  {
+   "id": "upcloud",
+   "name": "UpCloud",
+   "location": "Frankfurt",
+   "region": "de-fra1"
+  },
+  {
+   "id": "hetzner",
+   "name": "Hetzner",
+   "location": "Falkenstein",
+   "region": "fsn1"
+  },
+  {
+   "id": "scaleway",
+   "name": "Scaleway",
+   "location": "Paris",
+   "region": "fr-par-1"
+  },
+  {
+   "id": "ovhcloud",
+   "name": "OVHcloud",
+   "location": "Europe",
+   "region": "DE"
+  }
+ ],
+ "baskets": [
+  {
+   "id": "server-2-8",
+   "vcpu": 2,
+   "memory_gb": 8,
+   "prices": {
+    "upcloud": {
+     "plan": "PREMIUM-2xCPU-8GB",
+     "monthly": 38
+    },
+    "hetzner": {
+     "plan": "CCX13",
+     "monthly": 42.99
+    },
+    "scaleway": {
+     "plan": "PRO2-XXS",
+     "monthly": 40.95
+    },
+    "ovhcloud": {
+     "plan": "b3-8",
+     "monthly": 37.38
+    }
+   }
+  },
+  {
+   "id": "server-4-16",
+   "vcpu": 4,
+   "memory_gb": 16,
+   "prices": {
+    "upcloud": {
+     "plan": "PREMIUM-4xCPU-16GB",
+     "monthly": 92
+    },
+    "hetzner": {
+     "plan": "CCX23",
+     "monthly": 85.99
+    },
+    "scaleway": {
+     "plan": "GP1-XS",
+     "monthly": 67.76
+    },
+    "ovhcloud": {
+     "plan": "b3-16",
+     "monthly": 74.68
+    }
+   }
+  },
+  {
+   "id": "server-8-32",
+   "vcpu": 8,
+   "memory_gb": 32,
+   "prices": {
+    "upcloud": {
+     "plan": "PREMIUM-8xCPU-32GB",
+     "monthly": 192
+    },
+    "hetzner": {
+     "plan": "CCX33",
+     "monthly": 138.49
+    },
+    "scaleway": {
+     "plan": "GP1-S",
+     "monthly": 139.24
+    },
+    "ovhcloud": {
+     "plan": "b3-32",
+     "monthly": 149.36
+    }
+   }
+  },
+  {
+   "id": "server-16-64",
+   "vcpu": 16,
+   "memory_gb": 64,
+   "prices": {
+    "upcloud": {
+     "plan": "PREMIUM-16xCPU-64GB",
+     "monthly": 384
+    },
+    "hetzner": {
+     "plan": "CCX43",
+     "monthly": 275.99
+    },
+    "scaleway": {
+     "plan": "GP1-M",
+     "monthly": 279.97
+    },
+    "ovhcloud": {
+     "plan": "b3-64",
+     "monthly": 298.72
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+{
+  "networks": {
+    "network": [
+      {
+        "ip_networks": {
+          "ip_network": [
+            {
+              "address": "198.51.100.0/27",
+              "dhcp": "yes",
+              "dhcp_default_route": "yes",
+              "dhcp_dns": [
+                "203.0.113.11",
+                "203.0.113.12"
+              ],
+              "dhcp_routes_configuration": {
+                "effective_routes_auto_population": {
+                  "enabled": "no"
+                }
+              },
+              "family": "IPv4",
+              "gateway": "203.0.113.13"
+            }
+          ]
+        },
+        "labels": [],
+        "name": "Public fi-hel1 198.51.100.0/27",
+        "servers": {
+          "server": [
+            {
+              "title": "Example title 1",
+              "uuid": "00aaaaaa-bbbb-4ccc-8ddd-000000000001"
+            }
+          ]
+        },
+        "type": "public",
+        "uuid": "03aaaaaa-bbbb-4ccc-8ddd-000000000003",
+        "zone": "fi-hel1"
+      },
+      {
+        "ip_networks": {
+          "ip_network": [
+            {
+              "address": "198.51.100.32/27",
+              "dhcp": "yes",
+              "dhcp_default_route": "yes",
+              "dhcp_dns": [
+                "203.0.113.11",
+                "203.0.113.12"
+              ],
+              "dhcp_routes_configuration": {
+                "effective_routes_auto_population": {
+                  "enabled": "no"
+                }
+              },
+              "family": "IPv4",
+              "gateway": "203.0.113.14"
+            }
+          ]
+        },
+        "labels": [],
+        "name": "Public 198.51.100.32/27",
+        "type": "public",
+        "uuid": "03aaaaaa-bbbb-4ccc-8ddd-000000000009",
+        "zone": "fi-hel1"
+      },
+      {
+        "ip_networks": {
+          "ip_network": [
+            {
+              "address": "2001:db8:1::/64",
+              "dhcp": "yes",
+              "dhcp_default_route": "yes",
+              "dhcp_dns": [
+                "2001:db8::1",
+                "2001:db8::2"
+              ],
+              "dhcp_routes_configuration": {
+                "effective_routes_auto_population": {
+                  "enabled": "no"
+                }
+              },
+              "family": "IPv6",
+              "gateway": "2001:db8::3"
+            }
+          ]
+        },
+        "labels": [],
+        "name": "Public 2001:db8:1::/64",
+        "type": "public",
+        "uuid": "03aaaaaa-bbbb-4ccc-8ddd-00000000000a",
+        "zone": "fi-hel1"
+      },
+      {
+        "ip_networks": {
+          "ip_network": [
+            {
+              "address": "192.0.2.0/27",
+              "dhcp": "yes",
+              "dhcp_default_route": "no",
+              "dhcp_routes": [
+                "192.0.2.32/27"
+              ],
+              "dhcp_routes_configuration": {
+                "effective_routes_auto_population": {
+                  "enabled": "no"
+                }
+              },
+              "family": "IPv4",
+              "gateway": "192.0.2.10"
+            }
+          ]
+        },
+        "labels": [],
+        "name": "Private 192.0.2.0/27",
+        "router": "04aaaaaa-bbbb-4ccc-8ddd-00000000000b",
+        "type": "utility",
+        "uuid": "03aaaaaa-bbbb-4ccc-8ddd-00000000000c",
+        "zone": "de-fra1"
+      },
+      {
+        "ip_networks": {
+          "ip_network": [
+            {
+              "address": "192.0.2.64/27",
+              "dhcp": "yes",
+              "dhcp_default_route": "no",
+              "dhcp_routes": [
+                "192.0.2.32/27"
+              ],
+              "dhcp_routes_configuration": {
+                "effective_routes_auto_population": {
+                  "enabled": "no"
+                }
+              },
+              "family": "IPv4",
+              "gateway": "192.0.2.11"
+            }
+          ]
+        },
+        "labels": [],
+        "name": "Private 192.0.2.64/27",
+        "router": "04aaaaaa-bbbb-4ccc-8ddd-00000000000d",
+        "type": "utility",
+        "uuid": "03aaaaaa-bbbb-4ccc-8ddd-00000000000e",
+        "zone": "fi-hel1"
+      },
+      {
+        "ip_networks": {
+          "ip_network": [
+            {
+              "address": "192.0.2.96/27",
+              "dhcp": "yes",
+              "dhcp_default_route": "no",
+              "dhcp_routes": [
+                "192.0.2.32/27"
+              ],
+              "dhcp_routes_configuration": {
+                "effective_routes_auto_population": {
+                  "enabled": "no"
+                }
+              },
+              "family": "IPv4",
+              "gateway": "192.0.2.12"
+            }
+          ]
+        },
+        "labels": [],
+        "name": "Private 192.0.2.96/27",
+        "type": "utility",
+        "uuid": "03aaaaaa-bbbb-4ccc-8ddd-00000000000f",
+        "zone": "fi-hel1"
+      }
+    ]
+  }
+}

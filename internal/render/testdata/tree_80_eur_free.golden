@@ -1,0 +1,67 @@
+CostMap  2026-11-29 20:01 UTC  EUR per month at list prices
+Estimated run rate: at least ≈€1,218.95 per month + 1 not priced + up to ≈€23.04
+Hours per month: AWS 730; UpCloud 672 for server plans, 720 otherwise
+Prices as of 2026-11-20 (oldest price data used).
+1 EUR = 1.0850 USD, ECB reference rate of 2026-11-27
+Billed so far in November 2026 for up-main only: €44.70 (reported by the
+provider; no billed amount is read for the other account; not part of the
+estimate)
+
+prod-aws  + 1 not priced  + up to ≈€23.04           at least   ≈€1,169.64  mixed
+├─ Compute                                                        ≈€30.68  list
+│  └─ EC2 instances (1)                                           ≈€30.68  list
+│     └─ production-1 [idle]  203.0.113.10  t3.medium             ≈€30.68  list
+│        ├─ vol-…a1f3  gp3 100 GiB  → Storage                   (≈€13.38)
+│        └─ eipalloc-…0001  → Network                            (≈€3.36)
+├─ Storage  + up to ≈€23.04                                       ≈€57.25  list
+│  ├─ EBS volumes (2)                                             ≈€57.25  list
+│  │  ├─ vol-…77b0 [unattached] [old]  gp3 500 GiB                ≈€43.87  list
+│  │  └─ vol-…a1f3  on production-1  gp3 100 GiB                  ≈€13.38  list
+│  │     ├─ Storage  100 GB-month                                  ≈€8.77  list
+│  │     └─ Extra IOPS  1,000 IOPS-month                           ≈€4.61  list
+│  └─ EBS snapshots (1)                                     up to ≈€23.04
+│     └─ snap-…d001  500 GiB  eu-central-1                  up to ≈€23.04
+├─ Network                                                     ≈€1,081.71  mixed
+│  ├─ Traffic (1)                                              ≈€1,078.34  usage
+│  │  └─ internet out  eu-central-1  13,000 GB, last 30 days   ≈€1,078.34  usage
+│  ├─ Public IPv4 addresses (1)                                    ≈€3.36  list
+│  │  └─ eipalloc-…0001  on production-1  203.0.113.10             ≈€3.36  list
+│  └─ VPCs (1)                                                      €0.00  free
+│     └─ main  eu-central-1                                         €0.00  free
+├─ Not priced (1)                                              not priced
+│  └─ demo-ep (SageMaker endpoints): Usage-based; CostMap               —
+│     does not price it yet.
+└─ Not scanned (2)
+   ├─ ap-south-1 / ec2: access denied, ec2:DescribeInstances
+   └─ eu-north-1 / lambda: skipped, region not selected
+
+up-main  UpCloud example-user                                      €49.31  list
+├─ Compute                                                         €23.99  list
+│  └─ Servers (1)                                                  €23.99  list
+│     └─ web-1  198.51.100.20  2xCPU-4GB  de-fra1                  €23.99  list
+│        ├─ data  maxiops 100 GB  → Storage                      (€22.32)
+│        ├─ 198.51.100.20  IPv4  → Network                        (€3.00)
+│        └─ web-1-disk  maxiops 80 GB  → Storage                  (€0.00)
+├─ Storage                                                         €22.32  list
+│  └─ Storage devices (2)                                          €22.32  list
+│     ├─ data  on web-1  maxiops 100 GB  de-fra1                   €22.32  list
+│     └─ web-1-disk  on web-1  maxiops 80 GB  de-fra1               €0.00  incl.
+├─ Network                                                          €3.00  list
+│  └─ IP addresses (1)                                              €3.00  list
+│     └─ 198.51.100.20  on web-1  IPv4  de-fra1                     €3.00  list
+└─ Billed this month, no longer present (1)  billed €3.20
+   └─ old-worker  00dddddd  de-fra1  billed €3.20
+
+Total  + 1 not priced  + up to ≈€23.04              at least   ≈€1,218.95  mixed
+List prices for what runs now, plus measured usage of the last 30 days. Before
+discounts, credits and taxes. Not an invoice.
+Not in the total: 1 not priced, 2 not scanned.
+3 findings. Possible saving: up to ≈€43.87 per month (one finding per resource;
+savings that are only an upper bound are not included).
+prod-aws: Reserved Instances exist: list prices overstate compute.
+No estimate covers data transfer (for EC2 instances, outbound traffic is shown
+only as an "up to" upper bound outside the total), request, I/O and other
+usage-based charges unless a line shows measured usage, taxes, support plans,
+credits, private discounts, Savings Plans, Reserved Instances, free tier or
+Marketplace charges. The detail of a resource lists the lines its estimate is
+made of.

@@ -1,0 +1,53 @@
+{
+  "account": {
+    "credits": 1234.5678,
+    "credits_breakdown": {
+      "account_credits": {
+        "debt_credits": 0,
+        "max_debt": 0,
+        "paid_credits": 1234.5678
+      },
+      "account_free_credits": {
+        "breakdown": []
+      },
+      "total_credits": 1234.5678
+    },
+    "resource_limits": {
+      "cdns": 100,
+      "cloud_server_dev_1xcpu_1gb_10gb_plans": 2,
+      "cloud_server_dev_1xcpu_1gb_plans": 5,
+      "cloud_server_starter_1xcpu_1gb_plans": 5,
+      "cores": 32,
+      "detached_floating_ips": 10,
+      "detached_interfaces": 100,
+      "file_storages": 50,
+      "firewall_rules": null,
+      "gpus": 0,
+      "load_balancers": 50,
+      "load_balancers_essentials": 5,
+      "managed_container_registries": 5,
+      "managed_databases": 50,
+      "managed_databases_dev": 5,
+      "managed_inferences": 10,
+      "managed_kubernetes": 50,
+      "managed_object_storages": 20,
+      "memory": 131072,
+      "network_gateways": 50,
+      "network_gateways_essentials": 5,
+      "network_peerings": 100,
+      "networks": 100,
+      "ntp_excess_gib": 0,
+      "public_ipv4": 20,
+      "public_ipv6": 100,
+      "routers": 100,
+      "server_groups": 200,
+      "storage_hdd": 10240,
+      "storage_maxiops": 10240,
+      "storage_ssd": 10240,
+      "storage_standard": 10240,
+      "storage_total": 30720,
+      "tags": 200
+    },
+    "username": "exampleuser1"
+  }
+}

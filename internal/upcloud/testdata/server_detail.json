@@ -1,0 +1,119 @@
+{
+  "server": {
+    "boot_order": "disk",
+    "core_number": "1",
+    "created": 1792432212,
+    "devices": {
+      "device": []
+    },
+    "firewall": "on",
+    "firewall_private": "off",
+    "firewall_private_default_incoming_action": "drop",
+    "firewall_private_default_outgoing_action": "accept",
+    "firewall_public_default_incoming_action": "drop",
+    "firewall_public_default_outgoing_action": "accept",
+    "host": 7653311107,
+    "hostname": "server-1.example.com",
+    "ip_addresses": {
+      "ip_address": [
+        {
+          "access": "public",
+          "address": "203.0.113.10",
+          "family": "IPv4",
+          "part_of_plan": "yes"
+        }
+      ]
+    },
+    "labels": {
+      "label": []
+    },
+    "license": 0,
+    "memory_amount": "1024",
+    "metadata": "yes",
+    "networking": {
+      "interfaces": {
+        "interface": [
+          {
+            "bootable": "no",
+            "index": 1,
+            "ip_addresses": {
+              "ip_address": [
+                {
+                  "address": "203.0.113.10",
+                  "dhcp_provided": "yes",
+                  "family": "IPv4",
+                  "floating": "no",
+                  "release_policy": "release"
+                }
+              ]
+            },
+            "mac": "de:ad:be:ef:00:01",
+            "network": "03aaaaaa-bbbb-4ccc-8ddd-000000000003",
+            "source_ip_filtering": "yes",
+            "type": "public",
+            "uuid": "18aaaaaa-bbbb-4ccc-8ddd-000000000004"
+          }
+        ]
+      }
+    },
+    "nic_model": "virtio",
+    "plan": "1xCPU-1GB",
+    "plan_ipv4_bytes": "1229035393",
+    "plan_ipv6_bytes": "0",
+    "remote_access_enabled": "no",
+    "remote_access_password": "EXAMPLE0",
+    "remote_access_type": "vnc",
+    "server_group": null,
+    "simple_backup": "no",
+    "state": "started",
+    "storage_devices": {
+      "storage_device": [
+        {
+          "address": "virtio:0",
+          "boot_disk": "0",
+          "labels": [
+            {
+              "key": "_example-key-1",
+              "value": "example-value-2"
+            },
+            {
+              "key": "_example-key-3",
+              "value": "example-value-4"
+            },
+            {
+              "key": "_example-key-5",
+              "value": "example-value-6"
+            },
+            {
+              "key": "_example-key-7",
+              "value": "example-value-8"
+            },
+            {
+              "key": "_example-key-9",
+              "value": "example-value-10"
+            },
+            {
+              "key": "_example-key-11",
+              "value": "example-value-12"
+            }
+          ],
+          "part_of_plan": "yes",
+          "storage": "01aaaaaa-bbbb-4ccc-8ddd-000000000002",
+          "storage_encrypted": "no",
+          "storage_size": 25,
+          "storage_tier": "maxiops",
+          "storage_title": "Example title 2",
+          "type": "disk"
+        }
+      ]
+    },
+    "tags": {
+      "tag": []
+    },
+    "timezone": "UTC",
+    "title": "Example title 1",
+    "uuid": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+    "video_model": "cirrus",
+    "zone": "fi-hel1"
+  }
+}

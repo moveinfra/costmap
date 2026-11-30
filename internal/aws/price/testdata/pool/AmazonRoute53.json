@@ -1,0 +1,55 @@
+[
+ {
+  "product": {
+   "productFamily": "DNS Zone",
+   "attributes": {
+    "regionCode": "",
+    "servicecode": "AmazonRoute53",
+    "usagetype": "HostedZone",
+    "description": "Route53 Hosted Zone",
+    "locationType": "AWS Region",
+    "location": "Any",
+    "servicename": "Amazon Route 53",
+    "operation": ""
+   },
+   "sku": "KVPGEJE88UW8S779"
+  },
+  "publicationDate": "2026-11-18T19:15:48Z",
+  "serviceCode": "AmazonRoute53",
+  "terms": {
+   "OnDemand": {
+    "KVPGEJE88UW8S779.JRTCKXETXF": {
+     "priceDimensions": {
+      "KVPGEJE88UW8S779.JRTCKXETXF.G2A93NZ7DT": {
+       "unit": "HostedZone",
+       "endRange": "25",
+       "description": "$0.50 per Hosted Zone for the first 25 Hosted Zones",
+       "appliesTo": [],
+       "rateCode": "KVPGEJE88UW8S779.JRTCKXETXF.G2A93NZ7DT",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.5000000000"
+       }
+      },
+      "KVPGEJE88UW8S779.JRTCKXETXF.VYAP54KATQ": {
+       "unit": "HostedZone",
+       "endRange": "Inf",
+       "description": "$0.10 per Hosted Zone for additional Hosted Zones",
+       "appliesTo": [],
+       "rateCode": "KVPGEJE88UW8S779.JRTCKXETXF.VYAP54KATQ",
+       "beginRange": "25",
+       "pricePerUnit": {
+        "USD": "0.1000000000"
+       }
+      }
+     },
+     "sku": "KVPGEJE88UW8S779",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261118191548"
+ }
+]

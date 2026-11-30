@@ -1,0 +1,50 @@
+{
+  "billing": {
+    "currency": "EUR",
+    "managed_object_storages": {
+      "managed_object_storage": {
+        "resources": [
+          {
+            "amount": 0.2847,
+            "billable_size_gib": 250,
+            "hours": 41,
+            "labels": [
+              {
+                "key": "example-key-13",
+                "value": "example-value-16"
+              }
+            ],
+            "resource_id": "12aaaaaa-bbbb-4ccc-8ddd-000000000013",
+            "zone": "fi-hel2"
+          }
+        ],
+        "total_amount": 0.2847
+      },
+      "total_amount": 0.2847
+    },
+    "servers": {
+      "server": {
+        "resources": [
+          {
+            "amount": 0.01116,
+            "hours": 1,
+            "plan": "1xCPU-1GB",
+            "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000034",
+            "zone": "fi-hel1"
+          },
+          {
+            "amount": 3.2922,
+            "firewall": "0",
+            "hours": 295,
+            "plan": "1xCPU-1GB",
+            "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+            "zone": "fi-hel1"
+          }
+        ],
+        "total_amount": 3.30336
+      },
+      "total_amount": 3.30336
+    },
+    "total_amount": 3.58806
+  }
+}

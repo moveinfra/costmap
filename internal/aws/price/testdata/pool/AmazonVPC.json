@@ -1,0 +1,478 @@
+[
+ {
+  "product": {
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonVPC",
+    "groupDescription": "Hourly charge for In-use Public IPv4 Addresses",
+    "usagetype": "USE1-PublicIPv4:InUseAddress",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Virtual Private Cloud",
+    "operation": "",
+    "group": "VPCPublicIPv4Address"
+   },
+   "sku": "4GQUNXTFWVSGPUZK"
+  },
+  "publicationDate": "2026-11-29T20:47:58Z",
+  "serviceCode": "AmazonVPC",
+  "terms": {
+   "OnDemand": {
+    "4GQUNXTFWVSGPUZK.JRTCKXETXF": {
+     "priceDimensions": {
+      "4GQUNXTFWVSGPUZK.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.005 per In-use public IPv4 address per hour",
+       "appliesTo": [],
+       "rateCode": "4GQUNXTFWVSGPUZK.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0050000000"
+       }
+      }
+     },
+     "sku": "4GQUNXTFWVSGPUZK",
+     "effectiveDate": "2026-11-17T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261129204758"
+ },
+ {
+  "product": {
+   "productFamily": "VpcEndpoint",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "endpointType": "PrivateLink",
+    "servicecode": "AmazonVPC",
+    "groupDescription": "Charge for per GB data processed by VPC Endpoints",
+    "usagetype": "EUC1-VpcEndpoint-Bytes",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Virtual Private Cloud",
+    "operation": "VpcEndpoint",
+    "group": "VPCE:VpcEndpoint"
+   },
+   "sku": "A9KSHYEX6TSFRHTW"
+  },
+  "publicationDate": "2026-11-29T20:47:58Z",
+  "serviceCode": "AmazonVPC",
+  "terms": {
+   "OnDemand": {
+    "A9KSHYEX6TSFRHTW.JRTCKXETXF": {
+     "priceDimensions": {
+      "A9KSHYEX6TSFRHTW.JRTCKXETXF.D7RZ6WCPVW": {
+       "unit": "GB",
+       "endRange": "1048576",
+       "description": "$0.01 per GB for upto 1 PB monthly data processed by VPC Endpoints",
+       "appliesTo": [],
+       "rateCode": "A9KSHYEX6TSFRHTW.JRTCKXETXF.D7RZ6WCPVW",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0100000000"
+       }
+      },
+      "A9KSHYEX6TSFRHTW.JRTCKXETXF.SW9U2ZKBYX": {
+       "unit": "GB",
+       "endRange": "Inf",
+       "description": "$0.004 per GB for more than 5 PB monthly data processed by VPC Endpoints",
+       "appliesTo": [],
+       "rateCode": "A9KSHYEX6TSFRHTW.JRTCKXETXF.SW9U2ZKBYX",
+       "beginRange": "5242880",
+       "pricePerUnit": {
+        "USD": "0.0040000000"
+       }
+      },
+      "A9KSHYEX6TSFRHTW.JRTCKXETXF.RBMR72YW69": {
+       "unit": "GB",
+       "endRange": "5242880",
+       "description": "$0.006 per GB for more than 1 PB and less than 5 PB monthly data processed by VPC Endpoints",
+       "appliesTo": [],
+       "rateCode": "A9KSHYEX6TSFRHTW.JRTCKXETXF.RBMR72YW69",
+       "beginRange": "1048576",
+       "pricePerUnit": {
+        "USD": "0.0060000000"
+       }
+      }
+     },
+     "sku": "A9KSHYEX6TSFRHTW",
+     "effectiveDate": "2026-11-17T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261129204758"
+ },
+ {
+  "product": {
+   "productFamily": "VpcEndpoint",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "endpointType": "Gateway Load Balancer Endpoint",
+    "servicecode": "AmazonVPC",
+    "groupDescription": "Hourly charge for AWS Gateway Load Balancer VPC Endpoint",
+    "usagetype": "USE1-VpcEndpoint-GWLBE-Hours",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Virtual Private Cloud",
+    "operation": "VpcEndpoint",
+    "group": "VPCE:VpcEndpoint"
+   },
+   "sku": "CGTM7UBZH2TVW4HH"
+  },
+  "publicationDate": "2026-11-29T20:47:58Z",
+  "serviceCode": "AmazonVPC",
+  "terms": {
+   "OnDemand": {
+    "CGTM7UBZH2TVW4HH.JRTCKXETXF": {
+     "priceDimensions": {
+      "CGTM7UBZH2TVW4HH.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.01 per Hrs for VpcEndpoint-GWLBE-Hours:VpcEndpoint in US East (N. Virginia)",
+       "appliesTo": [],
+       "rateCode": "CGTM7UBZH2TVW4HH.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0100000000"
+       }
+      }
+     },
+     "sku": "CGTM7UBZH2TVW4HH",
+     "effectiveDate": "2026-11-17T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261129204758"
+ },
+ {
+  "product": {
+   "productFamily": "VpcEndpoint",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "endpointType": "PrivateLink",
+    "servicecode": "AmazonVPC",
+    "groupDescription": "Charge for per GB data processed by VPC Endpoints",
+    "usagetype": "USE1-VpcEndpoint-Bytes",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Virtual Private Cloud",
+    "operation": "VpcEndpoint",
+    "group": "VPCE:VpcEndpoint"
+   },
+   "sku": "DQYYEZBCWSW5XS2R"
+  },
+  "publicationDate": "2026-11-29T20:47:58Z",
+  "serviceCode": "AmazonVPC",
+  "terms": {
+   "OnDemand": {
+    "DQYYEZBCWSW5XS2R.JRTCKXETXF": {
+     "priceDimensions": {
+      "DQYYEZBCWSW5XS2R.JRTCKXETXF.D7RZ6WCPVW": {
+       "unit": "GB",
+       "endRange": "1048576",
+       "description": "$0.01 per GB for upto 1 PB monthly data processed by VPC Endpoints",
+       "appliesTo": [],
+       "rateCode": "DQYYEZBCWSW5XS2R.JRTCKXETXF.D7RZ6WCPVW",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0100000000"
+       }
+      },
+      "DQYYEZBCWSW5XS2R.JRTCKXETXF.SW9U2ZKBYX": {
+       "unit": "GB",
+       "endRange": "Inf",
+       "description": "$0.004 per GB for more than 5 PB monthly data processed by VPC Endpoints",
+       "appliesTo": [],
+       "rateCode": "DQYYEZBCWSW5XS2R.JRTCKXETXF.SW9U2ZKBYX",
+       "beginRange": "5242880",
+       "pricePerUnit": {
+        "USD": "0.0040000000"
+       }
+      },
+      "DQYYEZBCWSW5XS2R.JRTCKXETXF.RBMR72YW69": {
+       "unit": "GB",
+       "endRange": "5242880",
+       "description": "$0.006 per GB for more than 1 PB and less than 5 PB monthly data processed by VPC Endpoints",
+       "appliesTo": [],
+       "rateCode": "DQYYEZBCWSW5XS2R.JRTCKXETXF.RBMR72YW69",
+       "beginRange": "1048576",
+       "pricePerUnit": {
+        "USD": "0.0060000000"
+       }
+      }
+     },
+     "sku": "DQYYEZBCWSW5XS2R",
+     "effectiveDate": "2026-11-17T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261129204758"
+ },
+ {
+  "product": {
+   "productFamily": "VpcEndpoint",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "endpointType": "PrivateLink",
+    "servicecode": "AmazonVPC",
+    "groupDescription": "Hourly charge for VPC Endpoints",
+    "usagetype": "EUC1-VpcEndpoint-Hours",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Virtual Private Cloud",
+    "operation": "VpcEndpoint",
+    "group": "VPCE:VpcEndpoint"
+   },
+   "sku": "DZS88SBJ6FBS328N"
+  },
+  "publicationDate": "2026-11-29T20:47:58Z",
+  "serviceCode": "AmazonVPC",
+  "terms": {
+   "OnDemand": {
+    "DZS88SBJ6FBS328N.JRTCKXETXF": {
+     "priceDimensions": {
+      "DZS88SBJ6FBS328N.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.012 per VPC Endpoint Hour",
+       "appliesTo": [],
+       "rateCode": "DZS88SBJ6FBS328N.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0120000000"
+       }
+      }
+     },
+     "sku": "DZS88SBJ6FBS328N",
+     "effectiveDate": "2026-11-17T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261129204758"
+ },
+ {
+  "product": {
+   "productFamily": "VpcEndpoint",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "endpointType": "PrivateLink",
+    "servicecode": "AmazonVPC",
+    "groupDescription": "Hourly charge for VPC Endpoints",
+    "usagetype": "USE1-VpcEndpoint-Hours",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Virtual Private Cloud",
+    "operation": "VpcEndpoint",
+    "group": "VPCE:VpcEndpoint"
+   },
+   "sku": "EN2N5TATXE673A3B"
+  },
+  "publicationDate": "2026-11-29T20:47:58Z",
+  "serviceCode": "AmazonVPC",
+  "terms": {
+   "OnDemand": {
+    "EN2N5TATXE673A3B.JRTCKXETXF": {
+     "priceDimensions": {
+      "EN2N5TATXE673A3B.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.01 per VPC Endpoint Hour",
+       "appliesTo": [],
+       "rateCode": "EN2N5TATXE673A3B.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0100000000"
+       }
+      }
+     },
+     "sku": "EN2N5TATXE673A3B",
+     "effectiveDate": "2026-11-17T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261129204758"
+ },
+ {
+  "product": {
+   "productFamily": "VpcEndpoint",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "endpointType": "Gateway Load Balancer Endpoint",
+    "servicecode": "AmazonVPC",
+    "groupDescription": "Hourly charge for AWS Gateway Load Balancer VPC Endpoint",
+    "usagetype": "EUC1-VpcEndpoint-GWLBE-Hours",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Virtual Private Cloud",
+    "operation": "VpcEndpoint",
+    "group": "VPCE:VpcEndpoint"
+   },
+   "sku": "K6D26MBVXGCTR3Z7"
+  },
+  "publicationDate": "2026-11-29T20:47:58Z",
+  "serviceCode": "AmazonVPC",
+  "terms": {
+   "OnDemand": {
+    "K6D26MBVXGCTR3Z7.JRTCKXETXF": {
+     "priceDimensions": {
+      "K6D26MBVXGCTR3Z7.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.012 per Hrs for VpcEndpoint-GWLBE-Hours:VpcEndpoint in EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "K6D26MBVXGCTR3Z7.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0120000000"
+       }
+      }
+     },
+     "sku": "K6D26MBVXGCTR3Z7",
+     "effectiveDate": "2026-11-17T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261129204758"
+ },
+ {
+  "product": {
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonVPC",
+    "groupDescription": "Hourly charge for Idle Public IPv4 Addresses",
+    "usagetype": "EUC1-PublicIPv4:IdleAddress",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Virtual Private Cloud",
+    "operation": "",
+    "group": "VPCPublicIPv4Address"
+   },
+   "sku": "KH2J39MVHUU7XNG2"
+  },
+  "publicationDate": "2026-11-29T20:47:58Z",
+  "serviceCode": "AmazonVPC",
+  "terms": {
+   "OnDemand": {
+    "KH2J39MVHUU7XNG2.JRTCKXETXF": {
+     "priceDimensions": {
+      "KH2J39MVHUU7XNG2.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.005 per Idle public IPv4 address per hour",
+       "appliesTo": [],
+       "rateCode": "KH2J39MVHUU7XNG2.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0050000000"
+       }
+      }
+     },
+     "sku": "KH2J39MVHUU7XNG2",
+     "effectiveDate": "2026-11-17T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261129204758"
+ },
+ {
+  "product": {
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonVPC",
+    "groupDescription": "Hourly charge for In-use Public IPv4 Addresses",
+    "usagetype": "EUC1-PublicIPv4:InUseAddress",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Virtual Private Cloud",
+    "operation": "",
+    "group": "VPCPublicIPv4Address"
+   },
+   "sku": "P6D6UQPC87KFKK3N"
+  },
+  "publicationDate": "2026-11-29T20:47:58Z",
+  "serviceCode": "AmazonVPC",
+  "terms": {
+   "OnDemand": {
+    "P6D6UQPC87KFKK3N.JRTCKXETXF": {
+     "priceDimensions": {
+      "P6D6UQPC87KFKK3N.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.005 per In-use public IPv4 address per hour",
+       "appliesTo": [],
+       "rateCode": "P6D6UQPC87KFKK3N.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0050000000"
+       }
+      }
+     },
+     "sku": "P6D6UQPC87KFKK3N",
+     "effectiveDate": "2026-11-17T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261129204758"
+ },
+ {
+  "product": {
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonVPC",
+    "groupDescription": "Hourly charge for Idle Public IPv4 Addresses",
+    "usagetype": "USE1-PublicIPv4:IdleAddress",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Virtual Private Cloud",
+    "operation": "",
+    "group": "VPCPublicIPv4Address"
+   },
+   "sku": "T6YDQKTMVWKNJFJ8"
+  },
+  "publicationDate": "2026-11-29T20:47:58Z",
+  "serviceCode": "AmazonVPC",
+  "terms": {
+   "OnDemand": {
+    "T6YDQKTMVWKNJFJ8.JRTCKXETXF": {
+     "priceDimensions": {
+      "T6YDQKTMVWKNJFJ8.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Hrs",
+       "endRange": "Inf",
+       "description": "$0.005 per Idle public IPv4 address per hour",
+       "appliesTo": [],
+       "rateCode": "T6YDQKTMVWKNJFJ8.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0050000000"
+       }
+      }
+     },
+     "sku": "T6YDQKTMVWKNJFJ8",
+     "effectiveDate": "2026-11-17T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261129204758"
+ }
+]

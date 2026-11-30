@@ -1,0 +1,13 @@
+{
+  "ip_address": {
+    "access": "public",
+    "address": "203.0.113.10",
+    "family": "IPv4",
+    "mac": "de:ad:be:ef:00:01",
+    "part_of_plan": "yes",
+    "ptr_record": "203-0-113-10.fi-hel1.upcloud.host",
+    "release_policy": "release",
+    "server": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+    "zone": "fi-hel1"
+  }
+}

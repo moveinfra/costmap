@@ -1,0 +1,56 @@
+{
+  "stats": {
+    "daily": {
+      "summary": {
+        "variable": [
+          {
+            "average": "0 %",
+            "current": "0 %",
+            "maximum": "0 %",
+            "title": "CPU usage %",
+            "total": "16 minutes"
+          }
+        ]
+      }
+    },
+    "monthly": {
+      "summary": {
+        "variable": [
+          {
+            "average": "0 %",
+            "current": "0 %",
+            "maximum": "0 %",
+            "title": "CPU usage %",
+            "total": "8.6 hours"
+          }
+        ]
+      }
+    },
+    "weekly": {
+      "summary": {
+        "variable": [
+          {
+            "average": "0 %",
+            "current": "0 %",
+            "maximum": "0 %",
+            "title": "CPU usage %",
+            "total": "1.9 hours"
+          }
+        ]
+      }
+    },
+    "yearly": {
+      "summary": {
+        "variable": [
+          {
+            "average": "0 %",
+            "current": "0 %",
+            "maximum": "0 %",
+            "title": "CPU usage %",
+            "total": "9.6 hours"
+          }
+        ]
+      }
+    }
+  }
+}

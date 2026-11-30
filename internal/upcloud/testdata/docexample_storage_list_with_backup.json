@@ -1,0 +1,59 @@
+{
+  "storages": {
+    "storage": [
+      {
+        "access": "private",
+        "encrypted": "no",
+        "labels": [],
+        "license": 0,
+        "size": 10,
+        "state": "online",
+        "tier": "hdd",
+        "title": "Example title 2",
+        "type": "normal",
+        "uuid": "01aaaaaa-bbbb-4ccc-8ddd-00000000000f",
+        "zone": "uk-lon1"
+      },
+      {
+        "access": "private",
+        "encrypted": "no",
+        "labels": [],
+        "created": "2019-09-17T14:34:43Z",
+        "license": 0,
+        "origin": "01aaaaaa-bbbb-4ccc-8ddd-00000000000f",
+        "size": 10,
+        "state": "online",
+        "title": "Example title 3",
+        "type": "backup",
+        "uuid": "01aaaaaa-bbbb-4ccc-8ddd-000000000010",
+        "zone": "uk-lon1"
+      },
+      {
+        "access": "private",
+        "encrypted": "no",
+        "labels": [],
+        "license": 0,
+        "part_of_plan": "yes",
+        "size": 50,
+        "state": "online",
+        "tier": "maxiops",
+        "title": "Example title 4",
+        "type": "normal",
+        "uuid": "01aaaaaa-bbbb-4ccc-8ddd-000000000011",
+        "zone": "fi-hel1"
+      },
+      {
+        "access": "public",
+        "encrypted": "no",
+        "labels": [],
+        "license": 0,
+        "size": 5,
+        "state": "online",
+        "template_type": "cloud-init",
+        "title": "Ubuntu Server 22.04 LTS (Jammy Jellyfish)",
+        "type": "template",
+        "uuid": "01aaaaaa-bbbb-4ccc-8ddd-000000000012"
+      }
+    ]
+  }
+}

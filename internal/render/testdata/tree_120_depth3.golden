@@ -1,0 +1,46 @@
+CostMap  2026-11-29 20:01 UTC  USD per month at list prices
+Estimated run rate: at least ≈$1,322.56 per month + 1 not priced + up to $25.00
+Hours per month: AWS 730; UpCloud 672 for server plans, 720 otherwise
+Prices as of 2026-11-20 (oldest price data used).
+1 EUR = 1.0850 USD, ECB reference rate of 2026-11-27
+Billed so far in November 2026 for up-main only: ≈$48.50 (reported by the provider; no billed amount is read for the
+other account; not part of the estimate)
+
+NAME                               TYPE            ZONE            ADDRESS          STATE       PER MONTH  BASIS   SHARE
+prod-aws  AWS 123456789012  + 1 not priced  + up to $25.00                          at least    $1,269.06  mixed   96.0%
+├─ Compute                                                                                         $33.29  list     2.5%
+│  └─ EC2 instances (1)                                                                            $33.29  list     2.5%
+├─ Storage  + up to $25.00                                                                         $62.12  list     4.7%
+│  ├─ EBS volumes (2)                                                                              $62.12  list     4.7%
+│  └─ EBS snapshots (1)                                                                      up to $25.00
+├─ Network                                                                                      $1,173.65  mixed   88.7%
+│  ├─ Traffic (1)                                                                               $1,170.00  usage   88.5%
+│  └─ Public IPv4 addresses (1)                                                                     $3.65  list     0.3%
+├─ Not priced (1)                                                                              not priced
+│  └─ demo-ep (SageMaker endpoints): Usage-based; CostMap does not price it yet.                        —
+└─ Not scanned (2)
+   ├─ ap-south-1 / ec2: access denied, ec2:DescribeInstances
+   └─ eu-north-1 / lambda: skipped, region not selected
+
+up-main  UpCloud example-user                                                                     ≈$53.50  list     4.0%
+├─ Compute                                                                                        ≈$26.03  list     2.0%
+│  └─ Servers (1)                                                                                 ≈$26.03  list     2.0%
+├─ Storage                                                                                        ≈$24.22  list     1.8%
+│  └─ Storage devices (2)                                                                         ≈$24.22  list     1.8%
+├─ Network                                                                                         ≈$3.26  list     0.2%
+│  └─ IP addresses (1)                                                                             ≈$3.26  list     0.2%
+└─ Billed this month, no longer present (1)  billed ≈$3.47
+   └─ old-worker  00dddddd  de-fra1  billed ≈$3.47
+
+Total  + 1 not priced  + up to $25.00                                               at least   ≈$1,322.56  mixed
+List prices for what runs now, plus measured usage of the last 30 days. Before discounts, credits and taxes. Not an
+invoice.
+Not in the total: 1 not priced, 2 not scanned.
+3 findings. Possible saving: up to $47.60 per month (one finding per resource; savings that are only an upper bound are
+not included).
+1 resource without charge not shown (--show-free lists them).
+prod-aws: Reserved Instances exist: list prices overstate compute.
+No estimate covers data transfer (for EC2 instances, outbound traffic is shown only as an "up to" upper bound outside
+the total), request, I/O and other usage-based charges unless a line shows measured usage, taxes, support plans,
+credits, private discounts, Savings Plans, Reserved Instances, free tier or Marketplace charges. The detail of a
+resource lists the lines its estimate is made of.

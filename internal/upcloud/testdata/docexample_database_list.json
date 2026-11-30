@@ -1,0 +1,191 @@
+[
+  {
+    "backups": [
+      {
+        "backup_name": "backup-2022-01-06T12:36:06.739000Z",
+        "backup_time": "2022-01-06T12:36:06.739000Z",
+        "data_size": 36464640
+      },
+      {
+        "backup_name": "backup-2022-01-07T12:36:06.261000Z",
+        "backup_time": "2022-01-07T12:36:06.261000Z",
+        "data_size": 36413440
+      }
+    ],
+    "components": [
+      {
+        "component": "pg",
+        "host": "pg-2x2xcpu-4gb-50gb-de-fra1-example-prefix-project.db.upclouddatabases.com",
+        "port": 11550,
+        "route": "dynamic",
+        "usage": "primary"
+      },
+      {
+        "component": "pg",
+        "host": "replica-pg-2x2xcpu-4gb-50gb-de-fra1-example-prefix-project.db.upclouddatabases.com",
+        "port": 11550,
+        "route": "dynamic",
+        "usage": "replica"
+      },
+      {
+        "component": "pg",
+        "host": "public-pg-2x2xcpu-4gb-50gb-de-fra1-example-prefix-project.db.upclouddatabases.com",
+        "port": 11550,
+        "route": "public",
+        "usage": "primary"
+      },
+      {
+        "component": "pg",
+        "host": "public-replica-pg-2x2xcpu-4gb-50gb-de-fra1-example-prefix-project.db.upclouddatabases.com",
+        "port": 11550,
+        "route": "public",
+        "usage": "replica"
+      },
+      {
+        "component": "pgbouncer",
+        "host": "pg-2x2xcpu-4gb-50gb-de-fra1-example-prefix-project.db.upclouddatabases.com",
+        "port": 11551,
+        "route": "dynamic",
+        "usage": "primary"
+      },
+      {
+        "component": "pgbouncer",
+        "host": "replica-pg-2x2xcpu-4gb-50gb-de-fra1-example-prefix-project.db.upclouddatabases.com",
+        "port": 11551,
+        "route": "dynamic",
+        "usage": "replica"
+      },
+      {
+        "component": "pgbouncer",
+        "host": "public-pg-2x2xcpu-4gb-50gb-de-fra1-example-prefix-project.db.upclouddatabases.com",
+        "port": 11551,
+        "route": "public",
+        "usage": "primary"
+      },
+      {
+        "component": "pgbouncer",
+        "host": "public-replica-pg-2x2xcpu-4gb-50gb-de-fra1-example-prefix-project.db.upclouddatabases.com",
+        "port": 11551,
+        "route": "public",
+        "usage": "replica"
+      },
+      {
+        "component": "prometheus",
+        "host": "pg-2x2xcpu-4gb-50gb-de-fra1-example-prefix-project.db.upclouddatabases.com",
+        "port": 9273,
+        "route": "dynamic",
+        "usage": "primary"
+      },
+      {
+        "component": "prometheus",
+        "host": "public-pg-2x2xcpu-4gb-50gb-de-fra1-example-prefix-project.db.upclouddatabases.com",
+        "port": 9273,
+        "route": "public",
+        "usage": "primary"
+      }
+    ],
+    "connection_pools": [
+      {
+        "connection_uri": "postgres://upadmin:example-prefix-project@pg-2x2xcpu-4gb-50gb-de-fra1-example-prefix-project.db.upclouddatabases.com:11551/pool-1?sslmode=require",
+        "database": "defaultdb",
+        "pool_mode": "session",
+        "pool_name": "pool-1",
+        "pool_size": 50,
+        "username": "exampleuser1"
+      }
+    ],
+    "create_time": "2022-01-04T09:36:14Z",
+    "maintenance": {
+      "pending_updates": [
+        {
+          "deadline": "2022-01-21T12:21:00Z",
+          "description": "description related to the update",
+          "start_after": "2022-01-21T12:21:00Z",
+          "start_at": "2022-01-21T12:21:00Z"
+        }
+      ],
+      "dow": "sunday",
+      "time": "05:00:00"
+    },
+    "name": "pg-2x2xcpu-4gb-50gb-de-fra1",
+    "node_count": 2,
+    "node_states": [
+      {
+        "name": "pg-2x2xcpu-4gb-50gb-de-fra1-1",
+        "role": "master",
+        "state": "running",
+        "progress_updates": []
+      },
+      {
+        "name": "pg-2x2xcpu-4gb-50gb-de-fra1-2",
+        "role": "standby",
+        "state": "syncing_data",
+        "progress_updates": [
+          {
+            "completed": true,
+            "current": 100,
+            "max": 100,
+            "min": 0,
+            "phase": "prepare",
+            "unit": ""
+          },
+          {
+            "completed": true,
+            "current": 736005628,
+            "max": 736005628,
+            "min": 0,
+            "phase": "basebackup",
+            "unit": "bytes_uncompressed"
+          },
+          {
+            "completed": false,
+            "current": 1268911179224,
+            "max": 1270152691711,
+            "min": 1268911179224,
+            "phase": "stream",
+            "unit": "wal_lsn"
+          }
+        ]
+      }
+    ],
+    "plan": "2x2xCPU-4GB-50GB",
+    "additional_disk_space_gib": 100,
+    "powered": true,
+    "metadata": {
+      "max_connections": 200,
+      "pg_version": "13.5",
+      "write_block_threshold_exceeded": false
+    },
+    "properties": {
+      "automatic_utility_network_ip_filter": false,
+      "ip_filter": [
+        "0.0.0.0/0"
+      ],
+      "public_access": true,
+      "public_access_prometheus": true,
+      "version": "13"
+    },
+    "uuid": "09aaaaaa-bbbb-4ccc-8ddd-000000000007",
+    "state": "running",
+    "title": "Example title 1",
+    "type": "pg",
+    "update_time": "2022-01-04T09:36:24Z",
+    "service_uri": "REDACTED",
+    "service_uri_params": {
+      "dbname": "defaultdb",
+      "host": "pg-2x2xcpu-4gb-50gb-de-fra1-example-prefix-project.db.upclouddatabases.com",
+      "password": "REDACTED",
+      "port": "11550",
+      "ssl_mode": "require",
+      "user": "exampleuser1"
+    },
+    "users": [
+      {
+        "username": "exampleuser1",
+        "type": "primary"
+      }
+    ],
+    "termination_protection": false,
+    "zone": "de-fra1"
+  }
+]

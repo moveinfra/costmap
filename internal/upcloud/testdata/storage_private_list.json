@@ -1,0 +1,46 @@
+{
+  "storages": {
+    "storage": [
+      {
+        "access": "private",
+        "created": "2026-10-19T17:50:15Z",
+        "encrypted": "no",
+        "labels": [
+          {
+            "key": "_example-key-1",
+            "value": "example-value-2"
+          },
+          {
+            "key": "_example-key-3",
+            "value": "example-value-4"
+          },
+          {
+            "key": "_example-key-5",
+            "value": "example-value-6"
+          },
+          {
+            "key": "_example-key-7",
+            "value": "example-value-8"
+          },
+          {
+            "key": "_example-key-9",
+            "value": "example-value-10"
+          },
+          {
+            "key": "_example-key-11",
+            "value": "example-value-12"
+          }
+        ],
+        "license": 0,
+        "part_of_plan": "yes",
+        "size": 25,
+        "state": "online",
+        "tier": "maxiops",
+        "title": "Example title 2",
+        "type": "normal",
+        "uuid": "01aaaaaa-bbbb-4ccc-8ddd-000000000002",
+        "zone": "fi-hel1"
+      }
+    ]
+  }
+}

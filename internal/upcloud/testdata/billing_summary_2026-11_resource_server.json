@@ -1,0 +1,26 @@
+{
+  "currency": "EUR",
+  "servers": {
+    "server": {
+      "resources": [
+        {
+          "amount": 7.7701,
+          "details": [
+            {
+              "amount": 7.7701,
+              "firewall": "0",
+              "hours": 672,
+              "plan": "1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 672,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001"
+        }
+      ],
+      "total_amount": 7.7701
+    },
+    "total_amount": 7.7701
+  },
+  "total_amount": 7.7701
+}

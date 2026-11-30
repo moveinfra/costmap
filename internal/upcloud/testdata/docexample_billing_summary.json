@@ -1,0 +1,104 @@
+{
+  "currency": "EUR",
+  "managed_databases": {
+    "managed_database": {
+      "resources": [
+        {
+          "amount": 15.10223,
+          "details": [
+            {
+              "amount": 15.10223,
+              "hours": 420,
+              "plan": "1x1xCPU-2GB-25GB",
+              "zone": "fi-hel2"
+            }
+          ],
+          "hours": 420,
+          "resource_id": "09aaaaaa-bbbb-4ccc-8ddd-00000000001b"
+        }
+      ],
+      "total_amount": 15.10223
+    },
+    "total_amount": 15.10223
+  },
+  "managed_object_storages": {
+    "managed_object_storage": {
+      "resources": [
+        {
+          "amount": 5.03384,
+          "details": [
+            {
+              "amount": 5.03384,
+              "billable_size_gib": 500,
+              "hours": 420,
+              "zone": "fi-hel2"
+            }
+          ],
+          "hours": 420,
+          "resource_id": "12aaaaaa-bbbb-4ccc-8ddd-00000000001c"
+        }
+      ],
+      "total_amount": 5.03384
+    },
+    "total_amount": 5.03384
+  },
+  "servers": {
+    "server": {
+      "resources": [
+        {
+          "amount": 16.18091,
+          "details": [
+            {
+              "amount": 16.18091,
+              "hours": 420,
+              "labels": [
+                {
+                  "key": "example-key-18",
+                  "value": ""
+                }
+              ],
+              "plan": "2xCPU-4GB",
+              "zone": "fi-hel2"
+            }
+          ],
+          "hours": 420,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-00000000001d"
+        },
+        {
+          "amount": 16.10386,
+          "details": [
+            {
+              "amount": 16.10386,
+              "hours": 418,
+              "labels": [
+                {
+                  "key": "example-key-19",
+                  "value": ""
+                }
+              ],
+              "plan": "2xCPU-4GB",
+              "zone": "fi-hel2"
+            },
+            {
+              "amount": 0.9288,
+              "hours": 12,
+              "labels": [
+                {
+                  "key": "example-key-19",
+                  "value": ""
+                }
+              ],
+              "plan": "4xCPU-8GB",
+              "zone": "fi-hel2"
+            }
+          ],
+          "hours": 430,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-00000000001e"
+        }
+      ],
+      "total_amount": 33.21357
+    },
+    "total_amount": 33.21357
+  },
+  "total_amount": 53.34964
+}

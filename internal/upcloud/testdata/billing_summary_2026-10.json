@@ -1,0 +1,72 @@
+{
+  "currency": "EUR",
+  "managed_object_storages": {
+    "managed_object_storage": {
+      "resources": [
+        {
+          "amount": 0.2847,
+          "details": [
+            {
+              "amount": 0.2847,
+              "billable_size_gib": 250,
+              "hours": 41,
+              "labels": [
+                {
+                  "key": "example-key-13",
+                  "value": "example-value-16"
+                }
+              ],
+              "zone": "fi-hel2"
+            }
+          ],
+          "hours": 41,
+          "resource_id": "12aaaaaa-bbbb-4ccc-8ddd-000000000013"
+        }
+      ],
+      "total_amount": 0.2847
+    },
+    "total_amount": 0.2847
+  },
+  "servers": {
+    "server": {
+      "resources": [
+        {
+          "amount": 0.01116,
+          "details": [
+            {
+              "amount": 0.01116,
+              "hours": 1,
+              "plan": "1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000034"
+        },
+        {
+          "amount": 3.2922,
+          "details": [
+            {
+              "amount": 3.28104,
+              "firewall": "0",
+              "hours": 294,
+              "plan": "1xCPU-1GB",
+              "zone": "fi-hel1"
+            },
+            {
+              "amount": 0.01116,
+              "hours": 1,
+              "plan": "1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 295,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001"
+        }
+      ],
+      "total_amount": 3.30336
+    },
+    "total_amount": 3.30336
+  },
+  "total_amount": 3.58806
+}

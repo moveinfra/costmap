@@ -1,0 +1,179 @@
+[
+  {
+    "allow_new": true,
+    "name": "apac-1",
+    "primary_zone": "sg-sin1",
+    "zones": [
+      {
+        "name": "sg-sin1"
+      },
+      {
+        "name": "au-syd1"
+      }
+    ]
+  },
+  {
+    "allow_new": true,
+    "name": "europe-1",
+    "primary_zone": "fi-hel2",
+    "zones": [
+      {
+        "name": "de-fra1"
+      },
+      {
+        "name": "dk-cph1"
+      },
+      {
+        "name": "es-mad1"
+      },
+      {
+        "name": "fi-hel1"
+      },
+      {
+        "name": "fi-hel2"
+      },
+      {
+        "name": "nl-ams1"
+      },
+      {
+        "name": "pl-waw1"
+      },
+      {
+        "name": "se-sto1"
+      },
+      {
+        "name": "uk-lon1"
+      },
+      {
+        "name": "no-svg1"
+      }
+    ]
+  },
+  {
+    "allow_new": true,
+    "name": "europe-2",
+    "primary_zone": "de-fra1",
+    "zones": [
+      {
+        "name": "de-fra1"
+      },
+      {
+        "name": "dk-cph1"
+      },
+      {
+        "name": "es-mad1"
+      },
+      {
+        "name": "fi-hel1"
+      },
+      {
+        "name": "fi-hel2"
+      },
+      {
+        "name": "nl-ams1"
+      },
+      {
+        "name": "pl-waw1"
+      },
+      {
+        "name": "se-sto1"
+      },
+      {
+        "name": "uk-lon1"
+      },
+      {
+        "name": "no-svg1"
+      }
+    ]
+  },
+  {
+    "allow_new": true,
+    "name": "europe-3",
+    "primary_zone": "se-sto1",
+    "zones": [
+      {
+        "name": "de-fra1"
+      },
+      {
+        "name": "dk-cph1"
+      },
+      {
+        "name": "es-mad1"
+      },
+      {
+        "name": "fi-hel1"
+      },
+      {
+        "name": "fi-hel2"
+      },
+      {
+        "name": "nl-ams1"
+      },
+      {
+        "name": "pl-waw1"
+      },
+      {
+        "name": "se-sto1"
+      },
+      {
+        "name": "uk-lon1"
+      },
+      {
+        "name": "no-svg1"
+      }
+    ]
+  },
+  {
+    "allow_new": true,
+    "name": "europe-4",
+    "primary_zone": "dk-cph1",
+    "zones": [
+      {
+        "name": "de-fra1"
+      },
+      {
+        "name": "fi-hel2"
+      },
+      {
+        "name": "es-mad1"
+      },
+      {
+        "name": "fi-hel1"
+      },
+      {
+        "name": "nl-ams1"
+      },
+      {
+        "name": "pl-waw1"
+      },
+      {
+        "name": "uk-lon1"
+      },
+      {
+        "name": "se-sto1"
+      },
+      {
+        "name": "no-svg1"
+      },
+      {
+        "name": "dk-cph1"
+      }
+    ]
+  },
+  {
+    "allow_new": true,
+    "name": "us-1",
+    "primary_zone": "us-chi1",
+    "zones": [
+      {
+        "name": "us-chi1"
+      },
+      {
+        "name": "us-sjo1"
+      },
+      {
+        "name": "us-nyc1"
+      }
+    ]
+  }
+]

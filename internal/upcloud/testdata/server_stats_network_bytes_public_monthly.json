@@ -1,0 +1,24 @@
+{
+  "stats": {
+    "monthly": {
+      "summary": {
+        "variable": [
+          {
+            "average": "4.7 kbps",
+            "current": "982 bps",
+            "maximum": "354 kbps",
+            "title": "In",
+            "total": "1.4 GiB"
+          },
+          {
+            "average": "3.8 kbps",
+            "current": "3.1 kbps",
+            "maximum": "86 kbps",
+            "title": "Out",
+            "total": "1.2 GiB"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,434 @@
+[
+ {
+  "product": {
+   "productFamily": "Serverless",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AWSLambda",
+    "groupDescription": "Invocation duration weighted by memory assigned to function, measured in GB-s for ARM",
+    "usagetype": "EUC1-Lambda-GB-Second-ARM",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "AWS Lambda",
+    "operation": "",
+    "group": "AWS-Lambda-Duration-ARM"
+   },
+   "sku": "6PPNGCBXY95TENXZ"
+  },
+  "publicationDate": "2026-11-25T20:57:55Z",
+  "serviceCode": "AWSLambda",
+  "terms": {
+   "OnDemand": {
+    "6PPNGCBXY95TENXZ.JRTCKXETXF": {
+     "priceDimensions": {
+      "6PPNGCBXY95TENXZ.JRTCKXETXF.AVR3V96UTF": {
+       "unit": "Lambda-GB-Second",
+       "endRange": "Inf",
+       "description": "AWS Lambda - Total Compute for ARM - EU (Frankfurt)-Tier-3",
+       "appliesTo": [],
+       "rateCode": "6PPNGCBXY95TENXZ.JRTCKXETXF.AVR3V96UTF",
+       "beginRange": "18750000000",
+       "pricePerUnit": {
+        "USD": "0.0000106667"
+       }
+      },
+      "6PPNGCBXY95TENXZ.JRTCKXETXF.6NBUNBXSC3": {
+       "unit": "Lambda-GB-Second",
+       "endRange": "7500000000",
+       "description": "AWS Lambda - Total Compute for ARM - EU (Frankfurt)-Tier-1",
+       "appliesTo": [],
+       "rateCode": "6PPNGCBXY95TENXZ.JRTCKXETXF.6NBUNBXSC3",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0000133334"
+       }
+      },
+      "6PPNGCBXY95TENXZ.JRTCKXETXF.6JGAYSJBNY": {
+       "unit": "Lambda-GB-Second",
+       "endRange": "18750000000",
+       "description": "AWS Lambda - Total Compute for ARM - EU (Frankfurt)-Tier-2",
+       "appliesTo": [],
+       "rateCode": "6PPNGCBXY95TENXZ.JRTCKXETXF.6JGAYSJBNY",
+       "beginRange": "7500000000",
+       "pricePerUnit": {
+        "USD": "0.0000120001"
+       }
+      }
+     },
+     "sku": "6PPNGCBXY95TENXZ",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125205755"
+ },
+ {
+  "product": {
+   "productFamily": "Serverless",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AWSLambda",
+    "groupDescription": "Invocation duration weighted by memory assigned to function, measured in GB-s for ARM",
+    "usagetype": "Lambda-GB-Second-ARM",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "AWS Lambda",
+    "operation": "",
+    "group": "AWS-Lambda-Duration-ARM"
+   },
+   "sku": "72SBSFWPMDTH8S3J"
+  },
+  "publicationDate": "2026-11-25T20:57:55Z",
+  "serviceCode": "AWSLambda",
+  "terms": {
+   "OnDemand": {
+    "72SBSFWPMDTH8S3J.JRTCKXETXF": {
+     "priceDimensions": {
+      "72SBSFWPMDTH8S3J.JRTCKXETXF.AVR3V96UTF": {
+       "unit": "Lambda-GB-Second",
+       "endRange": "Inf",
+       "description": "AWS Lambda - Total Compute for ARM - US East (Northern Virginia)-Tier-3",
+       "appliesTo": [],
+       "rateCode": "72SBSFWPMDTH8S3J.JRTCKXETXF.AVR3V96UTF",
+       "beginRange": "18750000000",
+       "pricePerUnit": {
+        "USD": "0.0000106667"
+       }
+      },
+      "72SBSFWPMDTH8S3J.JRTCKXETXF.6JGAYSJBNY": {
+       "unit": "Lambda-GB-Second",
+       "endRange": "18750000000",
+       "description": "AWS Lambda - Total Compute for ARM - US East (Northern Virginia)-Tier-2",
+       "appliesTo": [],
+       "rateCode": "72SBSFWPMDTH8S3J.JRTCKXETXF.6JGAYSJBNY",
+       "beginRange": "7500000000",
+       "pricePerUnit": {
+        "USD": "0.0000120001"
+       }
+      },
+      "72SBSFWPMDTH8S3J.JRTCKXETXF.6NBUNBXSC3": {
+       "unit": "Lambda-GB-Second",
+       "endRange": "7500000000",
+       "description": "AWS Lambda - Total Compute for ARM - US East (Northern Virginia)-Tier-1",
+       "appliesTo": [],
+       "rateCode": "72SBSFWPMDTH8S3J.JRTCKXETXF.6NBUNBXSC3",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0000133334"
+       }
+      }
+     },
+     "sku": "72SBSFWPMDTH8S3J",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125205755"
+ },
+ {
+  "product": {
+   "productFamily": "Serverless",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AWSLambda",
+    "groupDescription": "Invocation call for a Lambda function",
+    "usagetype": "EUC1-Request",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "AWS Lambda",
+    "operation": "",
+    "group": "AWS-Lambda-Requests"
+   },
+   "sku": "CKZQ3D25MV9ET243"
+  },
+  "publicationDate": "2026-11-25T20:57:55Z",
+  "serviceCode": "AWSLambda",
+  "terms": {
+   "OnDemand": {
+    "CKZQ3D25MV9ET243.JRTCKXETXF": {
+     "priceDimensions": {
+      "CKZQ3D25MV9ET243.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Request",
+       "endRange": "Inf",
+       "description": "AWS Lambda - Total Requests - EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "CKZQ3D25MV9ET243.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0000002000"
+       }
+      }
+     },
+     "sku": "CKZQ3D25MV9ET243",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125205755"
+ },
+ {
+  "product": {
+   "productFamily": "Serverless",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AWSLambda",
+    "groupDescription": "Invocation call for a Lambda function",
+    "usagetype": "Request",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "AWS Lambda",
+    "operation": "",
+    "group": "AWS-Lambda-Requests"
+   },
+   "sku": "GU2ZS9HVP6QTQ7KE"
+  },
+  "publicationDate": "2026-11-25T20:57:55Z",
+  "serviceCode": "AWSLambda",
+  "terms": {
+   "OnDemand": {
+    "GU2ZS9HVP6QTQ7KE.JRTCKXETXF": {
+     "priceDimensions": {
+      "GU2ZS9HVP6QTQ7KE.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Requests",
+       "endRange": "Inf",
+       "description": "AWS Lambda - Total Requests - US East (Northern Virginia)",
+       "appliesTo": [],
+       "rateCode": "GU2ZS9HVP6QTQ7KE.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0000002000"
+       }
+      }
+     },
+     "sku": "GU2ZS9HVP6QTQ7KE",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125205755"
+ },
+ {
+  "product": {
+   "productFamily": "Serverless",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AWSLambda",
+    "groupDescription": "Invocation call for a Lambda function for ARM",
+    "usagetype": "Request-ARM",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "AWS Lambda",
+    "operation": "",
+    "group": "AWS-Lambda-Requests-ARM"
+   },
+   "sku": "K7BX6567RJ67A2KE"
+  },
+  "publicationDate": "2026-11-25T20:57:55Z",
+  "serviceCode": "AWSLambda",
+  "terms": {
+   "OnDemand": {
+    "K7BX6567RJ67A2KE.JRTCKXETXF": {
+     "priceDimensions": {
+      "K7BX6567RJ67A2KE.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Requests",
+       "endRange": "Inf",
+       "description": "AWS Lambda - Total Requests for ARM - US East (Northern Virginia)",
+       "appliesTo": [],
+       "rateCode": "K7BX6567RJ67A2KE.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0000002000"
+       }
+      }
+     },
+     "sku": "K7BX6567RJ67A2KE",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125205755"
+ },
+ {
+  "product": {
+   "productFamily": "Serverless",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AWSLambda",
+    "groupDescription": "Invocation duration weighted by memory assigned to function, measured in GB-s",
+    "usagetype": "EUC1-Lambda-GB-Second",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "AWS Lambda",
+    "operation": "",
+    "group": "AWS-Lambda-Duration"
+   },
+   "sku": "S4ZKFHQ6B28FBYVW"
+  },
+  "publicationDate": "2026-11-25T20:57:55Z",
+  "serviceCode": "AWSLambda",
+  "terms": {
+   "OnDemand": {
+    "S4ZKFHQ6B28FBYVW.JRTCKXETXF": {
+     "priceDimensions": {
+      "S4ZKFHQ6B28FBYVW.JRTCKXETXF.CUKFZ388N3": {
+       "unit": "Lambda-GB-Second",
+       "endRange": "6000000000",
+       "description": "AWS Lambda - Total Compute - EU (Frankfurt)-Tier-1",
+       "appliesTo": [],
+       "rateCode": "S4ZKFHQ6B28FBYVW.JRTCKXETXF.CUKFZ388N3",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0000166667"
+       }
+      },
+      "S4ZKFHQ6B28FBYVW.JRTCKXETXF.V7R92EXG27": {
+       "unit": "Lambda-GB-Second",
+       "endRange": "Inf",
+       "description": "AWS Lambda - Total Compute - EU (Frankfurt)-Tier-3",
+       "appliesTo": [],
+       "rateCode": "S4ZKFHQ6B28FBYVW.JRTCKXETXF.V7R92EXG27",
+       "beginRange": "15000000000",
+       "pricePerUnit": {
+        "USD": "0.0000133334"
+       }
+      },
+      "S4ZKFHQ6B28FBYVW.JRTCKXETXF.QZE2SB4KVB": {
+       "unit": "Lambda-GB-Second",
+       "endRange": "15000000000",
+       "description": "AWS Lambda - Total Compute - EU (Frankfurt)-Tier-2",
+       "appliesTo": [],
+       "rateCode": "S4ZKFHQ6B28FBYVW.JRTCKXETXF.QZE2SB4KVB",
+       "beginRange": "6000000000",
+       "pricePerUnit": {
+        "USD": "0.0000150000"
+       }
+      }
+     },
+     "sku": "S4ZKFHQ6B28FBYVW",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125205755"
+ },
+ {
+  "product": {
+   "productFamily": "Serverless",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AWSLambda",
+    "groupDescription": "Invocation duration weighted by memory assigned to function, measured in GB-s",
+    "usagetype": "Lambda-GB-Second",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "AWS Lambda",
+    "operation": "",
+    "group": "AWS-Lambda-Duration"
+   },
+   "sku": "TG3M4CAGBA3NYQBH"
+  },
+  "publicationDate": "2026-11-25T20:57:55Z",
+  "serviceCode": "AWSLambda",
+  "terms": {
+   "OnDemand": {
+    "TG3M4CAGBA3NYQBH.JRTCKXETXF": {
+     "priceDimensions": {
+      "TG3M4CAGBA3NYQBH.JRTCKXETXF.QZE2SB4KVB": {
+       "unit": "Lambda-GB-Second",
+       "endRange": "15000000000",
+       "description": "AWS Lambda - Total Compute - US East (Northern Virginia)-Tier-2",
+       "appliesTo": [],
+       "rateCode": "TG3M4CAGBA3NYQBH.JRTCKXETXF.QZE2SB4KVB",
+       "beginRange": "6000000000",
+       "pricePerUnit": {
+        "USD": "0.0000150000"
+       }
+      },
+      "TG3M4CAGBA3NYQBH.JRTCKXETXF.V7R92EXG27": {
+       "unit": "Lambda-GB-Second",
+       "endRange": "Inf",
+       "description": "AWS Lambda - Total Compute - US East (Northern Virginia)-Tier-3",
+       "appliesTo": [],
+       "rateCode": "TG3M4CAGBA3NYQBH.JRTCKXETXF.V7R92EXG27",
+       "beginRange": "15000000000",
+       "pricePerUnit": {
+        "USD": "0.0000133334"
+       }
+      },
+      "TG3M4CAGBA3NYQBH.JRTCKXETXF.CUKFZ388N3": {
+       "unit": "Lambda-GB-Second",
+       "endRange": "6000000000",
+       "description": "AWS Lambda - Total Compute - US East (Northern Virginia)-Tier-1",
+       "appliesTo": [],
+       "rateCode": "TG3M4CAGBA3NYQBH.JRTCKXETXF.CUKFZ388N3",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0000166667"
+       }
+      }
+     },
+     "sku": "TG3M4CAGBA3NYQBH",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125205755"
+ },
+ {
+  "product": {
+   "productFamily": "Serverless",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AWSLambda",
+    "groupDescription": "Invocation call for a Lambda function for ARM",
+    "usagetype": "EUC1-Request-ARM",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "AWS Lambda",
+    "operation": "",
+    "group": "AWS-Lambda-Requests-ARM"
+   },
+   "sku": "UVYYDZQ83GKQ2K6C"
+  },
+  "publicationDate": "2026-11-25T20:57:55Z",
+  "serviceCode": "AWSLambda",
+  "terms": {
+   "OnDemand": {
+    "UVYYDZQ83GKQ2K6C.JRTCKXETXF": {
+     "priceDimensions": {
+      "UVYYDZQ83GKQ2K6C.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Requests",
+       "endRange": "Inf",
+       "description": "AWS Lambda - Total Requests for ARM - EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "UVYYDZQ83GKQ2K6C.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0000002000"
+       }
+      }
+     },
+     "sku": "UVYYDZQ83GKQ2K6C",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125205755"
+ }
+]

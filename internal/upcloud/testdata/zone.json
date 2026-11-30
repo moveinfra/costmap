@@ -1,0 +1,96 @@
+{
+  "zones": {
+    "zone": [
+      {
+        "description": "Sydney #1",
+        "id": "au-syd1",
+        "public": "yes",
+        "trial_allowed": "yes"
+      },
+      {
+        "description": "Frankfurt #1",
+        "id": "de-fra1",
+        "public": "yes",
+        "trial_allowed": "no"
+      },
+      {
+        "description": "Copenhagen #1",
+        "id": "dk-cph1",
+        "public": "yes",
+        "trial_allowed": "no"
+      },
+      {
+        "description": "Madrid #1",
+        "id": "es-mad1",
+        "public": "yes",
+        "trial_allowed": "no"
+      },
+      {
+        "description": "Helsinki #1",
+        "id": "fi-hel1",
+        "public": "yes",
+        "trial_allowed": "no"
+      },
+      {
+        "description": "Helsinki #2",
+        "id": "fi-hel2",
+        "public": "yes",
+        "trial_allowed": "no"
+      },
+      {
+        "description": "Amsterdam #1",
+        "id": "nl-ams1",
+        "public": "yes",
+        "trial_allowed": "no"
+      },
+      {
+        "description": "Stavanger #1",
+        "id": "no-svg1",
+        "public": "yes",
+        "trial_allowed": "no"
+      },
+      {
+        "description": "Warsaw #1",
+        "id": "pl-waw1",
+        "public": "yes",
+        "trial_allowed": "yes"
+      },
+      {
+        "description": "Stockholm #1",
+        "id": "se-sto1",
+        "public": "yes",
+        "trial_allowed": "no"
+      },
+      {
+        "description": "Singapore #1",
+        "id": "sg-sin1",
+        "public": "yes",
+        "trial_allowed": "no"
+      },
+      {
+        "description": "London #1",
+        "id": "uk-lon1",
+        "public": "yes",
+        "trial_allowed": "yes"
+      },
+      {
+        "description": "Chicago #1",
+        "id": "us-chi1",
+        "public": "yes",
+        "trial_allowed": "yes"
+      },
+      {
+        "description": "New York #1",
+        "id": "us-nyc1",
+        "public": "yes",
+        "trial_allowed": "no"
+      },
+      {
+        "description": "San Jose #1",
+        "id": "us-sjo1",
+        "public": "yes",
+        "trial_allowed": "yes"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2775 @@
+{
+ "arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60001": {
+  "resource": {
+   "id": "arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60001",
+   "provider": "aws",
+   "category": "compute",
+   "kind": "aws.ec2.instance",
+   "kind_label": "EC2 instances",
+   "name": "production-1",
+   "short_id": "i-…0001",
+   "region": "eu-central-1",
+   "zone": "eu-central-1a",
+   "state": "running",
+   "type": "t3.medium",
+   "addresses": [
+    "203.0.113.10",
+    "10.0.1.10"
+   ],
+   "attrs": {
+    "platform": "Linux/UNIX",
+    "vcpu": "2",
+    "memory_gib": "4",
+    "tenancy": "default"
+   },
+   "tags": {
+    "Name": "production-1",
+    "env": "prod",
+    "team": "platform"
+   },
+   "created": "2025-03-14T09:12:00Z",
+   "lines": [
+    {
+     "component": "Instance hours",
+     "quantity": 1,
+     "unit": "instance",
+     "unit_price": 0.0456,
+     "amount_micro": 33288000,
+     "currency": "USD",
+     "basis": "list",
+     "formula": "1 x $0.0456/h x 730 h",
+     "source": "AmazonEC2 EUC1-BoxUsage:t3.medium",
+     "price_date": "2026-11-27",
+     "hours": 730
+    }
+   ],
+   "usage": {
+    "days": 14,
+    "cpu_avg": 31.4,
+    "cpu_max": 88.0,
+    "cpu_p99": 76.2,
+    "net_out_gb": 412.6,
+    "net_in_gb": 96.1
+   },
+   "alternatives": [
+    {
+     "label": "t3.medium",
+     "provider": "aws",
+     "region": "eu-central-1",
+     "type": "t3.medium",
+     "vcpu": 2,
+     "memory_gib": 4,
+     "monthly_micro": 33288000,
+     "currency": "USD",
+     "group": "region",
+     "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+     "price_date": "2026-11-24",
+     "current": true
+    },
+    {
+     "label": "t3.medium",
+     "provider": "aws",
+     "region": "eu-west-1",
+     "type": "t3.medium",
+     "vcpu": 2,
+     "memory_gib": 4,
+     "monthly_micro": 33288000,
+     "currency": "USD",
+     "group": "region",
+     "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+     "price_date": "2026-11-24"
+    },
+    {
+     "label": "t3.medium",
+     "provider": "aws",
+     "region": "eu-north-1",
+     "type": "t3.medium",
+     "vcpu": 2,
+     "memory_gib": 4,
+     "monthly_micro": 31536000,
+     "currency": "USD",
+     "group": "region",
+     "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+     "price_date": "2026-11-24"
+    },
+    {
+     "label": "t3.medium",
+     "provider": "aws",
+     "region": "us-east-1",
+     "type": "t3.medium",
+     "vcpu": 2,
+     "memory_gib": 4,
+     "monthly_micro": 30368000,
+     "currency": "USD",
+     "group": "region",
+     "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+     "price_date": "2026-11-24"
+    },
+    {
+     "label": "t3.small",
+     "provider": "aws",
+     "region": "eu-central-1",
+     "type": "t3.small",
+     "vcpu": 2,
+     "memory_gib": 2,
+     "monthly_micro": 16644000,
+     "currency": "USD",
+     "group": "size",
+     "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+     "price_date": "2026-11-24"
+    },
+    {
+     "label": "t3.large",
+     "provider": "aws",
+     "region": "eu-central-1",
+     "type": "t3.large",
+     "vcpu": 2,
+     "memory_gib": 8,
+     "monthly_micro": 66576000,
+     "currency": "USD",
+     "group": "size",
+     "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+     "price_date": "2026-11-24"
+    },
+    {
+     "label": "t4g.medium",
+     "provider": "aws",
+     "region": "eu-central-1",
+     "type": "t4g.medium",
+     "vcpu": 2,
+     "memory_gib": 4,
+     "monthly_micro": 28032000,
+     "currency": "USD",
+     "group": "family",
+     "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+     "price_date": "2026-11-24",
+     "note": "Arm (Graviton): needs arm64 builds"
+    },
+    {
+     "label": "UpCloud PREMIUM-2xCPU-8GB",
+     "provider": "upcloud",
+     "region": "Frankfurt",
+     "type": "PREMIUM-2xCPU-8GB",
+     "vcpu": 2,
+     "memory_gib": 8,
+     "monthly_micro": 38000000,
+     "currency": "EUR",
+     "group": "eu-cloud",
+     "source": "MoveInfra EU Cloud Price Index 2026-11 (https://moveinfra.eu/eu-cloud-prices/)",
+     "price_date": "2026-11-21",
+     "note": "nearest size, list price"
+    },
+    {
+     "label": "Hetzner CCX13",
+     "provider": "hetzner",
+     "region": "Falkenstein",
+     "type": "CCX13",
+     "vcpu": 2,
+     "memory_gib": 8,
+     "monthly_micro": 42990000,
+     "currency": "EUR",
+     "group": "eu-cloud",
+     "source": "MoveInfra EU Cloud Price Index 2026-11 (https://moveinfra.eu/eu-cloud-prices/)",
+     "price_date": "2026-11-21",
+     "note": "nearest size, list price"
+    },
+    {
+     "label": "Scaleway PRO2-XXS",
+     "provider": "scaleway",
+     "region": "Paris",
+     "type": "PRO2-XXS",
+     "vcpu": 2,
+     "memory_gib": 8,
+     "monthly_micro": 40950000,
+     "currency": "EUR",
+     "group": "eu-cloud",
+     "source": "MoveInfra EU Cloud Price Index 2026-11 (https://moveinfra.eu/eu-cloud-prices/)",
+     "price_date": "2026-11-21",
+     "note": "nearest size, list price"
+    },
+    {
+     "label": "OVHcloud b3-8",
+     "provider": "ovhcloud",
+     "region": "Europe",
+     "type": "b3-8",
+     "vcpu": 2,
+     "memory_gib": 8,
+     "monthly_micro": 37380000,
+     "currency": "EUR",
+     "group": "eu-cloud",
+     "source": "MoveInfra EU Cloud Price Index 2026-11 (https://moveinfra.eu/eu-cloud-prices/)",
+     "price_date": "2026-11-21",
+     "note": "nearest size, list price"
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 30680184,
+   "currency": "EUR",
+   "converted": true
+  },
+  "attached": [
+   {
+    "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60001/ref:arn:aws:ec2:eu-central-1:123456789012:volume/vol-0aaa00000000a1f3",
+    "kind": "ref",
+    "label": "vol-…a1f3",
+    "share": 0,
+    "type": "gp3 100 GiB",
+    "zone": "eu-central-1a",
+    "state": "in-use",
+    "resource": "arn:aws:ec2:eu-central-1:123456789012:volume/vol-0aaa00000000a1f3",
+    "basis": "list",
+    "ref_to": "→ Storage",
+    "monthly": {
+     "micro": 8774194,
+     "currency": "EUR",
+     "converted": true
+    }
+   },
+   {
+    "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60001/ref:arn:aws:ec2:eu-central-1:123456789012:elastic-ip/eipalloc-0eee000000001111",
+    "kind": "ref",
+    "label": "eipalloc-…1111",
+    "share": 0,
+    "type": "Elastic IP",
+    "zone": "eu-central-1",
+    "addr": "203.0.113.10",
+    "state": "in-use",
+    "resource": "arn:aws:ec2:eu-central-1:123456789012:elastic-ip/eipalloc-0eee000000001111",
+    "basis": "list",
+    "ref_to": "→ Network",
+    "monthly": {
+     "micro": 3364055,
+     "currency": "EUR",
+     "converted": true
+    }
+   }
+  ],
+  "with_attached": {
+   "micro": 42818433,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 30680184,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "instance"
+  ],
+  "alternatives": [
+   {
+    "label": "t3.medium",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "type": "t3.medium",
+    "vcpu": 2,
+    "memory_gib": 4,
+    "monthly_micro": 33288000,
+    "currency": "USD",
+    "group": "region",
+    "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+    "price_date": "2026-11-24",
+    "current": true,
+    "shown": {
+     "micro": 30680184,
+     "currency": "EUR",
+     "converted": true
+    }
+   },
+   {
+    "label": "t3.medium",
+    "provider": "aws",
+    "region": "eu-west-1",
+    "type": "t3.medium",
+    "vcpu": 2,
+    "memory_gib": 4,
+    "monthly_micro": 33288000,
+    "currency": "USD",
+    "group": "region",
+    "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+    "price_date": "2026-11-24",
+    "shown": {
+     "micro": 30680184,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff": {
+     "micro": 0,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": 0.0
+   },
+   {
+    "label": "t3.medium",
+    "provider": "aws",
+    "region": "eu-north-1",
+    "type": "t3.medium",
+    "vcpu": 2,
+    "memory_gib": 4,
+    "monthly_micro": 31536000,
+    "currency": "USD",
+    "group": "region",
+    "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+    "price_date": "2026-11-24",
+    "shown": {
+     "micro": 29065438,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff": {
+     "micro": -1614746,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": -5.3
+   },
+   {
+    "label": "t3.medium",
+    "provider": "aws",
+    "region": "us-east-1",
+    "type": "t3.medium",
+    "vcpu": 2,
+    "memory_gib": 4,
+    "monthly_micro": 30368000,
+    "currency": "USD",
+    "group": "region",
+    "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+    "price_date": "2026-11-24",
+    "shown": {
+     "micro": 27988940,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff": {
+     "micro": -2691244,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": -8.8
+   },
+   {
+    "label": "t3.small",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "type": "t3.small",
+    "vcpu": 2,
+    "memory_gib": 2,
+    "monthly_micro": 16644000,
+    "currency": "USD",
+    "group": "size",
+    "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+    "price_date": "2026-11-24",
+    "shown": {
+     "micro": 15340092,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff": {
+     "micro": -15340092,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": -50.0
+   },
+   {
+    "label": "t3.large",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "type": "t3.large",
+    "vcpu": 2,
+    "memory_gib": 8,
+    "monthly_micro": 66576000,
+    "currency": "USD",
+    "group": "size",
+    "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+    "price_date": "2026-11-24",
+    "shown": {
+     "micro": 61360369,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff": {
+     "micro": 30680185,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": 100.0
+   },
+   {
+    "label": "t4g.medium",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "type": "t4g.medium",
+    "vcpu": 2,
+    "memory_gib": 4,
+    "monthly_micro": 28032000,
+    "currency": "USD",
+    "group": "family",
+    "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+    "price_date": "2026-11-24",
+    "note": "Arm (Graviton): needs arm64 builds",
+    "shown": {
+     "micro": 25835945,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff": {
+     "micro": -4844239,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": -15.8
+   },
+   {
+    "label": "UpCloud PREMIUM-2xCPU-8GB",
+    "provider": "upcloud",
+    "region": "Frankfurt",
+    "type": "PREMIUM-2xCPU-8GB",
+    "vcpu": 2,
+    "memory_gib": 8,
+    "monthly_micro": 38000000,
+    "currency": "EUR",
+    "group": "eu-cloud",
+    "source": "MoveInfra EU Cloud Price Index 2026-11 (https://moveinfra.eu/eu-cloud-prices/)",
+    "price_date": "2026-11-21",
+    "note": "nearest size, list price",
+    "shown": {
+     "micro": 38000000,
+     "currency": "EUR"
+    },
+    "diff": {
+     "micro": 7319816,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": 23.9
+   },
+   {
+    "label": "Hetzner CCX13",
+    "provider": "hetzner",
+    "region": "Falkenstein",
+    "type": "CCX13",
+    "vcpu": 2,
+    "memory_gib": 8,
+    "monthly_micro": 42990000,
+    "currency": "EUR",
+    "group": "eu-cloud",
+    "source": "MoveInfra EU Cloud Price Index 2026-11 (https://moveinfra.eu/eu-cloud-prices/)",
+    "price_date": "2026-11-21",
+    "note": "nearest size, list price",
+    "shown": {
+     "micro": 42990000,
+     "currency": "EUR"
+    },
+    "diff": {
+     "micro": 12309816,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": 40.1
+   },
+   {
+    "label": "Scaleway PRO2-XXS",
+    "provider": "scaleway",
+    "region": "Paris",
+    "type": "PRO2-XXS",
+    "vcpu": 2,
+    "memory_gib": 8,
+    "monthly_micro": 40950000,
+    "currency": "EUR",
+    "group": "eu-cloud",
+    "source": "MoveInfra EU Cloud Price Index 2026-11 (https://moveinfra.eu/eu-cloud-prices/)",
+    "price_date": "2026-11-21",
+    "note": "nearest size, list price",
+    "shown": {
+     "micro": 40950000,
+     "currency": "EUR"
+    },
+    "diff": {
+     "micro": 10269816,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": 33.5
+   },
+   {
+    "label": "OVHcloud b3-8",
+    "provider": "ovhcloud",
+    "region": "Europe",
+    "type": "b3-8",
+    "vcpu": 2,
+    "memory_gib": 8,
+    "monthly_micro": 37380000,
+    "currency": "EUR",
+    "group": "eu-cloud",
+    "source": "MoveInfra EU Cloud Price Index 2026-11 (https://moveinfra.eu/eu-cloud-prices/)",
+    "price_date": "2026-11-21",
+    "note": "nearest size, list price",
+    "shown": {
+     "micro": 37380000,
+     "currency": "EUR"
+    },
+    "diff": {
+     "micro": 6699816,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": 21.8
+   }
+  ]
+ },
+ "arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60002": {
+  "resource": {
+   "id": "arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60002",
+   "provider": "aws",
+   "category": "compute",
+   "kind": "aws.ec2.instance",
+   "kind_label": "EC2 instances",
+   "name": "batch-worker-<b>02</b>",
+   "short_id": "i-…0002",
+   "region": "eu-central-1",
+   "zone": "eu-central-1b",
+   "state": "running",
+   "type": "m6i.2xlarge",
+   "addresses": [
+    "10.0.2.21"
+   ],
+   "attrs": {
+    "platform": "Linux/UNIX",
+    "vcpu": "8",
+    "memory_gib": "32"
+   },
+   "tags": {
+    "Name": "batch-worker-<b>02</b>",
+    "env": "prod"
+   },
+   "created": "2026-01-20T16:40:00Z",
+   "lines": [
+    {
+     "component": "Instance hours",
+     "quantity": 1,
+     "unit": "instance",
+     "unit_price": 0.46,
+     "amount_micro": 335800000,
+     "currency": "USD",
+     "basis": "list",
+     "formula": "1 x $0.46/h x 730 h",
+     "source": "AmazonEC2 EUC1-BoxUsage:m6i.2xlarge",
+     "price_date": "2026-11-27",
+     "hours": 730
+    }
+   ],
+   "usage": {
+    "days": 14,
+    "cpu_avg": 1.6,
+    "cpu_max": 4.1,
+    "cpu_p99": 3.8,
+    "net_out_gb": 0.022,
+    "net_in_gb": 0.016
+   },
+   "findings": [
+    {
+     "code": "ec2.idle",
+     "badge": "idle",
+     "title": "Looks idle: CPU peak under 5% and under 5 MB of network traffic a day.",
+     "evidence": "CPU peak 4.1% in 14 days; network 38 MB in and out in 14 days. Its volumes and IP addresses are listed separately.",
+     "saving_micro": 335800000,
+     "currency": "USD",
+     "saving_kind": "exact",
+     "rule_source": "aws"
+    }
+   ],
+   "alternatives": [
+    {
+     "label": "m6i.2xlarge",
+     "provider": "aws",
+     "region": "eu-central-1",
+     "type": "m6i.2xlarge",
+     "vcpu": 8,
+     "memory_gib": 32,
+     "monthly_micro": 335800000,
+     "currency": "USD",
+     "group": "region",
+     "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+     "price_date": "2026-11-24",
+     "current": true
+    },
+    {
+     "label": "m6i.2xlarge",
+     "provider": "aws",
+     "region": "eu-west-1",
+     "type": "m6i.2xlarge",
+     "vcpu": 8,
+     "memory_gib": 32,
+     "monthly_micro": 312440000,
+     "currency": "USD",
+     "group": "region",
+     "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+     "price_date": "2026-11-24"
+    },
+    {
+     "label": "m6i.2xlarge",
+     "provider": "aws",
+     "region": "us-east-1",
+     "type": "m6i.2xlarge",
+     "vcpu": 8,
+     "memory_gib": 32,
+     "monthly_micro": 280320000,
+     "currency": "USD",
+     "group": "region",
+     "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+     "price_date": "2026-11-24"
+    },
+    {
+     "label": "m6i.xlarge",
+     "provider": "aws",
+     "region": "eu-central-1",
+     "type": "m6i.xlarge",
+     "vcpu": 4,
+     "memory_gib": 16,
+     "monthly_micro": 167900000,
+     "currency": "USD",
+     "group": "size",
+     "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+     "price_date": "2026-11-24"
+    },
+    {
+     "label": "m6i.4xlarge",
+     "provider": "aws",
+     "region": "eu-central-1",
+     "type": "m6i.4xlarge",
+     "vcpu": 16,
+     "memory_gib": 64,
+     "monthly_micro": 671600000,
+     "currency": "USD",
+     "group": "size",
+     "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+     "price_date": "2026-11-24"
+    },
+    {
+     "label": "m7i.2xlarge",
+     "provider": "aws",
+     "region": "eu-central-1",
+     "type": "m7i.2xlarge",
+     "vcpu": 8,
+     "memory_gib": 32,
+     "monthly_micro": 353028000,
+     "currency": "USD",
+     "group": "family",
+     "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+     "price_date": "2026-11-24"
+    },
+    {
+     "label": "m7g.2xlarge",
+     "provider": "aws",
+     "region": "eu-central-1",
+     "type": "m7g.2xlarge",
+     "vcpu": 8,
+     "memory_gib": 32,
+     "monthly_micro": 284992000,
+     "currency": "USD",
+     "group": "family",
+     "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+     "price_date": "2026-11-24",
+     "note": "Arm (Graviton): needs arm64 builds"
+    },
+    {
+     "label": "UpCloud PREMIUM-8xCPU-32GB",
+     "provider": "upcloud",
+     "region": "Frankfurt",
+     "type": "PREMIUM-8xCPU-32GB",
+     "vcpu": 8,
+     "memory_gib": 32,
+     "monthly_micro": 192000000,
+     "currency": "EUR",
+     "group": "eu-cloud",
+     "source": "MoveInfra EU Cloud Price Index 2026-11 (https://moveinfra.eu/eu-cloud-prices/)",
+     "price_date": "2026-11-21",
+     "note": "nearest size, list price"
+    },
+    {
+     "label": "Hetzner CCX33",
+     "provider": "hetzner",
+     "region": "Falkenstein",
+     "type": "CCX33",
+     "vcpu": 8,
+     "memory_gib": 32,
+     "monthly_micro": 138490000,
+     "currency": "EUR",
+     "group": "eu-cloud",
+     "source": "MoveInfra EU Cloud Price Index 2026-11 (https://moveinfra.eu/eu-cloud-prices/)",
+     "price_date": "2026-11-21",
+     "note": "nearest size, list price"
+    },
+    {
+     "label": "Scaleway GP1-S",
+     "provider": "scaleway",
+     "region": "Paris",
+     "type": "GP1-S",
+     "vcpu": 8,
+     "memory_gib": 32,
+     "monthly_micro": 139240000,
+     "currency": "EUR",
+     "group": "eu-cloud",
+     "source": "MoveInfra EU Cloud Price Index 2026-11 (https://moveinfra.eu/eu-cloud-prices/)",
+     "price_date": "2026-11-21",
+     "note": "nearest size, list price"
+    },
+    {
+     "label": "OVHcloud b3-32",
+     "provider": "ovhcloud",
+     "region": "Europe",
+     "type": "b3-32",
+     "vcpu": 8,
+     "memory_gib": 32,
+     "monthly_micro": 149360000,
+     "currency": "EUR",
+     "group": "eu-cloud",
+     "source": "MoveInfra EU Cloud Price Index 2026-11 (https://moveinfra.eu/eu-cloud-prices/)",
+     "price_date": "2026-11-21",
+     "note": "nearest size, list price"
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 309493088,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 309493088,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "savings": [
+   {
+    "micro": 309493088,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "instance"
+  ],
+  "alternatives": [
+   {
+    "label": "m6i.2xlarge",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "type": "m6i.2xlarge",
+    "vcpu": 8,
+    "memory_gib": 32,
+    "monthly_micro": 335800000,
+    "currency": "USD",
+    "group": "region",
+    "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+    "price_date": "2026-11-24",
+    "current": true,
+    "shown": {
+     "micro": 309493088,
+     "currency": "EUR",
+     "converted": true
+    }
+   },
+   {
+    "label": "m6i.2xlarge",
+    "provider": "aws",
+    "region": "eu-west-1",
+    "type": "m6i.2xlarge",
+    "vcpu": 8,
+    "memory_gib": 32,
+    "monthly_micro": 312440000,
+    "currency": "USD",
+    "group": "region",
+    "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+    "price_date": "2026-11-24",
+    "shown": {
+     "micro": 287963134,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff": {
+     "micro": -21529954,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": -7.0
+   },
+   {
+    "label": "m6i.2xlarge",
+    "provider": "aws",
+    "region": "us-east-1",
+    "type": "m6i.2xlarge",
+    "vcpu": 8,
+    "memory_gib": 32,
+    "monthly_micro": 280320000,
+    "currency": "USD",
+    "group": "region",
+    "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+    "price_date": "2026-11-24",
+    "shown": {
+     "micro": 258359447,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff": {
+     "micro": -51133641,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": -16.5
+   },
+   {
+    "label": "m6i.xlarge",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "type": "m6i.xlarge",
+    "vcpu": 4,
+    "memory_gib": 16,
+    "monthly_micro": 167900000,
+    "currency": "USD",
+    "group": "size",
+    "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+    "price_date": "2026-11-24",
+    "shown": {
+     "micro": 154746544,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff": {
+     "micro": -154746544,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": -50.0
+   },
+   {
+    "label": "m6i.4xlarge",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "type": "m6i.4xlarge",
+    "vcpu": 16,
+    "memory_gib": 64,
+    "monthly_micro": 671600000,
+    "currency": "USD",
+    "group": "size",
+    "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+    "price_date": "2026-11-24",
+    "shown": {
+     "micro": 618986175,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff": {
+     "micro": 309493087,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": 100.0
+   },
+   {
+    "label": "m7i.2xlarge",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "type": "m7i.2xlarge",
+    "vcpu": 8,
+    "memory_gib": 32,
+    "monthly_micro": 353028000,
+    "currency": "USD",
+    "group": "family",
+    "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+    "price_date": "2026-11-24",
+    "shown": {
+     "micro": 325371429,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff": {
+     "micro": 15878341,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": 5.1
+   },
+   {
+    "label": "m7g.2xlarge",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "type": "m7g.2xlarge",
+    "vcpu": 8,
+    "memory_gib": 32,
+    "monthly_micro": 284992000,
+    "currency": "USD",
+    "group": "family",
+    "source": "AWS price list (fixture), Linux, shared tenancy, on demand",
+    "price_date": "2026-11-24",
+    "note": "Arm (Graviton): needs arm64 builds",
+    "shown": {
+     "micro": 262665438,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff": {
+     "micro": -46827650,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": -15.1
+   },
+   {
+    "label": "UpCloud PREMIUM-8xCPU-32GB",
+    "provider": "upcloud",
+    "region": "Frankfurt",
+    "type": "PREMIUM-8xCPU-32GB",
+    "vcpu": 8,
+    "memory_gib": 32,
+    "monthly_micro": 192000000,
+    "currency": "EUR",
+    "group": "eu-cloud",
+    "source": "MoveInfra EU Cloud Price Index 2026-11 (https://moveinfra.eu/eu-cloud-prices/)",
+    "price_date": "2026-11-21",
+    "note": "nearest size, list price",
+    "shown": {
+     "micro": 192000000,
+     "currency": "EUR"
+    },
+    "diff": {
+     "micro": -117493088,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": -38.0
+   },
+   {
+    "label": "Hetzner CCX33",
+    "provider": "hetzner",
+    "region": "Falkenstein",
+    "type": "CCX33",
+    "vcpu": 8,
+    "memory_gib": 32,
+    "monthly_micro": 138490000,
+    "currency": "EUR",
+    "group": "eu-cloud",
+    "source": "MoveInfra EU Cloud Price Index 2026-11 (https://moveinfra.eu/eu-cloud-prices/)",
+    "price_date": "2026-11-21",
+    "note": "nearest size, list price",
+    "shown": {
+     "micro": 138490000,
+     "currency": "EUR"
+    },
+    "diff": {
+     "micro": -171003088,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": -55.3
+   },
+   {
+    "label": "Scaleway GP1-S",
+    "provider": "scaleway",
+    "region": "Paris",
+    "type": "GP1-S",
+    "vcpu": 8,
+    "memory_gib": 32,
+    "monthly_micro": 139240000,
+    "currency": "EUR",
+    "group": "eu-cloud",
+    "source": "MoveInfra EU Cloud Price Index 2026-11 (https://moveinfra.eu/eu-cloud-prices/)",
+    "price_date": "2026-11-21",
+    "note": "nearest size, list price",
+    "shown": {
+     "micro": 139240000,
+     "currency": "EUR"
+    },
+    "diff": {
+     "micro": -170253088,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": -55.0
+   },
+   {
+    "label": "OVHcloud b3-32",
+    "provider": "ovhcloud",
+    "region": "Europe",
+    "type": "b3-32",
+    "vcpu": 8,
+    "memory_gib": 32,
+    "monthly_micro": 149360000,
+    "currency": "EUR",
+    "group": "eu-cloud",
+    "source": "MoveInfra EU Cloud Price Index 2026-11 (https://moveinfra.eu/eu-cloud-prices/)",
+    "price_date": "2026-11-21",
+    "note": "nearest size, list price",
+    "shown": {
+     "micro": 149360000,
+     "currency": "EUR"
+    },
+    "diff": {
+     "micro": -160133088,
+     "currency": "EUR",
+     "converted": true
+    },
+    "diff_pct": -51.7
+   }
+  ]
+ },
+ "arn:aws:ec2:eu-west-1:123456789012:instance/i-0a1b2c3d4e5f60003": {
+  "resource": {
+   "id": "arn:aws:ec2:eu-west-1:123456789012:instance/i-0a1b2c3d4e5f60003",
+   "provider": "aws",
+   "category": "compute",
+   "kind": "aws.ec2.instance",
+   "kind_label": "EC2 instances",
+   "name": "staging-api",
+   "short_id": "i-…0003",
+   "region": "eu-west-1",
+   "zone": "eu-west-1a",
+   "state": "stopped",
+   "type": "t3.large",
+   "attrs": {
+    "platform": "Linux/UNIX",
+    "vcpu": "2",
+    "memory_gib": "8"
+   },
+   "tags": {
+    "Name": "staging-api",
+    "env": "staging"
+   },
+   "created": "2026-06-02T08:00:00Z",
+   "lines": [
+    {
+     "component": "Instance (stopped)",
+     "quantity": 0,
+     "unit": "",
+     "unit_price": 0,
+     "amount_micro": 0,
+     "currency": "USD",
+     "basis": "free",
+     "formula": "no charge",
+     "source": "AWS pricing rule",
+     "note": "Instance hours are charged only while an instance is running. Its disks and public addresses are listed and priced separately."
+    }
+   ],
+   "findings": [
+    {
+     "code": "ec2.stopped",
+     "badge": "stopped",
+     "title": "Stopped since 2026-09-29; disks and Elastic IPs still bill.",
+     "evidence": "Stopped for 61 days. Attached in this scan: 1 volume, 0 Elastic IP addresses.",
+     "saving_micro": 8800000,
+     "currency": "USD",
+     "saving_kind": "estimate",
+     "rule_source": "costmap"
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 0,
+   "currency": "EUR"
+  },
+  "attached": [
+   {
+    "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-west-1:123456789012:instance/i-0a1b2c3d4e5f60003/ref:arn:aws:ec2:eu-west-1:123456789012:volume/vol-0ccc000000004c21",
+    "kind": "ref",
+    "label": "vol-…4c21",
+    "share": 0,
+    "type": "gp3 100 GiB",
+    "zone": "eu-west-1a",
+    "state": "in-use",
+    "resource": "arn:aws:ec2:eu-west-1:123456789012:volume/vol-0ccc000000004c21",
+    "basis": "list",
+    "ref_to": "→ Storage",
+    "monthly": {
+     "micro": 8110599,
+     "currency": "EUR",
+     "converted": true
+    }
+   }
+  ],
+  "with_attached": {
+   "micro": 8110599,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 0,
+    "currency": "EUR"
+   }
+  ],
+  "savings": [
+   {
+    "micro": 8110599,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   ""
+  ]
+ },
+ "arn:aws:lambda:eu-central-1:123456789012:function:thumbnailer": {
+  "resource": {
+   "id": "arn:aws:lambda:eu-central-1:123456789012:function:thumbnailer",
+   "provider": "aws",
+   "category": "compute",
+   "kind": "aws.lambda.function",
+   "kind_label": "Lambda functions",
+   "name": "thumbnailer",
+   "region": "eu-central-1",
+   "state": "Active",
+   "type": "arm64 512 MB",
+   "attrs": {
+    "runtime": "provided.al2023"
+   },
+   "lines": [
+    {
+     "component": "Requests",
+     "quantity": 2.4,
+     "unit": "million requests",
+     "unit_price": 0.2,
+     "amount_micro": 480000,
+     "currency": "USD",
+     "basis": "usage",
+     "formula": "2.4 million requests x $0.20",
+     "source": "AWSLambda EUC1-Request-ARM",
+     "price_date": "2026-11-27",
+     "window": "last 30 days"
+    },
+    {
+     "component": "Duration",
+     "quantity": 310000,
+     "unit": "GB-second",
+     "unit_price": 1.33334e-05,
+     "amount_micro": 4133354,
+     "currency": "USD",
+     "basis": "usage",
+     "formula": "310000 GB-second x $0.0000133334",
+     "source": "AWSLambda EUC1-Lambda-GB-Second-ARM",
+     "price_date": "2026-11-27",
+     "window": "last 30 days"
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 4251939,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 442396,
+    "currency": "EUR",
+    "converted": true
+   },
+   {
+    "micro": 3809543,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "million requests",
+   "GB-second"
+  ]
+ },
+ "arn:aws:ec2:eu-central-1:123456789012:volume/vol-0aaa00000000a1f3": {
+  "resource": {
+   "id": "arn:aws:ec2:eu-central-1:123456789012:volume/vol-0aaa00000000a1f3",
+   "provider": "aws",
+   "category": "storage",
+   "kind": "aws.ec2.volume",
+   "kind_label": "EBS volumes",
+   "name": "",
+   "short_id": "vol-…a1f3",
+   "region": "eu-central-1",
+   "zone": "eu-central-1a",
+   "state": "in-use",
+   "type": "gp3 100 GiB",
+   "attrs": {
+    "size_gb": "100",
+    "iops": "3000",
+    "throughput": "125"
+   },
+   "attached_to": [
+    "arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60001"
+   ],
+   "created": "2025-03-14T09:12:00Z",
+   "lines": [
+    {
+     "component": "Storage (gp3)",
+     "quantity": 100,
+     "unit": "GB-month",
+     "unit_price": 0.0952,
+     "amount_micro": 9520000,
+     "currency": "USD",
+     "basis": "list",
+     "formula": "100 GB-month x $0.0952",
+     "source": "AmazonEC2 EUC1-EBS:VolumeUsage.gp3",
+     "price_date": "2026-11-27"
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 8774194,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 8774194,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "GB-month"
+  ],
+  "attached_to": [
+   {
+    "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-central-1:123456789012:volume/vol-0aaa00000000a1f3/on:arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60001",
+    "kind": "ref",
+    "label": "production-1",
+    "sub": "i-…0001",
+    "type": "t3.medium",
+    "share": 0,
+    "resource": "arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60001"
+   }
+  ]
+ },
+ "arn:aws:ec2:eu-central-1:123456789012:volume/vol-0bbb0000000077b0": {
+  "resource": {
+   "id": "arn:aws:ec2:eu-central-1:123456789012:volume/vol-0bbb0000000077b0",
+   "provider": "aws",
+   "category": "storage",
+   "kind": "aws.ec2.volume",
+   "kind_label": "EBS volumes",
+   "name": "old-data",
+   "short_id": "vol-…77b0",
+   "region": "eu-central-1",
+   "zone": "eu-central-1a",
+   "state": "available",
+   "type": "gp3 500 GiB",
+   "attrs": {
+    "size_gb": "500",
+    "iops": "3000",
+    "throughput": "125"
+   },
+   "tags": {
+    "Name": "old-data"
+   },
+   "created": "2025-11-02T11:00:00Z",
+   "lines": [
+    {
+     "component": "Storage (gp3)",
+     "quantity": 500,
+     "unit": "GB-month",
+     "unit_price": 0.0952,
+     "amount_micro": 47600000,
+     "currency": "USD",
+     "basis": "list",
+     "formula": "500 GB-month x $0.0952",
+     "source": "AmazonEC2 EUC1-EBS:VolumeUsage.gp3",
+     "price_date": "2026-11-27"
+    }
+   ],
+   "findings": [
+    {
+     "code": "ebs.unattached",
+     "badge": "unattached",
+     "title": "Not attached to any instance.",
+     "evidence": "Volume state: available. 500 GiB gp3.",
+     "saving_micro": 47600000,
+     "currency": "USD",
+     "saving_kind": "exact",
+     "rule_source": "costmap"
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 43870968,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 43870968,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "savings": [
+   {
+    "micro": 43870968,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "GB-month"
+  ]
+ },
+ "arn:aws:ec2:eu-west-1:123456789012:volume/vol-0ccc000000004c21": {
+  "resource": {
+   "id": "arn:aws:ec2:eu-west-1:123456789012:volume/vol-0ccc000000004c21",
+   "provider": "aws",
+   "category": "storage",
+   "kind": "aws.ec2.volume",
+   "kind_label": "EBS volumes",
+   "name": "",
+   "short_id": "vol-…4c21",
+   "region": "eu-west-1",
+   "zone": "eu-west-1a",
+   "state": "in-use",
+   "type": "gp3 100 GiB",
+   "attrs": {
+    "size_gb": "100"
+   },
+   "attached_to": [
+    "arn:aws:ec2:eu-west-1:123456789012:instance/i-0a1b2c3d4e5f60003"
+   ],
+   "lines": [
+    {
+     "component": "Storage (gp3)",
+     "quantity": 100,
+     "unit": "GB-month",
+     "unit_price": 0.088,
+     "amount_micro": 8800000,
+     "currency": "USD",
+     "basis": "list",
+     "formula": "100 GB-month x $0.088",
+     "source": "AmazonEC2 EU-EBS:VolumeUsage.gp3",
+     "price_date": "2026-11-27"
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 8110599,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 8110599,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "GB-month"
+  ],
+  "attached_to": [
+   {
+    "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-west-1:123456789012:volume/vol-0ccc000000004c21/on:arn:aws:ec2:eu-west-1:123456789012:instance/i-0a1b2c3d4e5f60003",
+    "kind": "ref",
+    "label": "staging-api",
+    "sub": "i-…0003",
+    "type": "t3.large",
+    "share": 0,
+    "resource": "arn:aws:ec2:eu-west-1:123456789012:instance/i-0a1b2c3d4e5f60003"
+   }
+  ]
+ },
+ "arn:aws:ec2:eu-central-1:123456789012:snapshot/snap-0ddd00000000e901": {
+  "resource": {
+   "id": "arn:aws:ec2:eu-central-1:123456789012:snapshot/snap-0ddd00000000e901",
+   "provider": "aws",
+   "category": "storage",
+   "kind": "aws.ec2.snapshot",
+   "kind_label": "EBS snapshots",
+   "name": "weekly-backup",
+   "short_id": "snap-…e901",
+   "region": "eu-central-1",
+   "state": "completed",
+   "type": "standard 500 GiB",
+   "attrs": {
+    "volume_size_gb": "500"
+   },
+   "lines": [
+    {
+     "component": "Snapshot storage (upper bound)",
+     "quantity": 500,
+     "unit": "GB-month",
+     "unit_price": 0.054,
+     "amount_micro": 27000000,
+     "currency": "USD",
+     "basis": "list",
+     "formula": "500 GB-month x $0.054",
+     "source": "AmazonEC2 EUC1-EBS:SnapshotUsage",
+     "price_date": "2026-11-27",
+     "upper_bound": true,
+     "note": "Snapshots are incremental: the stored size is at most the volume size and usually much lower."
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 24884793,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "GB-month"
+  ],
+  "up_to": {
+   "micro": 24884793,
+   "currency": "EUR",
+   "converted": true
+  }
+ },
+ "arn:aws:s3:::acme-media-assets": {
+  "resource": {
+   "id": "arn:aws:s3:::acme-media-assets",
+   "provider": "aws",
+   "category": "storage",
+   "kind": "aws.s3.bucket",
+   "kind_label": "S3 buckets",
+   "name": "acme-media-assets",
+   "region": "eu-central-1",
+   "type": "Standard",
+   "attrs": {
+    "versioning": "Enabled"
+   },
+   "lines": [
+    {
+     "component": "Storage",
+     "quantity": 1840.5,
+     "unit": "GB-month",
+     "unit_price": 0.0245,
+     "amount_micro": 45092250,
+     "currency": "USD",
+     "basis": "usage",
+     "formula": "1840.5 GB-month x $0.0245",
+     "source": "AmazonS3 EUC1-TimedStorage-ByteHrs",
+     "price_date": "2026-11-27",
+     "window": "average of the last 30 days"
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 41559677,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 41559677,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "GB-month"
+  ]
+ },
+ "arn:aws:s3:::acme-logs-archive": {
+  "resource": {
+   "id": "arn:aws:s3:::acme-logs-archive",
+   "provider": "aws",
+   "category": "storage",
+   "kind": "aws.s3.bucket",
+   "kind_label": "S3 buckets",
+   "name": "acme-logs-archive",
+   "region": "eu-central-1",
+   "type": "Standard",
+   "lines": [
+    {
+     "component": "Storage",
+     "quantity": 0.12,
+     "unit": "GB-month",
+     "unit_price": 0.0245,
+     "amount_micro": 2940,
+     "currency": "USD",
+     "basis": "usage",
+     "formula": "0.12 GB-month x $0.0245",
+     "source": "AmazonS3 EUC1-TimedStorage-ByteHrs",
+     "price_date": "2026-11-27",
+     "window": "measured over 9 days"
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 2710,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 2710,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "GB-month"
+  ]
+ },
+ "arn:aws:ec2:eu-central-1:123456789012:elastic-ip/eipalloc-0eee000000001111": {
+  "resource": {
+   "id": "arn:aws:ec2:eu-central-1:123456789012:elastic-ip/eipalloc-0eee000000001111",
+   "provider": "aws",
+   "category": "network",
+   "kind": "aws.ec2.ipv4",
+   "kind_label": "Public IPv4 addresses",
+   "name": "",
+   "short_id": "eipalloc-…1111",
+   "region": "eu-central-1",
+   "state": "in-use",
+   "type": "Elastic IP",
+   "addresses": [
+    "203.0.113.10"
+   ],
+   "attached_to": [
+    "arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60001"
+   ],
+   "lines": [
+    {
+     "component": "Public IPv4 address (in use)",
+     "quantity": 1,
+     "unit": "address",
+     "unit_price": 0.005,
+     "amount_micro": 3650000,
+     "currency": "USD",
+     "basis": "list",
+     "formula": "1 x $0.005/h x 730 h",
+     "source": "AmazonVPC EUC1-PublicIPv4:InUseAddress",
+     "price_date": "2026-11-27",
+     "hours": 730
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 3364055,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 3364055,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "address"
+  ],
+  "attached_to": [
+   {
+    "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-central-1:123456789012:elastic-ip/eipalloc-0eee000000001111/on:arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60001",
+    "kind": "ref",
+    "label": "production-1",
+    "sub": "i-…0001",
+    "type": "t3.medium",
+    "share": 0,
+    "resource": "arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60001"
+   }
+  ]
+ },
+ "arn:aws:ec2:eu-central-1:123456789012:elastic-ip/eipalloc-0eee000000002222": {
+  "resource": {
+   "id": "arn:aws:ec2:eu-central-1:123456789012:elastic-ip/eipalloc-0eee000000002222",
+   "provider": "aws",
+   "category": "network",
+   "kind": "aws.ec2.ipv4",
+   "kind_label": "Public IPv4 addresses",
+   "name": "",
+   "short_id": "eipalloc-…2222",
+   "region": "eu-central-1",
+   "state": "idle",
+   "type": "Elastic IP",
+   "addresses": [
+    "203.0.113.77"
+   ],
+   "lines": [
+    {
+     "component": "Public IPv4 address (idle)",
+     "quantity": 1,
+     "unit": "address",
+     "unit_price": 0.005,
+     "amount_micro": 3650000,
+     "currency": "USD",
+     "basis": "list",
+     "formula": "1 x $0.005/h x 730 h",
+     "source": "AmazonVPC EUC1-PublicIPv4:IdleAddress",
+     "price_date": "2026-11-27",
+     "hours": 730
+    }
+   ],
+   "findings": [
+    {
+     "code": "eip.unassociated",
+     "badge": "unattached",
+     "title": "Elastic IP not in use.",
+     "evidence": "Not associated with a running resource. AWS charges an idle public IPv4 address the same hourly price as one in use.",
+     "saving_micro": 3650000,
+     "currency": "USD",
+     "saving_kind": "exact",
+     "rule_source": "costmap"
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 3364055,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 3364055,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "savings": [
+   {
+    "micro": 3364055,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "address"
+  ]
+ },
+ "arn:aws:ec2:eu-central-1:123456789012:natgateway/nat-0fff000000003333": {
+  "resource": {
+   "id": "arn:aws:ec2:eu-central-1:123456789012:natgateway/nat-0fff000000003333",
+   "provider": "aws",
+   "category": "network",
+   "kind": "aws.ec2.natgateway",
+   "kind_label": "NAT gateways",
+   "name": "main-nat",
+   "short_id": "nat-…3333",
+   "region": "eu-central-1",
+   "zone": "eu-central-1a",
+   "state": "available",
+   "type": "public",
+   "addresses": [
+    "203.0.113.40"
+   ],
+   "tags": {
+    "Name": "main-nat"
+   },
+   "lines": [
+    {
+     "component": "NAT gateway hours",
+     "quantity": 1,
+     "unit": "gateway",
+     "unit_price": 0.052,
+     "amount_micro": 37960000,
+     "currency": "USD",
+     "basis": "list",
+     "formula": "1 x $0.052/h x 730 h",
+     "source": "AmazonEC2 EUC1-NatGateway-Hours",
+     "price_date": "2026-11-27",
+     "hours": 730
+    },
+    {
+     "component": "Data processed",
+     "quantity": 2140.0,
+     "unit": "GB",
+     "unit_price": 0.052,
+     "amount_micro": 111280000,
+     "currency": "USD",
+     "basis": "usage",
+     "formula": "2140 GB x $0.052",
+     "source": "AmazonEC2 EUC1-NatGateway-Bytes",
+     "price_date": "2026-11-27",
+     "window": "last 30 days"
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 137548387,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 34986175,
+    "currency": "EUR",
+    "converted": true
+   },
+   {
+    "micro": 102562212,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "gateway",
+   "GB"
+  ]
+ },
+ "arn:aws:elasticloadbalancing:eu-central-1:123456789012:loadbalancer/app/web/50dc6c495c0c9188": {
+  "resource": {
+   "id": "arn:aws:elasticloadbalancing:eu-central-1:123456789012:loadbalancer/app/web/50dc6c495c0c9188",
+   "provider": "aws",
+   "category": "network",
+   "kind": "aws.elb.loadbalancer",
+   "kind_label": "Load balancers",
+   "name": "web",
+   "region": "eu-central-1",
+   "state": "active",
+   "type": "application",
+   "addresses": [
+    "web-0000000000.eu-central-1.elb.example.com"
+   ],
+   "lines": [
+    {
+     "component": "Load balancer hours",
+     "quantity": 1,
+     "unit": "load balancer",
+     "unit_price": 0.027,
+     "amount_micro": 19710000,
+     "currency": "USD",
+     "basis": "list",
+     "formula": "1 x $0.027/h x 730 h",
+     "source": "AWSELB EUC1-LoadBalancerUsage",
+     "price_date": "2026-11-27",
+     "hours": 730
+    },
+    {
+     "component": "Capacity units",
+     "quantity": 0,
+     "unit": "LCU-hour",
+     "unit_price": 0.008,
+     "amount_micro": 0,
+     "currency": "USD",
+     "basis": "none",
+     "formula": "0 LCU-hour x $0.008",
+     "source": "",
+     "price_date": "2026-11-27",
+     "note": "Usage-based; CostMap does not price it yet."
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 18165899,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 18165899,
+    "currency": "EUR",
+    "converted": true
+   },
+   null
+  ],
+  "line_units": [
+   "load balancer",
+   "LCU-hour"
+  ]
+ },
+ "aws:traffic:eu-central-1": {
+  "resource": {
+   "id": "aws:traffic:eu-central-1",
+   "provider": "aws",
+   "category": "network",
+   "kind": "aws.traffic",
+   "kind_label": "Traffic",
+   "name": "internet out",
+   "region": "eu-central-1",
+   "lines": [
+    {
+     "component": "Data transfer out",
+     "quantity": 13000,
+     "unit": "GB",
+     "unit_price": 0.09,
+     "amount_micro": 1170000000,
+     "currency": "USD",
+     "basis": "usage",
+     "formula": "13000 GB x $0.09",
+     "source": "AWSDataTransfer EUC1-DataTransfer-Out-Bytes",
+     "price_date": "2026-11-27",
+     "window": "last 30 days",
+     "upper_bound": true,
+     "note": "Derived from NetworkOut of all instances: includes traffic that is not billed as internet egress."
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 1078341014,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "GB"
+  ],
+  "up_to": {
+   "micro": 1078341014,
+   "currency": "EUR",
+   "converted": true
+  }
+ },
+ "arn:aws:rds:eu-central-1:123456789012:db:orders-db": {
+  "resource": {
+   "id": "arn:aws:rds:eu-central-1:123456789012:db:orders-db",
+   "provider": "aws",
+   "category": "databases",
+   "kind": "aws.rds.instance",
+   "kind_label": "RDS instances",
+   "name": "orders-db",
+   "region": "eu-central-1",
+   "zone": "eu-central-1a",
+   "state": "available",
+   "type": "db.m6g.large",
+   "addresses": [
+    "orders-db.example.internal"
+   ],
+   "attrs": {
+    "engine": "postgres 16.4",
+    "multi_az": "true",
+    "storage_gb": "200",
+    "storage_type": "gp3"
+   },
+   "tags": {
+    "env": "prod"
+   },
+   "lines": [
+    {
+     "component": "Instance hours (Multi-AZ)",
+     "quantity": 1,
+     "unit": "instance",
+     "unit_price": 0.39,
+     "amount_micro": 284700000,
+     "currency": "USD",
+     "basis": "list",
+     "formula": "1 x $0.39/h x 730 h",
+     "source": "AmazonRDS EUC1-Multi-AZUsage:db.m6g.large",
+     "price_date": "2026-11-27",
+     "hours": 730
+    },
+    {
+     "component": "Storage (gp3)",
+     "quantity": 200,
+     "unit": "GB-month",
+     "unit_price": 0.274,
+     "amount_micro": 54800000,
+     "currency": "USD",
+     "basis": "list",
+     "formula": "200 GB-month x $0.274",
+     "source": "AmazonRDS EUC1-RDS:Multi-AZ-GP3-Storage",
+     "price_date": "2026-11-27"
+    },
+    {
+     "component": "Backup storage",
+     "quantity": 0,
+     "unit": "GB-month",
+     "unit_price": 0.095,
+     "amount_micro": 0,
+     "currency": "USD",
+     "basis": "included",
+     "formula": "",
+     "source": "",
+     "price_date": "2026-11-27",
+     "note": "Backup storage up to the database size is included."
+    }
+   ],
+   "usage": {
+    "days": 14,
+    "cpu_avg": 11.8,
+    "cpu_max": 43.0,
+    "cpu_p99": 38.5,
+    "extra": {
+     "connections_max": 41,
+     "free_storage_gb_min": 131.5
+    }
+   },
+   "findings": [
+    {
+     "code": "rds.oversized",
+     "badge": "oversized",
+     "title": "A smaller instance class would cover the measured load.",
+     "evidence": "CPU maximum 43% over 14 days; db.m6g.medium has half the vCPUs.",
+     "saving_micro": 142350000,
+     "currency": "USD",
+     "saving_kind": "estimate",
+     "rule_source": "costmap"
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 312903225,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 262396313,
+    "currency": "EUR",
+    "converted": true
+   },
+   {
+    "micro": 50506912,
+    "currency": "EUR",
+    "converted": true
+   },
+   {
+    "micro": 0,
+    "currency": "EUR"
+   }
+  ],
+  "savings": [
+   {
+    "micro": 131198157,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "instance",
+   "GB-month",
+   "GB-month"
+  ]
+ },
+ "arn:aws:dynamodb:eu-central-1:123456789012:table/sessions": {
+  "resource": {
+   "id": "arn:aws:dynamodb:eu-central-1:123456789012:table/sessions",
+   "provider": "aws",
+   "category": "databases",
+   "kind": "aws.dynamodb.table",
+   "kind_label": "DynamoDB tables",
+   "name": "sessions",
+   "region": "eu-central-1",
+   "state": "ACTIVE",
+   "type": "on-demand",
+   "not_priced_reason": "Usage-based; CostMap does not price it yet."
+  },
+  "account_name": "prod-aws",
+  "currency": "EUR",
+  "account_currency": "USD",
+  "not_priced_reason": "Usage-based; CostMap does not price it yet."
+ },
+ "arn:aws:eks:eu-central-1:123456789012:cluster/platform": {
+  "resource": {
+   "id": "arn:aws:eks:eu-central-1:123456789012:cluster/platform",
+   "provider": "aws",
+   "category": "containers",
+   "kind": "aws.eks.cluster",
+   "kind_label": "EKS clusters",
+   "name": "platform",
+   "region": "eu-central-1",
+   "state": "ACTIVE",
+   "type": "1.33 standard support",
+   "lines": [
+    {
+     "component": "Cluster fee (standard support)",
+     "quantity": 1,
+     "unit": "cluster",
+     "unit_price": 0.1,
+     "amount_micro": 73000000,
+     "currency": "USD",
+     "basis": "list",
+     "formula": "1 x $0.10/h x 730 h",
+     "source": "AmazonEKS EUC1-AmazonEKS-Hours:perCluster",
+     "price_date": "2026-11-27",
+     "hours": 730
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 67281106,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 67281106,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "cluster"
+  ]
+ },
+ "arn:aws:ecr:eu-central-1:123456789012:repository/api": {
+  "resource": {
+   "id": "arn:aws:ecr:eu-central-1:123456789012:repository/api",
+   "provider": "aws",
+   "category": "containers",
+   "kind": "aws.ecr.repository",
+   "kind_label": "ECR repositories",
+   "name": "api",
+   "region": "eu-central-1",
+   "lines": [
+    {
+     "component": "Image storage",
+     "quantity": 0.031,
+     "unit": "GB-month",
+     "unit_price": 0.1,
+     "amount_micro": 3100,
+     "currency": "USD",
+     "basis": "usage",
+     "formula": "0.031 GB-month x $0.10",
+     "source": "AmazonECR EUC1-TimedStorage-ByteHrs",
+     "price_date": "2026-11-27",
+     "window": "last 30 days"
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 2857,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 2857,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "GB-month"
+  ]
+ },
+ "arn:aws:logs:eu-central-1:123456789012:log-group:/aws/lambda/thumbnailer": {
+  "resource": {
+   "id": "arn:aws:logs:eu-central-1:123456789012:log-group:/aws/lambda/thumbnailer",
+   "provider": "aws",
+   "category": "other",
+   "kind": "aws.logs.group",
+   "kind_label": "CloudWatch log groups",
+   "name": "/aws/lambda/thumbnailer",
+   "region": "eu-central-1",
+   "type": "never expires",
+   "attrs": {
+    "stored_gb": "38.2"
+   },
+   "lines": [
+    {
+     "component": "Log storage",
+     "quantity": 38.2,
+     "unit": "GB-month",
+     "unit_price": 0.0324,
+     "amount_micro": 1237680,
+     "currency": "USD",
+     "basis": "usage",
+     "formula": "38.2 GB-month x $0.0324",
+     "source": "AmazonCloudWatch EUC1-TimedStorage-ByteHrs",
+     "price_date": "2026-11-27",
+     "window": "stored now"
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 1140719,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 1140719,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "GB-month"
+  ]
+ },
+ "arn:aws:kms:eu-central-1:123456789012:key/11111111-2222-3333-4444-555555555555": {
+  "resource": {
+   "id": "arn:aws:kms:eu-central-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+   "provider": "aws",
+   "category": "other",
+   "kind": "aws.kms.key",
+   "kind_label": "KMS keys",
+   "name": "app-secrets",
+   "short_id": "1111…5555",
+   "region": "eu-central-1",
+   "state": "Enabled",
+   "type": "symmetric",
+   "lines": [
+    {
+     "component": "Customer managed key",
+     "quantity": 1,
+     "unit": "key-month",
+     "unit_price": 1.0,
+     "amount_micro": 1000000,
+     "currency": "USD",
+     "basis": "list",
+     "formula": "1 key-month x $1.00",
+     "source": "awskms EUC1-KMS-Keys",
+     "price_date": "2026-11-27"
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 921659,
+   "currency": "EUR",
+   "converted": true
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 921659,
+    "currency": "EUR",
+    "converted": true
+   }
+  ],
+  "line_units": [
+   "key-month"
+  ]
+ },
+ "arn:aws:ec2:eu-central-1:123456789012:vpc/vpc-0abc000000009999": {
+  "resource": {
+   "id": "arn:aws:ec2:eu-central-1:123456789012:vpc/vpc-0abc000000009999",
+   "provider": "aws",
+   "category": "network",
+   "kind": "aws.ec2.vpc",
+   "kind_label": "VPCs",
+   "name": "main",
+   "short_id": "vpc-…9999",
+   "region": "eu-central-1",
+   "state": "available",
+   "lines": [
+    {
+     "component": "VPC",
+     "quantity": 1,
+     "unit": "vpc",
+     "unit_price": 0,
+     "amount_micro": 0,
+     "currency": "USD",
+     "basis": "free",
+     "formula": "no charge",
+     "source": "",
+     "price_date": "2026-11-27"
+    }
+   ]
+  },
+  "account_name": "prod-aws",
+  "monthly": {
+   "micro": 0,
+   "currency": "EUR"
+  },
+  "currency": "EUR",
+  "account_currency": "USD",
+  "line_amounts": [
+   {
+    "micro": 0,
+    "currency": "EUR"
+   }
+  ],
+  "line_units": [
+   "vpc"
+  ]
+ },
+ "arn:aws:sagemaker:eu-central-1:123456789012:endpoint/demo-ep": {
+  "resource": {
+   "id": "arn:aws:sagemaker:eu-central-1:123456789012:endpoint/demo-ep",
+   "provider": "aws",
+   "category": "other",
+   "kind": "aws.sagemaker.endpoint",
+   "kind_label": "SageMaker endpoints",
+   "name": "demo-ep",
+   "region": "eu-central-1",
+   "state": "InService",
+   "not_priced_reason": "CostMap does not price this service yet."
+  },
+  "account_name": "prod-aws",
+  "currency": "EUR",
+  "account_currency": "USD",
+  "not_priced_reason": "CostMap does not price this service yet."
+ },
+ "00aa1111-2222-4333-8444-555566667777": {
+  "resource": {
+   "id": "00aa1111-2222-4333-8444-555566667777",
+   "provider": "upcloud",
+   "category": "compute",
+   "kind": "upcloud.server",
+   "kind_label": "Servers",
+   "name": "web-fi-1",
+   "short_id": "00aa1111",
+   "region": "fi-hel1",
+   "zone": "fi-hel1",
+   "state": "started",
+   "type": "2xCPU-4GB",
+   "addresses": [
+    "198.51.100.21",
+    "2001:db8::21"
+   ],
+   "attrs": {
+    "plan": "2xCPU-4GB",
+    "cores": "2",
+    "memory_mb": "4096"
+   },
+   "created": "2025-09-01T10:00:00Z",
+   "lines": [
+    {
+     "component": "Server plan",
+     "quantity": 1,
+     "unit": "server",
+     "unit_price": 0.0387,
+     "amount_micro": 26006400,
+     "currency": "EUR",
+     "basis": "list",
+     "formula": "1 server x €0.0387/h x 672 h",
+     "source": "UpCloud /1.3/price server_plan_2xCPU-4GB",
+     "price_date": "2026-11-27",
+     "hours": 672
+    }
+   ],
+   "billed": {
+    "amount_micro": 24920000,
+    "currency": "EUR",
+    "hours": 644,
+    "period": "2026-11"
+   }
+  },
+  "account_name": "upcloud-main",
+  "monthly": {
+   "micro": 26006400,
+   "currency": "EUR"
+  },
+  "attached": [
+   {
+    "id": "a:upcloud-9f8e7d/r:00aa1111-2222-4333-8444-555566667777/ref:ip/198.51.100.21",
+    "kind": "ref",
+    "label": "198.51.100.21",
+    "share": 0,
+    "type": "IPv4 public",
+    "zone": "fi-hel1",
+    "addr": "198.51.100.21",
+    "resource": "ip/198.51.100.21",
+    "basis": "list",
+    "ref_to": "→ Network",
+    "monthly": {
+     "micro": 3002400,
+     "currency": "EUR"
+    }
+   },
+   {
+    "id": "a:upcloud-9f8e7d/r:00aa1111-2222-4333-8444-555566667777/ref:01aa1111-2222-4333-8444-555566660001",
+    "kind": "ref",
+    "label": "web-fi-1 disk",
+    "share": 0,
+    "sub": "01aa1111",
+    "type": "maxiops 80 GB",
+    "zone": "fi-hel1",
+    "state": "online",
+    "resource": "01aa1111-2222-4333-8444-555566660001",
+    "basis": "included",
+    "ref_to": "→ Storage",
+    "monthly": {
+     "micro": 0,
+     "currency": "EUR"
+    }
+   }
+  ],
+  "with_attached": {
+   "micro": 29008800,
+   "currency": "EUR"
+  },
+  "currency": "EUR",
+  "account_currency": "EUR",
+  "line_amounts": [
+   {
+    "micro": 26006400,
+    "currency": "EUR"
+   }
+  ],
+  "billed_shown": {
+   "micro": 24920000,
+   "currency": "EUR"
+  },
+  "line_units": [
+   "server"
+  ]
+ },
+ "00bb1111-2222-4333-8444-555566668888": {
+  "resource": {
+   "id": "00bb1111-2222-4333-8444-555566668888",
+   "provider": "upcloud",
+   "category": "compute",
+   "kind": "upcloud.server",
+   "kind_label": "Servers",
+   "name": "db-fi-1",
+   "short_id": "00bb1111",
+   "region": "fi-hel1",
+   "zone": "fi-hel1",
+   "state": "started",
+   "type": "4xCPU-8GB",
+   "addresses": [
+    "198.51.100.22"
+   ],
+   "attrs": {
+    "plan": "4xCPU-8GB"
+   },
+   "lines": [
+    {
+     "component": "Server plan",
+     "quantity": 1,
+     "unit": "server",
+     "unit_price": 0.0774,
+     "amount_micro": 52012800,
+     "currency": "EUR",
+     "basis": "list",
+     "formula": "1 server x €0.0774/h x 672 h",
+     "source": "UpCloud /1.3/price server_plan_4xCPU-8GB",
+     "price_date": "2026-11-27",
+     "hours": 672
+    }
+   ],
+   "billed": {
+    "amount_micro": 49850000,
+    "currency": "EUR",
+    "hours": 644,
+    "period": "2026-11"
+   }
+  },
+  "account_name": "upcloud-main",
+  "monthly": {
+   "micro": 52012800,
+   "currency": "EUR"
+  },
+  "attached": [
+   {
+    "id": "a:upcloud-9f8e7d/r:00bb1111-2222-4333-8444-555566668888/ref:01aa1111-2222-4333-8444-555566660002",
+    "kind": "ref",
+    "label": "db-data",
+    "share": 0,
+    "sub": "01aa1112",
+    "type": "maxiops 250 GB",
+    "zone": "fi-hel1",
+    "state": "online",
+    "resource": "01aa1111-2222-4333-8444-555566660002",
+    "basis": "list",
+    "ref_to": "→ Storage",
+    "monthly": {
+     "micro": 55800000,
+     "currency": "EUR"
+    }
+   }
+  ],
+  "with_attached": {
+   "micro": 107812800,
+   "currency": "EUR"
+  },
+  "currency": "EUR",
+  "account_currency": "EUR",
+  "line_amounts": [
+   {
+    "micro": 52012800,
+    "currency": "EUR"
+   }
+  ],
+  "billed_shown": {
+   "micro": 49850000,
+   "currency": "EUR"
+  },
+  "line_units": [
+   "server"
+  ]
+ },
+ "01aa1111-2222-4333-8444-555566660001": {
+  "resource": {
+   "id": "01aa1111-2222-4333-8444-555566660001",
+   "provider": "upcloud",
+   "category": "storage",
+   "kind": "upcloud.storage",
+   "kind_label": "Storage devices",
+   "name": "web-fi-1 disk",
+   "short_id": "01aa1111",
+   "region": "fi-hel1",
+   "zone": "fi-hel1",
+   "state": "online",
+   "type": "maxiops 80 GB",
+   "attrs": {
+    "size_gb": "80",
+    "tier": "maxiops"
+   },
+   "attached_to": [
+    "00aa1111-2222-4333-8444-555566667777"
+   ],
+   "lines": [
+    {
+     "component": "Storage",
+     "quantity": 80,
+     "unit": "GB",
+     "unit_price": 0,
+     "amount_micro": 0,
+     "currency": "EUR",
+     "basis": "included",
+     "formula": "included in the plan of server \"web-fi-1\"",
+     "source": "",
+     "price_date": "2026-11-27",
+     "note": "Included in the plan of server \"web-fi-1\"."
+    }
+   ]
+  },
+  "account_name": "upcloud-main",
+  "monthly": {
+   "micro": 0,
+   "currency": "EUR"
+  },
+  "currency": "EUR",
+  "account_currency": "EUR",
+  "line_amounts": [
+   {
+    "micro": 0,
+    "currency": "EUR"
+   }
+  ],
+  "line_units": [
+   "GB"
+  ],
+  "attached_to": [
+   {
+    "id": "a:upcloud-9f8e7d/r:01aa1111-2222-4333-8444-555566660001/on:00aa1111-2222-4333-8444-555566667777",
+    "kind": "ref",
+    "label": "web-fi-1",
+    "sub": "00aa1111",
+    "type": "2xCPU-4GB",
+    "share": 0,
+    "resource": "00aa1111-2222-4333-8444-555566667777"
+   }
+  ]
+ },
+ "01aa1111-2222-4333-8444-555566660002": {
+  "resource": {
+   "id": "01aa1111-2222-4333-8444-555566660002",
+   "provider": "upcloud",
+   "category": "storage",
+   "kind": "upcloud.storage",
+   "kind_label": "Storage devices",
+   "name": "db-data",
+   "short_id": "01aa1112",
+   "region": "fi-hel1",
+   "zone": "fi-hel1",
+   "state": "online",
+   "type": "maxiops 250 GB",
+   "attrs": {
+    "size_gb": "250",
+    "tier": "maxiops"
+   },
+   "attached_to": [
+    "00bb1111-2222-4333-8444-555566668888"
+   ],
+   "lines": [
+    {
+     "component": "Storage (maxiops)",
+     "quantity": 250,
+     "unit": "GB",
+     "unit_price": 0.00031,
+     "amount_micro": 55800000,
+     "currency": "EUR",
+     "basis": "list",
+     "formula": "250 GB x €0.00031/h x 720 h",
+     "source": "UpCloud /1.3/price storage_maxiops",
+     "price_date": "2026-11-27",
+     "hours": 720
+    }
+   ],
+   "billed": {
+    "amount_micro": 49910000,
+    "currency": "EUR",
+    "hours": 644,
+    "period": "2026-11"
+   }
+  },
+  "account_name": "upcloud-main",
+  "monthly": {
+   "micro": 55800000,
+   "currency": "EUR"
+  },
+  "currency": "EUR",
+  "account_currency": "EUR",
+  "line_amounts": [
+   {
+    "micro": 55800000,
+    "currency": "EUR"
+   }
+  ],
+  "billed_shown": {
+   "micro": 49910000,
+   "currency": "EUR"
+  },
+  "line_units": [
+   "GB"
+  ],
+  "attached_to": [
+   {
+    "id": "a:upcloud-9f8e7d/r:01aa1111-2222-4333-8444-555566660002/on:00bb1111-2222-4333-8444-555566668888",
+    "kind": "ref",
+    "label": "db-fi-1",
+    "sub": "00bb1111",
+    "type": "4xCPU-8GB",
+    "share": 0,
+    "resource": "00bb1111-2222-4333-8444-555566668888"
+   }
+  ]
+ },
+ "ip/198.51.100.21": {
+  "resource": {
+   "id": "ip/198.51.100.21",
+   "provider": "upcloud",
+   "category": "network",
+   "kind": "upcloud.ip",
+   "kind_label": "IP addresses",
+   "name": "198.51.100.21",
+   "region": "fi-hel1",
+   "type": "IPv4 public",
+   "addresses": [
+    "198.51.100.21"
+   ],
+   "attached_to": [
+    "00aa1111-2222-4333-8444-555566667777"
+   ],
+   "lines": [
+    {
+     "component": "Public IPv4 address",
+     "quantity": 1,
+     "unit": "address",
+     "unit_price": 0.00417,
+     "amount_micro": 3002400,
+     "currency": "EUR",
+     "basis": "list",
+     "formula": "1 address x €0.00417/h x 720 h",
+     "source": "UpCloud /1.3/price ipv4_address",
+     "price_date": "2026-11-27",
+     "hours": 720
+    }
+   ]
+  },
+  "account_name": "upcloud-main",
+  "monthly": {
+   "micro": 3002400,
+   "currency": "EUR"
+  },
+  "currency": "EUR",
+  "account_currency": "EUR",
+  "line_amounts": [
+   {
+    "micro": 3002400,
+    "currency": "EUR"
+   }
+  ],
+  "line_units": [
+   "address"
+  ],
+  "attached_to": [
+   {
+    "id": "a:upcloud-9f8e7d/r:ip/198.51.100.21/on:00aa1111-2222-4333-8444-555566667777",
+    "kind": "ref",
+    "label": "web-fi-1",
+    "sub": "00aa1111",
+    "type": "2xCPU-4GB",
+    "share": 0,
+    "resource": "00aa1111-2222-4333-8444-555566667777"
+   }
+  ]
+ },
+ "03cc1111-2222-4333-8444-555566660003": {
+  "resource": {
+   "id": "03cc1111-2222-4333-8444-555566660003",
+   "provider": "upcloud",
+   "category": "network",
+   "kind": "upcloud.network",
+   "kind_label": "Private networks",
+   "name": "backend-net",
+   "short_id": "03cc1111",
+   "region": "fi-hel1",
+   "type": "private",
+   "lines": [
+    {
+     "component": "SDN private network",
+     "quantity": 1,
+     "unit": "network",
+     "unit_price": 0,
+     "amount_micro": 0,
+     "currency": "EUR",
+     "basis": "free",
+     "formula": "free",
+     "source": "",
+     "price_date": "2026-11-27"
+    }
+   ]
+  },
+  "account_name": "upcloud-main",
+  "monthly": {
+   "micro": 0,
+   "currency": "EUR"
+  },
+  "currency": "EUR",
+  "account_currency": "EUR",
+  "line_amounts": [
+   {
+    "micro": 0,
+    "currency": "EUR"
+   }
+  ],
+  "line_units": [
+   "network"
+  ]
+ },
+ "09dd1111-2222-4333-8444-555566660004": {
+  "resource": {
+   "id": "09dd1111-2222-4333-8444-555566660004",
+   "provider": "upcloud",
+   "category": "databases",
+   "kind": "upcloud.database",
+   "kind_label": "Managed Databases",
+   "name": "analytics-pg",
+   "short_id": "09dd1111",
+   "region": "fi-hel1",
+   "state": "running",
+   "type": "2x2xCPU-4GB-100GB",
+   "addresses": [
+    "analytics-pg.db.example.com"
+   ],
+   "attrs": {
+    "engine": "pg 17"
+   },
+   "lines": [
+    {
+     "component": "Database plan",
+     "quantity": 1,
+     "unit": "service",
+     "unit_price": 0.1667,
+     "amount_micro": 120024000,
+     "currency": "EUR",
+     "basis": "list",
+     "formula": "1 service x €0.1667/h x 720 h",
+     "source": "UpCloud /1.3/price managed_database_pg_2x2xCPU-4GB-100GB",
+     "price_date": "2026-11-27",
+     "hours": 720
+    }
+   ]
+  },
+  "account_name": "upcloud-main",
+  "monthly": {
+   "micro": 120024000,
+   "currency": "EUR"
+  },
+  "currency": "EUR",
+  "account_currency": "EUR",
+  "line_amounts": [
+   {
+    "micro": 120024000,
+    "currency": "EUR"
+   }
+  ],
+  "line_units": [
+   "service"
+  ]
+ },
+ "0aee1111-2222-4333-8444-555566660005": {
+  "resource": {
+   "id": "0aee1111-2222-4333-8444-555566660005",
+   "provider": "upcloud",
+   "category": "storage",
+   "kind": "upcloud.objectstorage",
+   "kind_label": "Managed Object Storage",
+   "name": "media",
+   "short_id": "0aee1111",
+   "region": "europe-1",
+   "state": "running",
+   "not_priced_reason": "The UpCloud price list has no entry \"managed_object_storage_250GB\"."
+  },
+  "account_name": "upcloud-main",
+  "currency": "EUR",
+  "account_currency": "EUR",
+  "not_priced_reason": "The UpCloud price list has no entry \"managed_object_storage_250GB\"."
+ },
+ "0bff1111-2222-4333-8444-555566660006": {
+  "resource": {
+   "id": "0bff1111-2222-4333-8444-555566660006",
+   "provider": "upcloud",
+   "category": "compute",
+   "kind": "upcloud.server",
+   "kind_label": "Servers",
+   "name": "tmp-loadtest",
+   "short_id": "0bff1111",
+   "region": "de-fra1",
+   "zone": "de-fra1",
+   "type": "8xCPU-32GB",
+   "billed": {
+    "amount_micro": 18440000,
+    "currency": "EUR",
+    "hours": 96,
+    "period": "2026-11"
+   }
+  },
+  "account_name": "upcloud-main",
+  "currency": "EUR",
+  "account_currency": "EUR",
+  "billed_shown": {
+   "micro": 18440000,
+   "currency": "EUR"
+  }
+ }
+}

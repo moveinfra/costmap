@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request: {}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - run: go vet ./...
+      - run: go test -count=1 ./...
+      - run: go test -race -count=1 ./...
+      # The JavaScript tests of the page (web/testdata) run inside go test with Node; fail here when Node is missing
+      # instead of letting them skip.
+      - name: Node web tests
+        run: |
+          set -o pipefail
+          node --version
+          go test -count=1 -v -run 'TestPureHelpers|TestPageDeleteRequestsPassTheRealServer' ./web/ | tee web-test.log
+          ! grep -q -- '--- SKIP' web-test.log

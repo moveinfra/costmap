@@ -1,0 +1,39 @@
+[
+  {
+    "name": "development",
+    "server_number": 1,
+    "max_nodes": 50,
+    "is_deprecated": true,
+    "is_preview": false,
+    "priorityClassNameSuffix": ""
+  },
+  {
+    "name": "production-small",
+    "server_number": 3,
+    "max_nodes": 200,
+    "is_deprecated": true,
+    "is_preview": false,
+    "priorityClassNameSuffix": ""
+  },
+  {
+    "name": "dev-md",
+    "max_nodes": 30,
+    "is_deprecated": false,
+    "is_preview": false,
+    "priorityClassNameSuffix": "dev"
+  },
+  {
+    "name": "prod-md",
+    "max_nodes": 120,
+    "is_deprecated": true,
+    "is_preview": false,
+    "priorityClassNameSuffix": "prod"
+  },
+  {
+    "name": "prod-md-ha",
+    "max_nodes": 120,
+    "is_deprecated": false,
+    "is_preview": false,
+    "priorityClassNameSuffix": "prod"
+  }
+]

@@ -1,0 +1,850 @@
+[
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "storageClass": "Infrequent Access",
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "USE1-IATimedStorage-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Elastic File System",
+    "operation": ""
+   },
+   "sku": "29XC62PHCNK7YFTC"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "29XC62PHCNK7YFTC.JRTCKXETXF": {
+     "priceDimensions": {
+      "29XC62PHCNK7YFTC.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "USD $0.025 per GB-Mo for Standard-Infrequent Access storage (USE1)",
+       "appliesTo": [],
+       "rateCode": "29XC62PHCNK7YFTC.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0250000000"
+       }
+      }
+     },
+     "sku": "29XC62PHCNK7YFTC",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "accessType": "Write",
+    "storageClass": "Infrequent Access",
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "USE1-IADataAccess-Bytes",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Elastic File System",
+    "operation": "Write"
+   },
+   "sku": "2FM7X8KGJEVSVJNJ"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "2FM7X8KGJEVSVJNJ.JRTCKXETXF": {
+     "priceDimensions": {
+      "2FM7X8KGJEVSVJNJ.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB",
+       "endRange": "Inf",
+       "description": "USD $0.01 per GB for Infrequent Access writes (USE1)",
+       "appliesTo": [],
+       "rateCode": "2FM7X8KGJEVSVJNJ.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0100000000"
+       }
+      }
+     },
+     "sku": "2FM7X8KGJEVSVJNJ",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "accessType": "Write",
+    "storageClass": "Infrequent Access",
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "EUC1-IADataAccess-Bytes",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Elastic File System",
+    "operation": "Write"
+   },
+   "sku": "5DJWT7VQZ4ACB45B"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "5DJWT7VQZ4ACB45B.JRTCKXETXF": {
+     "priceDimensions": {
+      "5DJWT7VQZ4ACB45B.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB",
+       "endRange": "Inf",
+       "description": "USD $0.012 per GB for Infrequent Access writes (EUC1)",
+       "appliesTo": [],
+       "rateCode": "5DJWT7VQZ4ACB45B.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0120000000"
+       }
+      }
+     },
+     "sku": "5DJWT7VQZ4ACB45B",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "accessType": "Write",
+    "storageClass": "Archive",
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "USE1-ArchiveDataAccess-Bytes",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Elastic File System",
+    "operation": "Write"
+   },
+   "sku": "65RSAUT45YTBWNBB"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "65RSAUT45YTBWNBB.JRTCKXETXF": {
+     "priceDimensions": {
+      "65RSAUT45YTBWNBB.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB",
+       "endRange": "Inf",
+       "description": "USD $0.03 per GB-Mo for Archive writes/tiering (USE1)",
+       "appliesTo": [],
+       "rateCode": "65RSAUT45YTBWNBB.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0300000000"
+       }
+      }
+     },
+     "sku": "65RSAUT45YTBWNBB",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "accessType": "Read",
+    "storageClass": "Infrequent Access",
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "USE1-IADataAccess-Bytes",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Elastic File System",
+    "operation": "Read"
+   },
+   "sku": "7F9VB2J3A3KYG3NW"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "7F9VB2J3A3KYG3NW.JRTCKXETXF": {
+     "priceDimensions": {
+      "7F9VB2J3A3KYG3NW.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB",
+       "endRange": "Inf",
+       "description": "USD $0.01 per GB for Infrequent Access reads (USE1)",
+       "appliesTo": [],
+       "rateCode": "7F9VB2J3A3KYG3NW.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0100000000"
+       }
+      }
+     },
+     "sku": "7F9VB2J3A3KYG3NW",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Provisioned Throughput",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "EUC1-ProvisionedTP-MiBpsHrs",
+    "throughputClass": "Provisioned",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Elastic File System",
+    "operation": ""
+   },
+   "sku": "9MZSME66RMD25UB3"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "9MZSME66RMD25UB3.JRTCKXETXF": {
+     "priceDimensions": {
+      "9MZSME66RMD25UB3.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "MiBps-Mo",
+       "endRange": "Inf",
+       "description": "USD $7.20 per MiBps-Mo for Provisioned Throughput (EUC1)",
+       "appliesTo": [],
+       "rateCode": "9MZSME66RMD25UB3.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "7.2000000000"
+       }
+      }
+     },
+     "sku": "9MZSME66RMD25UB3",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "accessType": "Write",
+    "storageClass": "Archive",
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "EUC1-ArchiveDataAccess-Bytes",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Elastic File System",
+    "operation": "Write"
+   },
+   "sku": "B24VFQPYKYZW9G3F"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "B24VFQPYKYZW9G3F.JRTCKXETXF": {
+     "priceDimensions": {
+      "B24VFQPYKYZW9G3F.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB",
+       "endRange": "Inf",
+       "description": "USD $0.036 per GB-Mo for Archive writes/tiering (EUC1)",
+       "appliesTo": [],
+       "rateCode": "B24VFQPYKYZW9G3F.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0360000000"
+       }
+      }
+     },
+     "sku": "B24VFQPYKYZW9G3F",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "storageClass": "One Zone-General Purpose",
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "EUC1-TimedStorage-Z-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Elastic File System",
+    "operation": ""
+   },
+   "sku": "CB2YH5AR3ZNKGFE3"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "CB2YH5AR3ZNKGFE3.JRTCKXETXF": {
+     "priceDimensions": {
+      "CB2YH5AR3ZNKGFE3.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "$0.192 per GB-Mo for One Zone Storage in EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "CB2YH5AR3ZNKGFE3.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.1920000000"
+       }
+      }
+     },
+     "sku": "CB2YH5AR3ZNKGFE3",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "accessType": "Read",
+    "storageClass": "Infrequent Access",
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "EUC1-IADataAccess-Bytes",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Elastic File System",
+    "operation": "Read"
+   },
+   "sku": "DBPWMZWNUWT3UH5B"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "DBPWMZWNUWT3UH5B.JRTCKXETXF": {
+     "priceDimensions": {
+      "DBPWMZWNUWT3UH5B.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB",
+       "endRange": "Inf",
+       "description": "USD $0.012 per GB for Infrequent Access reads (EUC1)",
+       "appliesTo": [],
+       "rateCode": "DBPWMZWNUWT3UH5B.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0120000000"
+       }
+      }
+     },
+     "sku": "DBPWMZWNUWT3UH5B",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "storageClass": "One Zone-Infrequent Access",
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "EUC1-IATimedStorage-Z-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Elastic File System",
+    "operation": ""
+   },
+   "sku": "EYAEQ7TQ3N9GGE4V"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "EYAEQ7TQ3N9GGE4V.JRTCKXETXF": {
+     "priceDimensions": {
+      "EYAEQ7TQ3N9GGE4V.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "$0.0142 per GB-Mo for One Zone-Infrequent Access Storage in EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "EYAEQ7TQ3N9GGE4V.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0142000000"
+       }
+      }
+     },
+     "sku": "EYAEQ7TQ3N9GGE4V",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "storageClass": "One Zone-Infrequent Access",
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "USE1-IATimedStorage-Z-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Elastic File System",
+    "operation": ""
+   },
+   "sku": "GX94JWDHBRRE3GFJ"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "GX94JWDHBRRE3GFJ.JRTCKXETXF": {
+     "priceDimensions": {
+      "GX94JWDHBRRE3GFJ.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "$0.0133 per GB-Mo for One Zone-Infrequent Access Storage in US East (N. Virginia)",
+       "appliesTo": [],
+       "rateCode": "GX94JWDHBRRE3GFJ.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0133000000"
+       }
+      }
+     },
+     "sku": "GX94JWDHBRRE3GFJ",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "storageClass": "Archive",
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "EUC1-ArchiveTimedStorage-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Elastic File System",
+    "operation": ""
+   },
+   "sku": "H7H8MHPCEY8QFG7Z"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "H7H8MHPCEY8QFG7Z.JRTCKXETXF": {
+     "priceDimensions": {
+      "H7H8MHPCEY8QFG7Z.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "USD $0.01 per GB-Mo for Archive storage (EUC1)",
+       "appliesTo": [],
+       "rateCode": "H7H8MHPCEY8QFG7Z.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0100000000"
+       }
+      }
+     },
+     "sku": "H7H8MHPCEY8QFG7Z",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "accessType": "Read",
+    "storageClass": "Archive",
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "USE1-ArchiveDataAccess-Bytes",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Elastic File System",
+    "operation": "Read"
+   },
+   "sku": "M4AQ5M6EQ6EXKZYY"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "M4AQ5M6EQ6EXKZYY.JRTCKXETXF": {
+     "priceDimensions": {
+      "M4AQ5M6EQ6EXKZYY.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB",
+       "endRange": "Inf",
+       "description": "USD $0.03 per GB-Mo for Archive reads (USE1)",
+       "appliesTo": [],
+       "rateCode": "M4AQ5M6EQ6EXKZYY.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0300000000"
+       }
+      }
+     },
+     "sku": "M4AQ5M6EQ6EXKZYY",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "storageClass": "General Purpose",
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "EUC1-TimedStorage-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Elastic File System",
+    "operation": ""
+   },
+   "sku": "MPPYNV6CU5GBQHYC"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "MPPYNV6CU5GBQHYC.JRTCKXETXF": {
+     "priceDimensions": {
+      "MPPYNV6CU5GBQHYC.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "USD $0.36 per GB-Mo for Standard storage (EUC1)",
+       "appliesTo": [],
+       "rateCode": "MPPYNV6CU5GBQHYC.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.3600000000"
+       }
+      }
+     },
+     "sku": "MPPYNV6CU5GBQHYC",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "accessType": "Read",
+    "storageClass": "Archive",
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "EUC1-ArchiveDataAccess-Bytes",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Elastic File System",
+    "operation": "Read"
+   },
+   "sku": "RJTYQMTZD48VN89Y"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "RJTYQMTZD48VN89Y.JRTCKXETXF": {
+     "priceDimensions": {
+      "RJTYQMTZD48VN89Y.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB",
+       "endRange": "Inf",
+       "description": "USD $0.036 per GB-Mo for Archive reads (EUC1)",
+       "appliesTo": [],
+       "rateCode": "RJTYQMTZD48VN89Y.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0360000000"
+       }
+      }
+     },
+     "sku": "RJTYQMTZD48VN89Y",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "storageClass": "One Zone-General Purpose",
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "USE1-TimedStorage-Z-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Elastic File System",
+    "operation": ""
+   },
+   "sku": "RXZDU6JXFGFJYN6S"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "RXZDU6JXFGFJYN6S.JRTCKXETXF": {
+     "priceDimensions": {
+      "RXZDU6JXFGFJYN6S.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "$0.16 per GB-Mo for One Zone Storage in US East (N. Virginia)",
+       "appliesTo": [],
+       "rateCode": "RXZDU6JXFGFJYN6S.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.1600000000"
+       }
+      }
+     },
+     "sku": "RXZDU6JXFGFJYN6S",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Provisioned Throughput",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "USE1-ProvisionedTP-MiBpsHrs",
+    "throughputClass": "Provisioned",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Elastic File System",
+    "operation": ""
+   },
+   "sku": "X6WTMP84K2ZGXH6J"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "X6WTMP84K2ZGXH6J.JRTCKXETXF": {
+     "priceDimensions": {
+      "X6WTMP84K2ZGXH6J.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "MiBps-Mo",
+       "endRange": "Inf",
+       "description": "USD $6.00 per MiBps-Mo for Provisioned Throughput (USE1)",
+       "appliesTo": [],
+       "rateCode": "X6WTMP84K2ZGXH6J.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "6.0000000000"
+       }
+      }
+     },
+     "sku": "X6WTMP84K2ZGXH6J",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "storageClass": "Archive",
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "USE1-ArchiveTimedStorage-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Elastic File System",
+    "operation": ""
+   },
+   "sku": "YCZGN223MRTHYV6P"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "YCZGN223MRTHYV6P.JRTCKXETXF": {
+     "priceDimensions": {
+      "YCZGN223MRTHYV6P.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "USD $0.008 per GB-Mo for Archive storage (USE1)",
+       "appliesTo": [],
+       "rateCode": "YCZGN223MRTHYV6P.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0080000000"
+       }
+      }
+     },
+     "sku": "YCZGN223MRTHYV6P",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "storageClass": "General Purpose",
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "USE1-TimedStorage-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Elastic File System",
+    "operation": ""
+   },
+   "sku": "YFV3RHAD3CDDP3VE"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "YFV3RHAD3CDDP3VE.JRTCKXETXF": {
+     "priceDimensions": {
+      "YFV3RHAD3CDDP3VE.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "USD $0.30 per GB-Mo for Standard storage (USE1)",
+       "appliesTo": [],
+       "rateCode": "YFV3RHAD3CDDP3VE.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.3000000000"
+       }
+      }
+     },
+     "sku": "YFV3RHAD3CDDP3VE",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ },
+ {
+  "product": {
+   "productFamily": "Storage",
+   "attributes": {
+    "storageClass": "Infrequent Access",
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonEFS",
+    "usagetype": "EUC1-IATimedStorage-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Elastic File System",
+    "operation": ""
+   },
+   "sku": "Z7B4RY2DPRQ93FCB"
+  },
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "serviceCode": "AmazonEFS",
+  "terms": {
+   "OnDemand": {
+    "Z7B4RY2DPRQ93FCB.JRTCKXETXF": {
+     "priceDimensions": {
+      "Z7B4RY2DPRQ93FCB.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "USD $0.0266 per GB-Mo for Standard-Infrequent Access storage (EUC1)",
+       "appliesTo": [],
+       "rateCode": "Z7B4RY2DPRQ93FCB.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0266000000"
+       }
+      }
+     },
+     "sku": "Z7B4RY2DPRQ93FCB",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150151"
+ }
+]

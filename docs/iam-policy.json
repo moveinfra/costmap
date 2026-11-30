@@ -1,0 +1,98 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CostMapRegions",
+      "Effect": "Allow",
+      "Action": [
+        "account:ListRegions", "ec2:DescribeRegions"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CostMapAccountOwner",
+      "Effect": "Allow",
+      "Action": [
+        "organizations:DescribeOrganization"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CostMapComputeAndNetwork",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeAddresses", "ec2:DescribeImages", "ec2:DescribeInstances", "ec2:DescribeNatGateways",
+        "ec2:DescribeNetworkInterfaces", "ec2:DescribeReservedInstances", "ec2:DescribeSnapshots",
+        "ec2:DescribeTransitGatewayAttachments", "ec2:DescribeTransitGateways", "ec2:DescribeVolumes",
+        "ec2:DescribeVpcEndpoints", "ec2:DescribeVpnConnections", "elasticloadbalancing:DescribeLoadBalancers",
+        "elasticloadbalancing:DescribeTags", "elasticloadbalancing:DescribeTargetGroups",
+        "elasticloadbalancing:DescribeTargetHealth"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CostMapDatabasesAndCaches",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable", "dynamodb:ListTables", "elasticache:DescribeCacheClusters",
+        "elasticache:DescribeReplicationGroups", "elasticache:DescribeServerlessCaches", "es:DescribeDomains",
+        "es:ListDomainNames", "rds:DescribeDBClusterSnapshots", "rds:DescribeDBClusters",
+        "rds:DescribeDBInstances", "rds:DescribeDBSnapshots"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CostMapStorage",
+      "Effect": "Allow",
+      "Action": [
+        "ecr:DescribeRepositories", "elasticfilesystem:DescribeFileSystems", "s3:GetBucketLocation",
+        "s3:ListAllMyBuckets"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CostMapContainersAndServerless",
+      "Effect": "Allow",
+      "Action": [
+        "ecs:DescribeClusters", "ecs:DescribeServices", "ecs:DescribeTasks", "ecs:ListClusters",
+        "ecs:ListServices", "ecs:ListTasks", "eks:DescribeCluster", "eks:DescribeClusterVersions",
+        "eks:DescribeFargateProfile", "eks:DescribeNodegroup", "eks:ListClusters", "eks:ListFargateProfiles",
+        "eks:ListNodegroups", "lambda:ListFunctions"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CostMapEdgeDnsMessagingSecurity",
+      "Effect": "Allow",
+      "Action": [
+        "cloudfront:ListDistributions", "kms:DescribeKey", "kms:ListAliases", "kms:ListKeys",
+        "route53:ListHostedZones", "secretsmanager:ListSecrets", "sns:ListTopics", "sqs:ListQueues"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CostMapMetricsAndLogsMetadata",
+      "Effect": "Allow",
+      "Action": [
+        "cloudwatch:GetMetricStatistics", "cloudwatch:ListMetrics", "logs:DescribeLogGroups"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CostMapCatchAll",
+      "Effect": "Allow",
+      "Action": [
+        "tag:GetResources"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CostMapPublicPriceList",
+      "Effect": "Allow",
+      "Action": [
+        "pricing:GetProducts"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

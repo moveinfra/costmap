@@ -1,0 +1,11 @@
+{
+  "stats": {
+    "current_network_usage": {
+      "accumulated_quota_bytes": 1735166787169,
+      "hourly_quota_increase_bytes": 1636178017,
+      "projected_monthly_quota_bytes": 1779343593628,
+      "total_sent_bytes": 22729750055,
+      "updated": "2026-11-29T20:00:00Z"
+    }
+  }
+}

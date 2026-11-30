@@ -1,0 +1,438 @@
+[
+ {
+  "product": {
+   "productFamily": "Compute",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonECS",
+    "usagetype": "USE1-Fargate-EphemeralStorage-GB-Hours",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Elastic Container Service",
+    "operation": "",
+    "storagetype": "default"
+   },
+   "sku": "7KPDPTDSCT4J3Z64"
+  },
+  "publicationDate": "2026-11-25T15:02:50Z",
+  "serviceCode": "AmazonECS",
+  "terms": {
+   "OnDemand": {
+    "7KPDPTDSCT4J3Z64.JRTCKXETXF": {
+     "priceDimensions": {
+      "7KPDPTDSCT4J3Z64.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Hours",
+       "endRange": "Inf",
+       "description": "AWS Fargate - Ephemeral Storage - US East (N. Virginia)",
+       "appliesTo": [],
+       "rateCode": "7KPDPTDSCT4J3Z64.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0001110000"
+       }
+      }
+     },
+     "sku": "7KPDPTDSCT4J3Z64",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150250"
+ },
+ {
+  "product": {
+   "productFamily": "Compute",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonECS",
+    "tenancy": "Shared",
+    "usagetype": "USE1-Fargate-vCPU-Hours:perCPU",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Elastic Container Service",
+    "cputype": "perCPU",
+    "operation": ""
+   },
+   "sku": "8CESGAFWKAJ98PME"
+  },
+  "publicationDate": "2026-11-25T15:02:50Z",
+  "serviceCode": "AmazonECS",
+  "terms": {
+   "OnDemand": {
+    "8CESGAFWKAJ98PME.JRTCKXETXF": {
+     "priceDimensions": {
+      "8CESGAFWKAJ98PME.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "hours",
+       "endRange": "Inf",
+       "description": "AWS Fargate - vCPU - US East (N.Virginia)",
+       "appliesTo": [],
+       "rateCode": "8CESGAFWKAJ98PME.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0404800000"
+       }
+      }
+     },
+     "sku": "8CESGAFWKAJ98PME",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150250"
+ },
+ {
+  "product": {
+   "productFamily": "Compute",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonECS",
+    "resource": "per vCPU per hour",
+    "cpuArchitecture": "ARM",
+    "tenancy": "Shared",
+    "usagetype": "EUC1-Fargate-ARM-vCPU-Hours:perCPU",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Elastic Container Service",
+    "cputype": "perCPU",
+    "operation": ""
+   },
+   "sku": "9DKFRNBC4PAQNE7S"
+  },
+  "publicationDate": "2026-11-25T15:02:50Z",
+  "serviceCode": "AmazonECS",
+  "terms": {
+   "OnDemand": {
+    "9DKFRNBC4PAQNE7S.JRTCKXETXF": {
+     "priceDimensions": {
+      "9DKFRNBC4PAQNE7S.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "hours",
+       "endRange": "Inf",
+       "description": "AWS Fargate - ARM - vCPU - EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "9DKFRNBC4PAQNE7S.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0372500000"
+       }
+      }
+     },
+     "sku": "9DKFRNBC4PAQNE7S",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150250"
+ },
+ {
+  "product": {
+   "productFamily": "Compute",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonECS",
+    "tenancy": "Shared",
+    "usagetype": "EUC1-Fargate-vCPU-Hours:perCPU",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Elastic Container Service",
+    "cputype": "perCPU",
+    "operation": ""
+   },
+   "sku": "CVZB3RCF48N5AH4A"
+  },
+  "publicationDate": "2026-11-25T15:02:50Z",
+  "serviceCode": "AmazonECS",
+  "terms": {
+   "OnDemand": {
+    "CVZB3RCF48N5AH4A.JRTCKXETXF": {
+     "priceDimensions": {
+      "CVZB3RCF48N5AH4A.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "hours",
+       "endRange": "Inf",
+       "description": "AWS Fargate - vCPU - EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "CVZB3RCF48N5AH4A.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0465600000"
+       }
+      }
+     },
+     "sku": "CVZB3RCF48N5AH4A",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150250"
+ },
+ {
+  "product": {
+   "productFamily": "Compute",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonECS",
+    "resource": "per GB per hour",
+    "cpuArchitecture": "ARM",
+    "tenancy": "Shared",
+    "usagetype": "EUC1-Fargate-ARM-GB-Hours",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Elastic Container Service",
+    "memorytype": "perGB",
+    "operation": ""
+   },
+   "sku": "N789HAYSJQFYU9GM"
+  },
+  "publicationDate": "2026-11-25T15:02:50Z",
+  "serviceCode": "AmazonECS",
+  "terms": {
+   "OnDemand": {
+    "N789HAYSJQFYU9GM.JRTCKXETXF": {
+     "priceDimensions": {
+      "N789HAYSJQFYU9GM.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "hours",
+       "endRange": "Inf",
+       "description": "AWS Fargate - ARM - Memory - EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "N789HAYSJQFYU9GM.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0040900000"
+       }
+      }
+     },
+     "sku": "N789HAYSJQFYU9GM",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150250"
+ },
+ {
+  "product": {
+   "productFamily": "Compute",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonECS",
+    "tenancy": "Shared",
+    "usagetype": "USE1-Fargate-GB-Hours",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Elastic Container Service",
+    "memorytype": "perGB",
+    "operation": ""
+   },
+   "sku": "PBZNQUSEXZUC34C9"
+  },
+  "publicationDate": "2026-11-25T15:02:50Z",
+  "serviceCode": "AmazonECS",
+  "terms": {
+   "OnDemand": {
+    "PBZNQUSEXZUC34C9.JRTCKXETXF": {
+     "priceDimensions": {
+      "PBZNQUSEXZUC34C9.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "hours",
+       "endRange": "Inf",
+       "description": "AWS Fargate - Memory  - US East (N.Virginia)",
+       "appliesTo": [],
+       "rateCode": "PBZNQUSEXZUC34C9.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0044450000"
+       }
+      }
+     },
+     "sku": "PBZNQUSEXZUC34C9",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150250"
+ },
+ {
+  "product": {
+   "productFamily": "Compute",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonECS",
+    "usagetype": "EUC1-Fargate-EphemeralStorage-GB-Hours",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Elastic Container Service",
+    "operation": "",
+    "storagetype": "default"
+   },
+   "sku": "Q3WGFYP8WG25VEJS"
+  },
+  "publicationDate": "2026-11-25T15:02:50Z",
+  "serviceCode": "AmazonECS",
+  "terms": {
+   "OnDemand": {
+    "Q3WGFYP8WG25VEJS.JRTCKXETXF": {
+     "priceDimensions": {
+      "Q3WGFYP8WG25VEJS.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Hours",
+       "endRange": "Inf",
+       "description": "AWS Fargate - Ephemeral Storage - EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "Q3WGFYP8WG25VEJS.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0001320000"
+       }
+      }
+     },
+     "sku": "Q3WGFYP8WG25VEJS",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150250"
+ },
+ {
+  "product": {
+   "productFamily": "Compute",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonECS",
+    "resource": "per GB per hour",
+    "cpuArchitecture": "ARM",
+    "tenancy": "Shared",
+    "usagetype": "USE1-Fargate-ARM-GB-Hours",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Elastic Container Service",
+    "memorytype": "perGB",
+    "operation": ""
+   },
+   "sku": "UNH9KPQP7W7C66C9"
+  },
+  "publicationDate": "2026-11-25T15:02:50Z",
+  "serviceCode": "AmazonECS",
+  "terms": {
+   "OnDemand": {
+    "UNH9KPQP7W7C66C9.JRTCKXETXF": {
+     "priceDimensions": {
+      "UNH9KPQP7W7C66C9.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "hours",
+       "endRange": "Inf",
+       "description": "AWS Fargate - ARM - Memory - US East (N. Virginia)",
+       "appliesTo": [],
+       "rateCode": "UNH9KPQP7W7C66C9.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0035600000"
+       }
+      }
+     },
+     "sku": "UNH9KPQP7W7C66C9",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150250"
+ },
+ {
+  "product": {
+   "productFamily": "Compute",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonECS",
+    "tenancy": "Shared",
+    "usagetype": "EUC1-Fargate-GB-Hours",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon Elastic Container Service",
+    "memorytype": "perGB",
+    "operation": ""
+   },
+   "sku": "X7HM34A7GZK89N7Y"
+  },
+  "publicationDate": "2026-11-25T15:02:50Z",
+  "serviceCode": "AmazonECS",
+  "terms": {
+   "OnDemand": {
+    "X7HM34A7GZK89N7Y.JRTCKXETXF": {
+     "priceDimensions": {
+      "X7HM34A7GZK89N7Y.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "hours",
+       "endRange": "Inf",
+       "description": "AWS Fargate - Memory - EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "X7HM34A7GZK89N7Y.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0051100000"
+       }
+      }
+     },
+     "sku": "X7HM34A7GZK89N7Y",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150250"
+ },
+ {
+  "product": {
+   "productFamily": "Compute",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonECS",
+    "resource": "per vCPU per hour",
+    "cpuArchitecture": "ARM",
+    "tenancy": "Shared",
+    "usagetype": "USE1-Fargate-ARM-vCPU-Hours:perCPU",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon Elastic Container Service",
+    "cputype": "perCPU",
+    "operation": ""
+   },
+   "sku": "XSZATS4VYMDC9CYN"
+  },
+  "publicationDate": "2026-11-25T15:02:50Z",
+  "serviceCode": "AmazonECS",
+  "terms": {
+   "OnDemand": {
+    "XSZATS4VYMDC9CYN.JRTCKXETXF": {
+     "priceDimensions": {
+      "XSZATS4VYMDC9CYN.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "hours",
+       "endRange": "Inf",
+       "description": "AWS Fargate - ARM - vCPU - US East (N. Virginia)",
+       "appliesTo": [],
+       "rateCode": "XSZATS4VYMDC9CYN.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0323800000"
+       }
+      }
+     },
+     "sku": "XSZATS4VYMDC9CYN",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150250"
+ }
+]

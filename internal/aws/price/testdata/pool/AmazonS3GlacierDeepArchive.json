@@ -1,0 +1,86 @@
+[
+ {
+  "product": {
+   "attributes": {
+    "volumeType": "Glacier Deep Archive",
+    "storageClass": "Archive",
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonS3GlacierDeepArchive",
+    "usagetype": "TimedStorage-GDA-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "Amazon S3 Glacier Deep Archive",
+    "operation": ""
+   },
+   "sku": "SKAKWE8C8SPXCVHA"
+  },
+  "publicationDate": "2026-11-20T17:41:33Z",
+  "serviceCode": "AmazonS3GlacierDeepArchive",
+  "terms": {
+   "OnDemand": {
+    "SKAKWE8C8SPXCVHA.JRTCKXETXF": {
+     "priceDimensions": {
+      "SKAKWE8C8SPXCVHA.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "$0.00099 per GB-Month for storage used in Glacier Deep Archive in US East (N. Virginia)",
+       "appliesTo": [],
+       "rateCode": "SKAKWE8C8SPXCVHA.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0009900000"
+       }
+      }
+     },
+     "sku": "SKAKWE8C8SPXCVHA",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261120174133"
+ },
+ {
+  "product": {
+   "attributes": {
+    "volumeType": "Glacier Deep Archive",
+    "storageClass": "Archive",
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonS3GlacierDeepArchive",
+    "usagetype": "EUC1-TimedStorage-GDA-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "Amazon S3 Glacier Deep Archive",
+    "operation": ""
+   },
+   "sku": "T67U64QFKSB2WKQH"
+  },
+  "publicationDate": "2026-11-20T17:41:33Z",
+  "serviceCode": "AmazonS3GlacierDeepArchive",
+  "terms": {
+   "OnDemand": {
+    "T67U64QFKSB2WKQH.JRTCKXETXF": {
+     "priceDimensions": {
+      "T67U64QFKSB2WKQH.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "$0.0018 per GB-Month for storage used in Glacier Deep Archive in EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "T67U64QFKSB2WKQH.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0018000000"
+       }
+      }
+     },
+     "sku": "T67U64QFKSB2WKQH",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261120174133"
+ }
+]

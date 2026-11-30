@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0-dev",
+ "edition": "official",
+ "plan": {
+  "name": "pro",
+  "max_accounts": 2,
+  "ai": false,
+  "customer": "Example GmbH"
+ },
+ "accounts": [
+  {
+   "id": "aws-1a2b3c",
+   "name": "prod-aws",
+   "provider": "aws",
+   "aws_profile": "prod-readonly",
+   "cloud_id": "123456789012",
+   "last_scan": "2026-11-29T21:27:02Z",
+   "resources": 23,
+   "gaps": 3,
+   "scanning": false
+  },
+  {
+   "id": "upcloud-9f8e7d",
+   "name": "upcloud-main",
+   "provider": "upcloud",
+   "aws_profile": "",
+   "cloud_id": "acme_main",
+   "last_scan": "2026-11-29T21:26:19Z",
+   "resources": 8,
+   "gaps": 0,
+   "scanning": false
+  }
+ ],
+ "settings": {
+  "currency": "USD",
+  "metrics": "all"
+ },
+ "currency": "USD",
+ "aws_profiles": [
+  "default",
+  "prod-readonly",
+  "staging",
+  "sandbox"
+ ],
+ "secret_backend": "macOS Keychain",
+ "advisor": {
+  "available": false,
+  "backend": "",
+  "reason": "No Claude API key is configured."
+ },
+ "demo": false,
+ "demo_provider": true
+}

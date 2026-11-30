@@ -1,0 +1,90 @@
+{
+  "network": {
+    "name": "example-name-3",
+    "type": "private",
+    "uuid": "03aaaaaa-bbbb-4ccc-8ddd-000000000015",
+    "zone": "uk-lon1",
+    "ip_networks": {
+      "ip_network": [
+        {
+          "address": "192.0.2.160/27",
+          "dhcp": "yes",
+          "dhcp_default_route": "no",
+          "dhcp_dns": [
+            "192.0.2.18",
+            "192.0.2.19"
+          ],
+          "dhcp_routes_configuration": {
+            "effective_routes_auto_population": {
+              "enabled": "yes"
+            }
+          },
+          "dhcp_effective_routes": [
+            {
+              "auto_populated": "yes",
+              "route": "192.0.2.0/27",
+              "nexthop": "192.0.2.20"
+            },
+            {
+              "auto_populated": "yes",
+              "route": "192.0.2.0/27",
+              "nexthop": "192.0.2.21"
+            },
+            {
+              "auto_populated": "yes",
+              "route": "192.0.2.192/27",
+              "nexthop": "192.0.2.21"
+            }
+          ],
+          "family": "IPv4",
+          "gateway": "192.0.2.21"
+        }
+      ]
+    },
+    "effective_routes": [
+      {
+        "source": "static-route",
+        "route": "192.0.2.0/27",
+        "nexthop": "192.0.2.20",
+        "type": "user"
+      },
+      {
+        "source": "router-connected-network",
+        "route": "192.0.2.0/27",
+        "source_resource_id": "03aaaaaa-bbbb-4ccc-8ddd-000000000015"
+      },
+      {
+        "source": "network-peering",
+        "route": "192.0.2.192/27",
+        "source_resource_id": "03aaaaaa-bbbb-4ccc-8ddd-000000000016"
+      }
+    ],
+    "labels": [],
+    "servers": {
+      "server": [
+        {
+          "uuid": "00aaaaaa-bbbb-4ccc-8ddd-000000000017",
+          "title": "Example title 6"
+        },
+        {
+          "uuid": "00aaaaaa-bbbb-4ccc-8ddd-000000000018",
+          "title": "Example title 7"
+        }
+      ]
+    },
+    "peerings": {
+      "peering": [
+        {
+          "uuid": "0faaaaaa-bbbb-4ccc-8ddd-000000000019",
+          "name": "my-peering-1",
+          "state": "active"
+        },
+        {
+          "uuid": "0faaaaaa-bbbb-4ccc-8ddd-00000000001a",
+          "name": "my-peering-2",
+          "state": "active"
+        }
+      ]
+    }
+  }
+}

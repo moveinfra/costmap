@@ -1,0 +1,17 @@
+{
+  "accounts": {
+    "account": [
+      {
+        "labels": [],
+        "roles": {
+          "role": [
+            "billing",
+            "technical"
+          ]
+        },
+        "type": "main",
+        "username": "exampleuser1"
+      }
+    ]
+  }
+}

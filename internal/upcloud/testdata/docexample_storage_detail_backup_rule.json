@@ -1,0 +1,20 @@
+{
+  "storage": {
+    "encrypted": "yes",
+    "size": "10",
+    "tier": "maxiops",
+    "title": "Example title 5",
+    "zone": "fi-hel1",
+    "labels": [
+      {
+        "key": "example-key-1",
+        "value": "example-value-17"
+      }
+    ],
+    "backup_rule": {
+      "interval": "daily",
+      "time": "0430",
+      "retention": "365"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+# Build outputs
+/bin/
+/dist/
+*.test
+*.out
+*.prof
+coverage.*
+
+# Screenshots of "make screens"
+/web/devserver/screens/
+
+# Local files that must never be committed
+.env
+.env.*
+.DS_Store

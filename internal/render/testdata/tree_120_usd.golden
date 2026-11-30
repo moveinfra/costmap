@@ -1,0 +1,63 @@
+CostMap  2026-11-29 20:01 UTC  USD per month at list prices
+Estimated run rate: at least ≈$1,322.56 per month + 1 not priced + up to $25.00
+Hours per month: AWS 730; UpCloud 672 for server plans, 720 otherwise
+Prices as of 2026-11-20 (oldest price data used).
+1 EUR = 1.0850 USD, ECB reference rate of 2026-11-27
+Billed so far in November 2026 for up-main only: ≈$48.50 (reported by the provider; no billed amount is read for the
+other account; not part of the estimate)
+
+NAME                               TYPE            ZONE            ADDRESS          STATE       PER MONTH  BASIS   SHARE
+prod-aws  AWS 123456789012  + 1 not priced  + up to $25.00                          at least    $1,269.06  mixed   96.0%
+├─ Compute                                                                                         $33.29  list     2.5%
+│  └─ EC2 instances (1)                                                                            $33.29  list     2.5%
+│     └─ production-1 [idle]       t3.medium       eu-central-1a   203.0.113.10     running        $33.29  list     2.5%
+│        ├─ vol-…a1f3              gp3 100 GiB     eu-central-1a                    in-use       ($14.52)  → Storage
+│        └─ eipalloc-…0001                         eu-central-1    203.0.113.10     associated    ($3.65)  → Network
+├─ Storage  + up to $25.00                                                                         $62.12  list     4.7%
+│  ├─ EBS volumes (2)                                                                              $62.12  list     4.7%
+│  │  ├─ vol-…77b0 [unattached] [old]  gp3 500 GiB  eu-central-1a                   available      $47.60  list     3.6%
+│  │  └─ vol-…a1f3                 gp3 100 GiB     eu-central-1a                    in-use         $14.52  list     1.1%
+│  │     ├─ Storage                100 GB-month                                                     $9.52  list     0.7%
+│  │     └─ Extra IOPS             1,000 IOPS-month                                                 $5.00  list     0.4%
+│  └─ EBS snapshots (1)                                                                      up to $25.00
+│     └─ snap-…d001                500 GiB         eu-central-1                   completed  up to $25.00
+├─ Network                                                                                      $1,173.65  mixed   88.7%
+│  ├─ Traffic (1)                                                                               $1,170.00  usage   88.5%
+│  │  └─ internet out  13,000 GB, last 30 days     eu-central-1                                 $1,170.00  usage   88.5%
+│  └─ Public IPv4 addresses (1)                                                                     $3.65  list     0.3%
+│     └─ eipalloc-…0001                            eu-central-1    203.0.113.10     associated      $3.65  list     0.3%
+├─ Not priced (1)                                                                              not priced
+│  └─ demo-ep (SageMaker endpoints): Usage-based; CostMap does not price it yet.                        —
+└─ Not scanned (2)
+   ├─ ap-south-1 / ec2: access denied, ec2:DescribeInstances
+   └─ eu-north-1 / lambda: skipped, region not selected
+
+up-main  UpCloud example-user                                                                     ≈$53.50  list     4.0%
+├─ Compute                                                                                        ≈$26.03  list     2.0%
+│  └─ Servers (1)                                                                                 ≈$26.03  list     2.0%
+│     └─ web-1                     2xCPU-4GB       de-fra1         198.51.100.20    started       ≈$26.03  list     2.0%
+│        ├─ data                   maxiops 100 GB  de-fra1                          online      (≈$24.22)  → Storage
+│        ├─ 198.51.100.20          IPv4            de-fra1         198.51.100.20    attached     (≈$3.26)  → Network
+│        └─ web-1-disk             maxiops 80 GB   de-fra1                          online        ($0.00)  → Storage
+├─ Storage                                                                                        ≈$24.22  list     1.8%
+│  └─ Storage devices (2)                                                                         ≈$24.22  list     1.8%
+│     ├─ data                      maxiops 100 GB  de-fra1                          online        ≈$24.22  list     1.8%
+│     └─ web-1-disk                maxiops 80 GB   de-fra1                          online          $0.00  incl.    0.0%
+├─ Network                                                                                         ≈$3.26  list     0.2%
+│  └─ IP addresses (1)                                                                             ≈$3.26  list     0.2%
+│     └─ 198.51.100.20             IPv4            de-fra1         198.51.100.20    attached       ≈$3.26  list     0.2%
+└─ Billed this month, no longer present (1)  billed ≈$3.47
+   └─ old-worker  00dddddd  de-fra1  billed ≈$3.47
+
+Total  + 1 not priced  + up to $25.00                                               at least   ≈$1,322.56  mixed
+List prices for what runs now, plus measured usage of the last 30 days. Before discounts, credits and taxes. Not an
+invoice.
+Not in the total: 1 not priced, 2 not scanned.
+3 findings. Possible saving: up to $47.60 per month (one finding per resource; savings that are only an upper bound are
+not included).
+1 resource without charge not shown (--show-free lists them).
+prod-aws: Reserved Instances exist: list prices overstate compute.
+No estimate covers data transfer (for EC2 instances, outbound traffic is shown only as an "up to" upper bound outside
+the total), request, I/O and other usage-based charges unless a line shows measured usage, taxes, support plans,
+credits, private discounts, Savings Plans, Reserved Instances, free tier or Marketplace charges. The detail of a
+resource lists the lines its estimate is made of.

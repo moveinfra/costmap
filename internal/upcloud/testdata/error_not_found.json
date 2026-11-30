@@ -1,0 +1,6 @@
+{
+  "error": {
+    "error_code": "NOT_FOUND",
+    "error_message": "The resource you requested does not exist."
+  }
+}

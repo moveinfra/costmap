@@ -1,0 +1,1347 @@
+{
+ "currency": "",
+ "totals": {
+  "monthly": {
+   "micro": 0,
+   "currency": ""
+  },
+  "billed_period": "2026-11",
+  "not_priced": 3,
+  "gaps": 3,
+  "findings": 5,
+  "by_currency": [
+   {
+    "currency": "USD",
+    "monthly": {
+     "micro": 1075707324,
+     "currency": "USD"
+    },
+    "up_to": {
+     "micro": 1197000000,
+     "currency": "USD"
+    },
+    "saving": {
+     "micro": 538200000,
+     "currency": "USD"
+    }
+   },
+   {
+    "currency": "EUR",
+    "monthly": {
+     "micro": 256845600,
+     "currency": "EUR"
+    },
+    "billed": {
+     "micro": 143120000,
+     "currency": "EUR"
+    }
+   }
+  ],
+  "resources": 31,
+  "at_least": true
+ },
+ "accounts": [
+  {
+   "id": "a:aws-1a2b3c",
+   "kind": "account",
+   "label": "prod-aws",
+   "sub": "AWS 123456789012",
+   "share": 0,
+   "at_least": true,
+   "monthly": {
+    "micro": 1075707324,
+    "currency": "USD"
+   },
+   "up_to": {
+    "micro": 1197000000,
+    "currency": "USD"
+   },
+   "not_priced": 2,
+   "count": 23,
+   "basis": "mixed",
+   "children": [
+    {
+     "id": "a:aws-1a2b3c/c:compute",
+     "kind": "category",
+     "label": "Compute",
+     "share": 0,
+     "children": [
+      {
+       "id": "a:aws-1a2b3c/c:compute/k:aws.ec2.instance",
+       "kind": "kind",
+       "label": "EC2 instances",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60002",
+         "kind": "resource",
+         "label": "batch-worker-<b>02</b>",
+         "share": 0,
+         "sub": "i-…0002",
+         "type": "m6i.2xlarge",
+         "zone": "eu-central-1b",
+         "addr": "10.0.2.21",
+         "state": "running",
+         "badges": [
+          "idle"
+         ],
+         "resource": "arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60002",
+         "basis": "list",
+         "monthly": {
+          "micro": 335800000,
+          "currency": "USD"
+         }
+        },
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60001",
+         "kind": "resource",
+         "label": "production-1",
+         "share": 0,
+         "sub": "i-…0001",
+         "type": "t3.medium",
+         "zone": "eu-central-1a",
+         "addr": "203.0.113.10",
+         "state": "running",
+         "resource": "arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60001",
+         "basis": "list",
+         "monthly": {
+          "micro": 33288000,
+          "currency": "USD"
+         },
+         "children": [
+          {
+           "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60001/ref:arn:aws:ec2:eu-central-1:123456789012:volume/vol-0aaa00000000a1f3",
+           "kind": "ref",
+           "label": "vol-…a1f3",
+           "share": 0,
+           "type": "gp3 100 GiB",
+           "zone": "eu-central-1a",
+           "state": "in-use",
+           "resource": "arn:aws:ec2:eu-central-1:123456789012:volume/vol-0aaa00000000a1f3",
+           "basis": "list",
+           "ref_to": "→ Storage",
+           "monthly": {
+            "micro": 9520000,
+            "currency": "USD"
+           }
+          },
+          {
+           "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60001/ref:arn:aws:ec2:eu-central-1:123456789012:elastic-ip/eipalloc-0eee000000001111",
+           "kind": "ref",
+           "label": "eipalloc-…1111",
+           "share": 0,
+           "type": "Elastic IP",
+           "zone": "eu-central-1",
+           "addr": "203.0.113.10",
+           "state": "in-use",
+           "resource": "arn:aws:ec2:eu-central-1:123456789012:elastic-ip/eipalloc-0eee000000001111",
+           "basis": "list",
+           "ref_to": "→ Network",
+           "monthly": {
+            "micro": 3650000,
+            "currency": "USD"
+           }
+          }
+         ]
+        },
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-west-1:123456789012:instance/i-0a1b2c3d4e5f60003",
+         "kind": "resource",
+         "label": "staging-api",
+         "share": 0,
+         "sub": "i-…0003",
+         "type": "t3.large",
+         "zone": "eu-west-1a",
+         "state": "stopped",
+         "badges": [
+          "stopped"
+         ],
+         "resource": "arn:aws:ec2:eu-west-1:123456789012:instance/i-0a1b2c3d4e5f60003",
+         "basis": "free",
+         "monthly": {
+          "micro": 0,
+          "currency": "USD"
+         },
+         "children": [
+          {
+           "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-west-1:123456789012:instance/i-0a1b2c3d4e5f60003/ref:arn:aws:ec2:eu-west-1:123456789012:volume/vol-0ccc000000004c21",
+           "kind": "ref",
+           "label": "vol-…4c21",
+           "share": 0,
+           "type": "gp3 100 GiB",
+           "zone": "eu-west-1a",
+           "state": "in-use",
+           "resource": "arn:aws:ec2:eu-west-1:123456789012:volume/vol-0ccc000000004c21",
+           "basis": "list",
+           "ref_to": "→ Storage",
+           "monthly": {
+            "micro": 8800000,
+            "currency": "USD"
+           }
+          }
+         ]
+        }
+       ],
+       "monthly": {
+        "micro": 369088000,
+        "currency": "USD"
+       },
+       "count": 3,
+       "basis": "list"
+      },
+      {
+       "id": "a:aws-1a2b3c/c:compute/k:aws.lambda.function",
+       "kind": "kind",
+       "label": "Lambda functions",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:lambda:eu-central-1:123456789012:function:thumbnailer",
+         "kind": "resource",
+         "label": "thumbnailer",
+         "share": 0,
+         "type": "arm64 512 MB",
+         "zone": "eu-central-1",
+         "state": "Active",
+         "resource": "arn:aws:lambda:eu-central-1:123456789012:function:thumbnailer",
+         "basis": "usage",
+         "monthly": {
+          "micro": 4613354,
+          "currency": "USD"
+         },
+         "children": [
+          {
+           "id": "a:aws-1a2b3c/r:arn:aws:lambda:eu-central-1:123456789012:function:thumbnailer/l:0",
+           "kind": "line",
+           "label": "Requests",
+           "share": 0,
+           "basis": "usage",
+           "type": "2.4 million requests",
+           "note": "last 30 days",
+           "monthly": {
+            "micro": 480000,
+            "currency": "USD"
+           }
+          },
+          {
+           "id": "a:aws-1a2b3c/r:arn:aws:lambda:eu-central-1:123456789012:function:thumbnailer/l:1",
+           "kind": "line",
+           "label": "Duration",
+           "share": 0,
+           "basis": "usage",
+           "type": "310,000 GB-second",
+           "note": "last 30 days",
+           "monthly": {
+            "micro": 4133354,
+            "currency": "USD"
+           }
+          }
+         ]
+        }
+       ],
+       "monthly": {
+        "micro": 4613354,
+        "currency": "USD"
+       },
+       "count": 1,
+       "basis": "usage"
+      }
+     ],
+     "monthly": {
+      "micro": 373701354,
+      "currency": "USD"
+     },
+     "count": 4,
+     "basis": "mixed"
+    },
+    {
+     "id": "a:aws-1a2b3c/c:storage",
+     "kind": "category",
+     "label": "Storage",
+     "share": 0,
+     "children": [
+      {
+       "id": "a:aws-1a2b3c/c:storage/k:aws.ec2.volume",
+       "kind": "kind",
+       "label": "EBS volumes",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-central-1:123456789012:volume/vol-0bbb0000000077b0",
+         "kind": "resource",
+         "label": "old-data",
+         "share": 0,
+         "sub": "vol-…77b0",
+         "type": "gp3 500 GiB",
+         "zone": "eu-central-1a",
+         "state": "available",
+         "badges": [
+          "unattached"
+         ],
+         "resource": "arn:aws:ec2:eu-central-1:123456789012:volume/vol-0bbb0000000077b0",
+         "basis": "list",
+         "monthly": {
+          "micro": 47600000,
+          "currency": "USD"
+         }
+        },
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-central-1:123456789012:volume/vol-0aaa00000000a1f3",
+         "kind": "resource",
+         "label": "vol-…a1f3",
+         "share": 0,
+         "type": "gp3 100 GiB",
+         "zone": "eu-central-1a",
+         "state": "in-use",
+         "resource": "arn:aws:ec2:eu-central-1:123456789012:volume/vol-0aaa00000000a1f3",
+         "basis": "list",
+         "monthly": {
+          "micro": 9520000,
+          "currency": "USD"
+         }
+        },
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-west-1:123456789012:volume/vol-0ccc000000004c21",
+         "kind": "resource",
+         "label": "vol-…4c21",
+         "share": 0,
+         "type": "gp3 100 GiB",
+         "zone": "eu-west-1a",
+         "state": "in-use",
+         "resource": "arn:aws:ec2:eu-west-1:123456789012:volume/vol-0ccc000000004c21",
+         "basis": "list",
+         "monthly": {
+          "micro": 8800000,
+          "currency": "USD"
+         }
+        }
+       ],
+       "monthly": {
+        "micro": 65920000,
+        "currency": "USD"
+       },
+       "count": 3,
+       "basis": "list"
+      },
+      {
+       "id": "a:aws-1a2b3c/c:storage/k:aws.s3.bucket",
+       "kind": "kind",
+       "label": "S3 buckets",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:s3:::acme-media-assets",
+         "kind": "resource",
+         "label": "acme-media-assets",
+         "share": 0,
+         "type": "Standard",
+         "zone": "eu-central-1",
+         "note": "1,840.5 GB-month, average of the last 30 days",
+         "resource": "arn:aws:s3:::acme-media-assets",
+         "basis": "usage",
+         "monthly": {
+          "micro": 45092250,
+          "currency": "USD"
+         }
+        },
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:s3:::acme-logs-archive",
+         "kind": "resource",
+         "label": "acme-logs-archive",
+         "share": 0,
+         "type": "Standard",
+         "zone": "eu-central-1",
+         "note": "0.12 GB-month, measured over 9 days",
+         "resource": "arn:aws:s3:::acme-logs-archive",
+         "basis": "usage",
+         "monthly": {
+          "micro": 2940,
+          "currency": "USD"
+         }
+        }
+       ],
+       "monthly": {
+        "micro": 45095190,
+        "currency": "USD"
+       },
+       "count": 2,
+       "basis": "usage"
+      },
+      {
+       "id": "a:aws-1a2b3c/c:storage/k:aws.ec2.snapshot",
+       "kind": "kind",
+       "label": "EBS snapshots",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-central-1:123456789012:snapshot/snap-0ddd00000000e901",
+         "kind": "resource",
+         "label": "weekly-backup",
+         "share": 0,
+         "sub": "snap-…e901",
+         "type": "standard 500 GiB",
+         "zone": "eu-central-1",
+         "state": "completed",
+         "resource": "arn:aws:ec2:eu-central-1:123456789012:snapshot/snap-0ddd00000000e901",
+         "up_to": {
+          "micro": 27000000,
+          "currency": "USD"
+         }
+        }
+       ],
+       "up_to": {
+        "micro": 27000000,
+        "currency": "USD"
+       },
+       "count": 1
+      }
+     ],
+     "monthly": {
+      "micro": 111015190,
+      "currency": "USD"
+     },
+     "up_to": {
+      "micro": 27000000,
+      "currency": "USD"
+     },
+     "count": 6,
+     "basis": "mixed"
+    },
+    {
+     "id": "a:aws-1a2b3c/c:network",
+     "kind": "category",
+     "label": "Network",
+     "share": 0,
+     "children": [
+      {
+       "id": "a:aws-1a2b3c/c:network/k:aws.ec2.natgateway",
+       "kind": "kind",
+       "label": "NAT gateways",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-central-1:123456789012:natgateway/nat-0fff000000003333",
+         "kind": "resource",
+         "label": "main-nat",
+         "share": 0,
+         "sub": "nat-…3333",
+         "type": "public",
+         "zone": "eu-central-1a",
+         "addr": "203.0.113.40",
+         "state": "available",
+         "note": "2,140 GB, last 30 days",
+         "resource": "arn:aws:ec2:eu-central-1:123456789012:natgateway/nat-0fff000000003333",
+         "basis": "mixed",
+         "monthly": {
+          "micro": 149240000,
+          "currency": "USD"
+         },
+         "children": [
+          {
+           "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-central-1:123456789012:natgateway/nat-0fff000000003333/l:0",
+           "kind": "line",
+           "label": "NAT gateway hours",
+           "share": 0,
+           "basis": "list",
+           "type": "1 gateway",
+           "monthly": {
+            "micro": 37960000,
+            "currency": "USD"
+           }
+          },
+          {
+           "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-central-1:123456789012:natgateway/nat-0fff000000003333/l:1",
+           "kind": "line",
+           "label": "Data processed",
+           "share": 0,
+           "basis": "usage",
+           "type": "2,140 GB",
+           "note": "last 30 days",
+           "monthly": {
+            "micro": 111280000,
+            "currency": "USD"
+           }
+          }
+         ]
+        }
+       ],
+       "monthly": {
+        "micro": 149240000,
+        "currency": "USD"
+       },
+       "count": 1,
+       "basis": "mixed"
+      },
+      {
+       "id": "a:aws-1a2b3c/c:network/k:aws.elb.loadbalancer",
+       "kind": "kind",
+       "label": "Load balancers",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:elasticloadbalancing:eu-central-1:123456789012:loadbalancer/app/web/50dc6c495c0c9188",
+         "kind": "resource",
+         "label": "web",
+         "share": 0,
+         "type": "application",
+         "zone": "eu-central-1",
+         "addr": "web-0000000000.eu-central-1.elb.example.com",
+         "state": "active",
+         "resource": "arn:aws:elasticloadbalancing:eu-central-1:123456789012:loadbalancer/app/web/50dc6c495c0c9188",
+         "basis": "list",
+         "monthly": {
+          "micro": 19710000,
+          "currency": "USD"
+         },
+         "children": [
+          {
+           "id": "a:aws-1a2b3c/r:arn:aws:elasticloadbalancing:eu-central-1:123456789012:loadbalancer/app/web/50dc6c495c0c9188/l:0",
+           "kind": "line",
+           "label": "Load balancer hours",
+           "share": 0,
+           "basis": "list",
+           "type": "1 load balancer",
+           "monthly": {
+            "micro": 19710000,
+            "currency": "USD"
+           }
+          },
+          {
+           "id": "a:aws-1a2b3c/r:arn:aws:elasticloadbalancing:eu-central-1:123456789012:loadbalancer/app/web/50dc6c495c0c9188/l:1",
+           "kind": "line",
+           "label": "Capacity units",
+           "share": 0,
+           "basis": "none",
+           "type": "0 LCU-hour"
+          }
+         ]
+        }
+       ],
+       "monthly": {
+        "micro": 19710000,
+        "currency": "USD"
+       },
+       "count": 1,
+       "basis": "list"
+      },
+      {
+       "id": "a:aws-1a2b3c/c:network/k:aws.ec2.ipv4",
+       "kind": "kind",
+       "label": "Public IPv4 addresses",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-central-1:123456789012:elastic-ip/eipalloc-0eee000000001111",
+         "kind": "resource",
+         "label": "eipalloc-…1111",
+         "share": 0,
+         "type": "Elastic IP",
+         "zone": "eu-central-1",
+         "addr": "203.0.113.10",
+         "state": "in-use",
+         "resource": "arn:aws:ec2:eu-central-1:123456789012:elastic-ip/eipalloc-0eee000000001111",
+         "basis": "list",
+         "monthly": {
+          "micro": 3650000,
+          "currency": "USD"
+         }
+        },
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-central-1:123456789012:elastic-ip/eipalloc-0eee000000002222",
+         "kind": "resource",
+         "label": "eipalloc-…2222",
+         "share": 0,
+         "type": "Elastic IP",
+         "zone": "eu-central-1",
+         "addr": "203.0.113.77",
+         "state": "idle",
+         "badges": [
+          "unattached"
+         ],
+         "resource": "arn:aws:ec2:eu-central-1:123456789012:elastic-ip/eipalloc-0eee000000002222",
+         "basis": "list",
+         "monthly": {
+          "micro": 3650000,
+          "currency": "USD"
+         }
+        }
+       ],
+       "monthly": {
+        "micro": 7300000,
+        "currency": "USD"
+       },
+       "count": 2,
+       "basis": "list"
+      },
+      {
+       "id": "a:aws-1a2b3c/c:network/k:aws.ec2.vpc",
+       "kind": "kind",
+       "label": "VPCs",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:ec2:eu-central-1:123456789012:vpc/vpc-0abc000000009999",
+         "kind": "resource",
+         "label": "main",
+         "share": 0,
+         "sub": "vpc-…9999",
+         "zone": "eu-central-1",
+         "state": "available",
+         "resource": "arn:aws:ec2:eu-central-1:123456789012:vpc/vpc-0abc000000009999",
+         "basis": "free",
+         "monthly": {
+          "micro": 0,
+          "currency": "USD"
+         }
+        }
+       ],
+       "monthly": {
+        "micro": 0,
+        "currency": "USD"
+       },
+       "count": 1,
+       "basis": "free"
+      },
+      {
+       "id": "a:aws-1a2b3c/c:network/k:aws.traffic",
+       "kind": "kind",
+       "label": "Traffic",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:aws-1a2b3c/r:aws:traffic:eu-central-1",
+         "kind": "resource",
+         "label": "internet out",
+         "share": 0,
+         "zone": "eu-central-1",
+         "note": "13,000 GB, last 30 days",
+         "resource": "aws:traffic:eu-central-1",
+         "up_to": {
+          "micro": 1170000000,
+          "currency": "USD"
+         }
+        }
+       ],
+       "up_to": {
+        "micro": 1170000000,
+        "currency": "USD"
+       },
+       "count": 1
+      }
+     ],
+     "monthly": {
+      "micro": 176250000,
+      "currency": "USD"
+     },
+     "up_to": {
+      "micro": 1170000000,
+      "currency": "USD"
+     },
+     "count": 6,
+     "basis": "mixed"
+    },
+    {
+     "id": "a:aws-1a2b3c/c:databases",
+     "kind": "category",
+     "label": "Databases",
+     "share": 0,
+     "children": [
+      {
+       "id": "a:aws-1a2b3c/c:databases/k:aws.rds.instance",
+       "kind": "kind",
+       "label": "RDS instances",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:rds:eu-central-1:123456789012:db:orders-db",
+         "kind": "resource",
+         "label": "orders-db",
+         "share": 0,
+         "type": "db.m6g.large",
+         "zone": "eu-central-1a",
+         "addr": "orders-db.example.internal",
+         "state": "available",
+         "badges": [
+          "oversized"
+         ],
+         "resource": "arn:aws:rds:eu-central-1:123456789012:db:orders-db",
+         "basis": "list",
+         "monthly": {
+          "micro": 339500000,
+          "currency": "USD"
+         },
+         "children": [
+          {
+           "id": "a:aws-1a2b3c/r:arn:aws:rds:eu-central-1:123456789012:db:orders-db/l:0",
+           "kind": "line",
+           "label": "Instance hours (Multi-AZ)",
+           "share": 0,
+           "basis": "list",
+           "type": "1 instance",
+           "monthly": {
+            "micro": 284700000,
+            "currency": "USD"
+           }
+          },
+          {
+           "id": "a:aws-1a2b3c/r:arn:aws:rds:eu-central-1:123456789012:db:orders-db/l:1",
+           "kind": "line",
+           "label": "Storage (Multi-AZ)",
+           "share": 0,
+           "basis": "list",
+           "type": "200 GB-month",
+           "monthly": {
+            "micro": 54800000,
+            "currency": "USD"
+           }
+          },
+          {
+           "id": "a:aws-1a2b3c/r:arn:aws:rds:eu-central-1:123456789012:db:orders-db/l:2",
+           "kind": "line",
+           "label": "Backup storage",
+           "share": 0,
+           "basis": "included",
+           "type": "0 GB-month",
+           "monthly": {
+            "micro": 0,
+            "currency": "USD"
+           }
+          }
+         ]
+        }
+       ],
+       "monthly": {
+        "micro": 339500000,
+        "currency": "USD"
+       },
+       "count": 1,
+       "basis": "list"
+      }
+     ],
+     "monthly": {
+      "micro": 339500000,
+      "currency": "USD"
+     },
+     "count": 1,
+     "basis": "list"
+    },
+    {
+     "id": "a:aws-1a2b3c/c:containers",
+     "kind": "category",
+     "label": "Containers",
+     "share": 0,
+     "children": [
+      {
+       "id": "a:aws-1a2b3c/c:containers/k:aws.eks.cluster",
+       "kind": "kind",
+       "label": "EKS clusters",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:eks:eu-central-1:123456789012:cluster/platform",
+         "kind": "resource",
+         "label": "platform",
+         "share": 0,
+         "type": "1.33 standard support",
+         "zone": "eu-central-1",
+         "state": "ACTIVE",
+         "resource": "arn:aws:eks:eu-central-1:123456789012:cluster/platform",
+         "basis": "list",
+         "monthly": {
+          "micro": 73000000,
+          "currency": "USD"
+         }
+        }
+       ],
+       "monthly": {
+        "micro": 73000000,
+        "currency": "USD"
+       },
+       "count": 1,
+       "basis": "list"
+      },
+      {
+       "id": "a:aws-1a2b3c/c:containers/k:aws.ecr.repository",
+       "kind": "kind",
+       "label": "ECR repositories",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:ecr:eu-central-1:123456789012:repository/api",
+         "kind": "resource",
+         "label": "api",
+         "share": 0,
+         "zone": "eu-central-1",
+         "note": "0.03 GB-month, last 30 days",
+         "resource": "arn:aws:ecr:eu-central-1:123456789012:repository/api",
+         "basis": "usage",
+         "monthly": {
+          "micro": 3100,
+          "currency": "USD"
+         }
+        }
+       ],
+       "monthly": {
+        "micro": 3100,
+        "currency": "USD"
+       },
+       "count": 1,
+       "basis": "usage"
+      }
+     ],
+     "monthly": {
+      "micro": 73003100,
+      "currency": "USD"
+     },
+     "count": 2,
+     "basis": "mixed"
+    },
+    {
+     "id": "a:aws-1a2b3c/c:other",
+     "kind": "category",
+     "label": "Other",
+     "share": 0,
+     "children": [
+      {
+       "id": "a:aws-1a2b3c/c:other/k:aws.logs.group",
+       "kind": "kind",
+       "label": "CloudWatch log groups",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:logs:eu-central-1:123456789012:log-group:/aws/lambda/thumbnailer",
+         "kind": "resource",
+         "label": "/aws/lambda/thumbnailer",
+         "share": 0,
+         "type": "never expires",
+         "zone": "eu-central-1",
+         "note": "38.2 GB-month, stored now",
+         "resource": "arn:aws:logs:eu-central-1:123456789012:log-group:/aws/lambda/thumbnailer",
+         "basis": "usage",
+         "monthly": {
+          "micro": 1237680,
+          "currency": "USD"
+         }
+        }
+       ],
+       "monthly": {
+        "micro": 1237680,
+        "currency": "USD"
+       },
+       "count": 1,
+       "basis": "usage"
+      },
+      {
+       "id": "a:aws-1a2b3c/c:other/k:aws.kms.key",
+       "kind": "kind",
+       "label": "KMS keys",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:aws-1a2b3c/r:arn:aws:kms:eu-central-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+         "kind": "resource",
+         "label": "app-secrets",
+         "share": 0,
+         "sub": "1111…5555",
+         "type": "symmetric",
+         "zone": "eu-central-1",
+         "state": "Enabled",
+         "resource": "arn:aws:kms:eu-central-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+         "basis": "list",
+         "monthly": {
+          "micro": 1000000,
+          "currency": "USD"
+         }
+        }
+       ],
+       "monthly": {
+        "micro": 1000000,
+        "currency": "USD"
+       },
+       "count": 1,
+       "basis": "list"
+      }
+     ],
+     "monthly": {
+      "micro": 2237680,
+      "currency": "USD"
+     },
+     "count": 2,
+     "basis": "mixed"
+    },
+    {
+     "id": "a:aws-1a2b3c/notpriced",
+     "kind": "notpriced",
+     "label": "Not priced",
+     "share": 0,
+     "children": [
+      {
+       "id": "a:aws-1a2b3c/np:arn:aws:sagemaker:eu-central-1:123456789012:endpoint/demo-ep",
+       "kind": "resource",
+       "label": "demo-ep",
+       "share": 0,
+       "sub": "SageMaker endpoints",
+       "zone": "eu-central-1",
+       "state": "InService",
+       "resource": "arn:aws:sagemaker:eu-central-1:123456789012:endpoint/demo-ep",
+       "basis": "none",
+       "note": "CostMap does not price this service yet.",
+       "not_priced": 1
+      },
+      {
+       "id": "a:aws-1a2b3c/np:arn:aws:dynamodb:eu-central-1:123456789012:table/sessions",
+       "kind": "resource",
+       "label": "sessions",
+       "share": 0,
+       "sub": "DynamoDB tables",
+       "type": "on-demand",
+       "zone": "eu-central-1",
+       "state": "ACTIVE",
+       "resource": "arn:aws:dynamodb:eu-central-1:123456789012:table/sessions",
+       "basis": "none",
+       "note": "Usage-based; CostMap does not price it yet.",
+       "not_priced": 1
+      }
+     ],
+     "not_priced": 2,
+     "count": 2,
+     "basis": "none"
+    },
+    {
+     "id": "a:aws-1a2b3c/notscanned",
+     "kind": "notscanned",
+     "label": "Not scanned",
+     "share": 0,
+     "children": [
+      {
+       "id": "a:aws-1a2b3c/notscanned/gap:0",
+       "kind": "notscanned",
+       "label": "ap-south-1 / ec2",
+       "state": "denied",
+       "note": "The credentials may not call ec2:DescribeInstances.",
+       "share": 0
+      },
+      {
+       "id": "a:aws-1a2b3c/notscanned/gap:1",
+       "kind": "notscanned",
+       "label": "eu-central-1 / rds snapshots",
+       "state": "error",
+       "note": "Timed out in RDS DescribeDBSnapshots; the resources here are not listed.",
+       "share": 0
+      },
+      {
+       "id": "a:aws-1a2b3c/notscanned/gap:2",
+       "kind": "notscanned",
+       "label": "me-south-1 / region",
+       "state": "skipped",
+       "note": "The region is configured for scanning but is not enabled for this account.",
+       "share": 0
+      }
+     ],
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "a:upcloud-9f8e7d",
+   "kind": "account",
+   "label": "upcloud-main",
+   "sub": "UpCloud acme_main",
+   "share": 0,
+   "monthly": {
+    "micro": 256845600,
+    "currency": "EUR"
+   },
+   "billed": {
+    "micro": 143120000,
+    "currency": "EUR"
+   },
+   "not_priced": 1,
+   "count": 8,
+   "basis": "list",
+   "children": [
+    {
+     "id": "a:upcloud-9f8e7d/c:compute",
+     "kind": "category",
+     "label": "Compute",
+     "share": 0,
+     "children": [
+      {
+       "id": "a:upcloud-9f8e7d/c:compute/k:upcloud.server",
+       "kind": "kind",
+       "label": "Servers",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:upcloud-9f8e7d/r:00bb1111-2222-4333-8444-555566668888",
+         "kind": "resource",
+         "label": "db-fi-1",
+         "share": 0,
+         "sub": "00bb1111",
+         "type": "4xCPU-8GB",
+         "zone": "fi-hel1",
+         "addr": "198.51.100.22",
+         "state": "started",
+         "resource": "00bb1111-2222-4333-8444-555566668888",
+         "basis": "list",
+         "monthly": {
+          "micro": 52012800,
+          "currency": "EUR"
+         },
+         "billed": {
+          "micro": 49850000,
+          "currency": "EUR"
+         },
+         "children": [
+          {
+           "id": "a:upcloud-9f8e7d/r:00bb1111-2222-4333-8444-555566668888/ref:01aa1111-2222-4333-8444-555566660002",
+           "kind": "ref",
+           "label": "db-data",
+           "share": 0,
+           "sub": "01aa1112",
+           "type": "maxiops 250 GB",
+           "zone": "fi-hel1",
+           "state": "online",
+           "resource": "01aa1111-2222-4333-8444-555566660002",
+           "basis": "list",
+           "ref_to": "→ Storage",
+           "monthly": {
+            "micro": 55800000,
+            "currency": "EUR"
+           }
+          }
+         ]
+        },
+        {
+         "id": "a:upcloud-9f8e7d/r:00aa1111-2222-4333-8444-555566667777",
+         "kind": "resource",
+         "label": "web-fi-1",
+         "share": 0,
+         "sub": "00aa1111",
+         "type": "2xCPU-4GB",
+         "zone": "fi-hel1",
+         "addr": "198.51.100.21",
+         "state": "started",
+         "resource": "00aa1111-2222-4333-8444-555566667777",
+         "basis": "list",
+         "monthly": {
+          "micro": 26006400,
+          "currency": "EUR"
+         },
+         "billed": {
+          "micro": 24920000,
+          "currency": "EUR"
+         },
+         "children": [
+          {
+           "id": "a:upcloud-9f8e7d/r:00aa1111-2222-4333-8444-555566667777/ref:ip/198.51.100.21",
+           "kind": "ref",
+           "label": "198.51.100.21",
+           "share": 0,
+           "type": "IPv4 public",
+           "zone": "fi-hel1",
+           "addr": "198.51.100.21",
+           "resource": "ip/198.51.100.21",
+           "basis": "list",
+           "ref_to": "→ Network",
+           "monthly": {
+            "micro": 3002400,
+            "currency": "EUR"
+           }
+          },
+          {
+           "id": "a:upcloud-9f8e7d/r:00aa1111-2222-4333-8444-555566667777/ref:01aa1111-2222-4333-8444-555566660001",
+           "kind": "ref",
+           "label": "web-fi-1 disk",
+           "share": 0,
+           "sub": "01aa1111",
+           "type": "maxiops 80 GB",
+           "zone": "fi-hel1",
+           "state": "online",
+           "resource": "01aa1111-2222-4333-8444-555566660001",
+           "basis": "included",
+           "ref_to": "→ Storage",
+           "monthly": {
+            "micro": 0,
+            "currency": "EUR"
+           }
+          }
+         ]
+        }
+       ],
+       "monthly": {
+        "micro": 78019200,
+        "currency": "EUR"
+       },
+       "billed": {
+        "micro": 74770000,
+        "currency": "EUR"
+       },
+       "count": 2,
+       "basis": "list"
+      }
+     ],
+     "monthly": {
+      "micro": 78019200,
+      "currency": "EUR"
+     },
+     "billed": {
+      "micro": 74770000,
+      "currency": "EUR"
+     },
+     "count": 2,
+     "basis": "list"
+    },
+    {
+     "id": "a:upcloud-9f8e7d/c:storage",
+     "kind": "category",
+     "label": "Storage",
+     "share": 0,
+     "children": [
+      {
+       "id": "a:upcloud-9f8e7d/c:storage/k:upcloud.storage",
+       "kind": "kind",
+       "label": "Storage devices",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:upcloud-9f8e7d/r:01aa1111-2222-4333-8444-555566660002",
+         "kind": "resource",
+         "label": "db-data",
+         "share": 0,
+         "sub": "01aa1112",
+         "type": "maxiops 250 GB",
+         "zone": "fi-hel1",
+         "state": "online",
+         "resource": "01aa1111-2222-4333-8444-555566660002",
+         "basis": "list",
+         "monthly": {
+          "micro": 55800000,
+          "currency": "EUR"
+         },
+         "billed": {
+          "micro": 49910000,
+          "currency": "EUR"
+         }
+        },
+        {
+         "id": "a:upcloud-9f8e7d/r:01aa1111-2222-4333-8444-555566660001",
+         "kind": "resource",
+         "label": "web-fi-1 disk",
+         "share": 0,
+         "sub": "01aa1111",
+         "type": "maxiops 80 GB",
+         "zone": "fi-hel1",
+         "state": "online",
+         "resource": "01aa1111-2222-4333-8444-555566660001",
+         "basis": "included",
+         "monthly": {
+          "micro": 0,
+          "currency": "EUR"
+         }
+        }
+       ],
+       "monthly": {
+        "micro": 55800000,
+        "currency": "EUR"
+       },
+       "billed": {
+        "micro": 49910000,
+        "currency": "EUR"
+       },
+       "count": 2,
+       "basis": "list"
+      }
+     ],
+     "monthly": {
+      "micro": 55800000,
+      "currency": "EUR"
+     },
+     "billed": {
+      "micro": 49910000,
+      "currency": "EUR"
+     },
+     "count": 2,
+     "basis": "list"
+    },
+    {
+     "id": "a:upcloud-9f8e7d/c:network",
+     "kind": "category",
+     "label": "Network",
+     "share": 0,
+     "children": [
+      {
+       "id": "a:upcloud-9f8e7d/c:network/k:upcloud.ip",
+       "kind": "kind",
+       "label": "IP addresses",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:upcloud-9f8e7d/r:ip/198.51.100.21",
+         "kind": "resource",
+         "label": "198.51.100.21",
+         "share": 0,
+         "type": "IPv4 public",
+         "zone": "fi-hel1",
+         "addr": "198.51.100.21",
+         "resource": "ip/198.51.100.21",
+         "basis": "list",
+         "monthly": {
+          "micro": 3002400,
+          "currency": "EUR"
+         }
+        }
+       ],
+       "monthly": {
+        "micro": 3002400,
+        "currency": "EUR"
+       },
+       "count": 1,
+       "basis": "list"
+      },
+      {
+       "id": "a:upcloud-9f8e7d/c:network/k:upcloud.network",
+       "kind": "kind",
+       "label": "Private networks",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:upcloud-9f8e7d/r:03cc1111-2222-4333-8444-555566660003",
+         "kind": "resource",
+         "label": "backend-net",
+         "share": 0,
+         "sub": "03cc1111",
+         "type": "private",
+         "zone": "fi-hel1",
+         "resource": "03cc1111-2222-4333-8444-555566660003",
+         "basis": "free",
+         "monthly": {
+          "micro": 0,
+          "currency": "EUR"
+         }
+        }
+       ],
+       "monthly": {
+        "micro": 0,
+        "currency": "EUR"
+       },
+       "count": 1,
+       "basis": "free"
+      }
+     ],
+     "monthly": {
+      "micro": 3002400,
+      "currency": "EUR"
+     },
+     "count": 2,
+     "basis": "list"
+    },
+    {
+     "id": "a:upcloud-9f8e7d/c:databases",
+     "kind": "category",
+     "label": "Databases",
+     "share": 0,
+     "children": [
+      {
+       "id": "a:upcloud-9f8e7d/c:databases/k:upcloud.database",
+       "kind": "kind",
+       "label": "Managed Databases",
+       "share": 0,
+       "children": [
+        {
+         "id": "a:upcloud-9f8e7d/r:09dd1111-2222-4333-8444-555566660004",
+         "kind": "resource",
+         "label": "analytics-pg",
+         "share": 0,
+         "sub": "09dd1111",
+         "type": "2x2xCPU-4GB-100GB",
+         "zone": "fi-hel1",
+         "addr": "analytics-pg.db.example.com",
+         "state": "running",
+         "resource": "09dd1111-2222-4333-8444-555566660004",
+         "basis": "list",
+         "monthly": {
+          "micro": 120024000,
+          "currency": "EUR"
+         }
+        }
+       ],
+       "monthly": {
+        "micro": 120024000,
+        "currency": "EUR"
+       },
+       "count": 1,
+       "basis": "list"
+      }
+     ],
+     "monthly": {
+      "micro": 120024000,
+      "currency": "EUR"
+     },
+     "count": 1,
+     "basis": "list"
+    },
+    {
+     "id": "a:upcloud-9f8e7d/notpriced",
+     "kind": "notpriced",
+     "label": "Not priced",
+     "share": 0,
+     "children": [
+      {
+       "id": "a:upcloud-9f8e7d/np:0aee1111-2222-4333-8444-555566660005",
+       "kind": "resource",
+       "label": "media",
+       "share": 0,
+       "sub": "Managed Object Storage",
+       "zone": "europe-1",
+       "state": "running",
+       "resource": "0aee1111-2222-4333-8444-555566660005",
+       "basis": "none",
+       "note": "The UpCloud price list has no entry \"managed_object_storage_250GB\".",
+       "not_priced": 1
+      }
+     ],
+     "not_priced": 1,
+     "count": 1,
+     "basis": "none"
+    },
+    {
+     "id": "a:upcloud-9f8e7d/unseen",
+     "kind": "unseen",
+     "label": "Billed this month, no longer present",
+     "count": 1,
+     "share": 0,
+     "children": [
+      {
+       "id": "a:upcloud-9f8e7d/u:0bff1111-2222-4333-8444-555566660006",
+       "kind": "unseen",
+       "label": "tmp-loadtest",
+       "share": 0,
+       "sub": "0bff1111",
+       "type": "8xCPU-32GB",
+       "zone": "de-fra1",
+       "resource": "0bff1111-2222-4333-8444-555566660006",
+       "billed": {
+        "micro": 18440000,
+        "currency": "EUR"
+       }
+      }
+     ],
+     "billed": {
+      "micro": 18440000,
+      "currency": "EUR"
+     }
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "prod-aws: Active Reserved Instances exist (2 in eu-central-1): list prices overstate compute, because CostMap does not apply reservation discounts.",
+  "prod-aws: Savings Plans were not checked. If the account has any, list prices overstate compute.",
+  "upcloud-main: The billed amount is UpCloud's billing summary for the whole account and includes resources deleted this month.",
+  "Prices as of 2026-11-27 (oldest price data used).",
+  "No estimate covers data transfer (for EC2 instances, outbound traffic is shown only as an \"up to\" upper bound outside the total), request, I/O and other usage-based charges unless a line shows measured usage, taxes, support plans, credits, private discounts, Savings Plans, Reserved Instances, free tier or Marketplace charges. The detail of a resource lists the lines its estimate is made of."
+ ],
+ "hours": "AWS 730; UpCloud 672 for server plans, 720 otherwise",
+ "scan_time": "2026-11-29T21:26:19Z"
+}

@@ -1,0 +1,41 @@
+{
+  "stats": {
+    "stat": [
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-00000000002e",
+        "sent_bytes": 1095983327,
+        "service": "server_public",
+        "start_time": "2026-11-16T13:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "12aaaaaa-bbbb-4ccc-8ddd-000000000036",
+        "sent_bytes": 829699678,
+        "service": "object_storage_v2_public",
+        "start_time": "2026-11-27T11:00:00Z",
+        "zone": "de-fra1"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "sent_bytes": 45425207,
+        "service": "server_public",
+        "start_time": "2026-11-11T11:00:00Z",
+        "zone": "fi-hel1"
+      },
+      {
+        "resource_id": "12aaaaaa-bbbb-4ccc-8ddd-000000000014",
+        "sent_bytes": 15438878,
+        "service": "object_storage_v2_public",
+        "start_time": "2026-11-17T16:00:00Z",
+        "zone": "fi-hel2"
+      },
+      {
+        "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000018",
+        "sent_bytes": 8424282,
+        "service": "server_public",
+        "start_time": "2026-11-17T17:00:00Z",
+        "zone": "fi-hel1"
+      }
+    ]
+  }
+}

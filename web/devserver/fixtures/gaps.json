@@ -1,0 +1,29 @@
+{
+ "gaps": [
+  {
+   "account_name": "prod-aws",
+   "scope": "ap-south-1 / ec2",
+   "status": "denied",
+   "message": "The credentials may not call ec2:DescribeInstances."
+  },
+  {
+   "account_name": "prod-aws",
+   "scope": "eu-central-1 / rds snapshots",
+   "status": "error",
+   "message": "Timed out in RDS DescribeDBSnapshots; the resources here are not listed."
+  },
+  {
+   "account_name": "prod-aws",
+   "scope": "me-south-1 / region",
+   "status": "skipped",
+   "message": "The region is configured for scanning but is not enabled for this account."
+  }
+ ],
+ "notes": [
+  "prod-aws: Active Reserved Instances exist (2 in eu-central-1): list prices overstate compute, because CostMap does not apply reservation discounts.",
+  "prod-aws: Savings Plans were not checked. If the account has any, list prices overstate compute.",
+  "upcloud-main: The billed amount is UpCloud's billing summary for the whole account and includes resources deleted this month.",
+  "Prices as of 2026-11-27 (oldest price data used).",
+  "No estimate covers data transfer (for EC2 instances, outbound traffic is shown only as an \"up to\" upper bound outside the total), request, I/O and other usage-based charges unless a line shows measured usage, taxes, support plans, credits, private discounts, Savings Plans, Reserved Instances, free tier or Marketplace charges. The detail of a resource lists the lines its estimate is made of."
+ ]
+}

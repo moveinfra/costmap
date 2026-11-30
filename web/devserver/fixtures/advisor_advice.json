@@ -1,0 +1,14 @@
+{
+ "summary": "Two resources show no measured activity and one database is larger than its load needs. Together they account for most of the possible saving in this scan.",
+ "items": [
+  {"title": "Stop or remove the idle batch worker", "question": "utilisation", "resources": ["arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60002"], "names": ["batch-worker-<b>02</b>"], "evidence": "CPU peak 4.1% in 14 days; network 38 MB in and out in 14 days.", "steps": ["Confirm with the owner that no scheduled job uses it.", "Take a snapshot of its volume.", "Stop the instance for a week, then terminate it."], "risk": "A monthly job would not show up in 14 days of metrics.", "confidence": "medium", "saving_micro": 335800000, "currency": "USD", "saving_kind": "exact"},
+  {"title": "Delete the unattached volume old-data", "question": "optimise", "resources": ["arn:aws:ec2:eu-central-1:123456789012:volume/vol-0bbb0000000077b0"], "names": ["old-data"], "evidence": "Volume state: available. 500 GiB gp3.", "steps": ["Snapshot the volume if the data may be needed.", "Delete the volume."], "risk": "The data is lost unless a snapshot is kept.", "confidence": "high", "saving_micro": 47600000, "currency": "USD", "saving_kind": "exact"},
+  {"title": "Review the instance class of orders-db", "question": "optimise", "resources": ["arn:aws:rds:eu-central-1:123456789012:db:orders-db"], "names": ["orders-db"], "evidence": "CPU maximum 43% over 14 days.", "steps": ["Check memory pressure and connection counts for a full month.", "Test db.m6g.medium on a replica first."], "risk": "Memory was not measured; a smaller class may swap.", "confidence": "low", "saving_micro": 0, "saving_kind": "none"}
+ ],
+ "dropped": 1,
+ "model": "example-model",
+ "input_tokens": 1842,
+ "output_tokens": 611,
+ "cost_usd": 0.0314,
+ "backend": "api"
+}

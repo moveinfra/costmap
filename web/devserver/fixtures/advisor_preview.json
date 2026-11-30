@@ -1,0 +1,11 @@
+{
+ "model": "example-model",
+ "payload": "{\n  \"currency\": \"USD\",\n  \"resources\": [\n    {\"id\": \"R1\", \"kind\": \"aws.ec2.instance\", \"type\": \"m6i.2xlarge\", \"zone\": \"Z1\", \"state\": \"running\", \"monthly\": 335.80, \"cpu_avg\": 3.1, \"cpu_max\": 9.0},\n    {\"id\": \"R2\", \"kind\": \"aws.ec2.volume\", \"type\": \"gp3 500 GiB\", \"zone\": \"Z1\", \"state\": \"available\", \"monthly\": 47.60}\n  ]\n}",
+ "system": "You review a cloud cost scan. Cite only resource ids and numbers from the input. Never output amounts of money.",
+ "input_tokens": 1842,
+ "tokens_exact": false,
+ "cost_usd": 0.0231,
+ "redacted": true,
+ "backend": "api",
+ "destination": "the Claude API (api.anthropic.com)"
+}

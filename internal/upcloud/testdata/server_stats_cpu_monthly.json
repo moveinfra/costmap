@@ -1,0 +1,17 @@
+{
+  "stats": {
+    "monthly": {
+      "summary": {
+        "variable": [
+          {
+            "average": "0 %",
+            "current": "0 %",
+            "maximum": "0 %",
+            "title": "CPU usage %",
+            "total": "8.6 hours"
+          }
+        ]
+      }
+    }
+  }
+}

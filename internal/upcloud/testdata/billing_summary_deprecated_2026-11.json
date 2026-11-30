@@ -1,0 +1,30 @@
+{
+  "billing": {
+    "currency": "EUR",
+    "managed_databases": {
+      "managed_database": {
+        "total_amount": 0.04167
+      },
+      "total_amount": 0.04167
+    },
+    "managed_object_storages": {
+      "managed_object_storage": {
+        "total_amount": 2.89563
+      },
+      "total_amount": 2.89563
+    },
+    "servers": {
+      "server": {
+        "total_amount": 10.5752
+      },
+      "total_amount": 10.5752
+    },
+    "storages": {
+      "storage": {
+        "total_amount": 0.0093
+      },
+      "total_amount": 0.0093
+    },
+    "total_amount": 13.5218
+  }
+}

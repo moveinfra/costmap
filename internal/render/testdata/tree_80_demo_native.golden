@@ -1,0 +1,300 @@
+CostMap  2026-11-30 10:00 UTC  USD + EUR per month at list prices
+Estimated run rate: at least $2,903.03 + €163.55 per month + 7 not priced
+  + up to $131.24 + up to €1.40
+Hours per month: Demo AWS 730; Demo UpCloud 672 for server plans, 720 otherwise
+Prices as of 2026-11-29 (oldest price data used).
+Billed so far in November 2026 for Demo UpCloud only: €162.67 (reported by the
+provider; no billed amount is read for the other account; not part of the
+estimate)
+
+Demo AWS  + 7 not priced  + up to $131.24           at least    $2,903.03  mixed
+├─ Compute  + up to $99.73                                        $969.15  list
+│  └─ EC2 instances (11)  + up to $99.73                          $969.15  list
+│     ├─ worker-1 [oversized]  m5.2xlarge  + up to $2.03          $335.80  list
+│     │  ├─ Instance hours  1 instance                            $335.80  list
+│     │  ├─ Data transfer out (upper bound)  22.6 GB          up to $2.03
+│     │  │     last 30 days
+│     │  ├─ worker-1-scratch  gp3  → Storage                     ($71.55)
+│     │  └─ worker-1-root  gp3  → Storage                         ($9.52)
+│     ├─ api-1  m5.xlarge  eu-central-1a  + up to $11.56          $167.90  list
+│     │  ├─ Instance hours  1 instance                            $167.90  list
+│     │  ├─ Data transfer out (upper bound)  128.4 GB        up to $11.56
+│     │  │     last 30 days
+│     │  ├─ api-1-data  io1  → Storage                          ($263.80)
+│     │  └─ api-1-root  gp3  → Storage                            ($9.52)
+│     ├─ shop-prod-general-node-a  m5.large  + up to $5.78         $83.95  list
+│     │  ├─ Instance hours  1 instance                             $83.95  list
+│     │  ├─ Data transfer out (upper bound)  64.2 GB          up to $5.78
+│     │  │     last 30 days
+│     │  └─ shop-prod-general-node-a-root  gp3  → Storage         ($7.62)
+│     ├─ shop-prod-general-node-b  m5.large  + up to $5.30         $83.95  list
+│     │  ├─ Instance hours  1 instance                             $83.95  list
+│     │  ├─ Data transfer out (upper bound)  58.9 GB          up to $5.30
+│     │  │     last 30 days
+│     │  └─ shop-prod-general-node-b-root  gp3  → Storage         ($7.62)
+│     ├─ web-1  203.0.113.10  m5.large  + up to $37.13             $83.95  list
+│     │  ├─ Instance hours  1 instance                             $83.95  list
+│     │  ├─ Data transfer out (upper bound)  412.5 GB        up to $37.13
+│     │  │     last 30 days
+│     │  ├─ web-1-root  gp3  → Storage                            ($4.76)
+│     │  └─ web-1  Elastic IP  → Network                          ($3.65)
+│     ├─ web-2  203.0.113.27  m5.large  + up to $35.89             $83.95  list
+│     │  ├─ Instance hours  1 instance                             $83.95  list
+│     │  ├─ Data transfer out (upper bound)  398.75 GB       up to $35.89
+│     │  │     last 30 days
+│     │  ├─ web-2-root  gp3  → Storage                            ($4.76)
+│     │  └─ 203.0.113.27  Auto-assigned  → Network                ($3.65)
+│     ├─ staging-web  198.51.100.18  m5.large  + up to $1.28       $70.08  list
+│     │  ├─ Instance hours  1 instance                             $70.08  list
+│     │  ├─ Data transfer out (upper bound)  14.2 GB          up to $1.28
+│     │  │     last 30 days
+│     │  ├─ staging-web-root  gp3  → Storage                      ($4.00)
+│     │  └─ 198.51.100.18  Auto-assigned  → Network               ($3.65)
+│     ├─ old-jenkins [idle]  t4g.medium  + up to <$0.01            $28.03  list
+│     │  ├─ Instance hours  1 instance                             $28.03  list
+│     │  ├─ Data transfer out (upper bound)  0.01 GB         up to <$0.01
+│     │  │     last 30 days
+│     │  ├─ jenkins-builds  st1  → Storage                       ($27.00)
+│     │  └─ old-jenkins-root  gp3  → Storage                      ($9.52)
+│     ├─ staging-api  t4g.medium  us-east-1b  + up to $0.61        $24.53  list
+│     │  ├─ Instance hours  1 instance                             $24.53  list
+│     │  ├─ Data transfer out (upper bound)  6.75 GB          up to $0.61
+│     │  │     last 30 days
+│     │  └─ staging-api-root  gp3  → Storage                      ($2.40)
+│     ├─ bastion  203.0.113.44  t4g.micro  + up to $0.17            $7.01  list
+│     │  ├─ Instance hours  1 instance                              $7.01  list
+│     │  ├─ Data transfer out (upper bound)  1.84 GB          up to $0.17
+│     │  │     last 30 days
+│     │  ├─ bastion  Elastic IP  → Network                        ($3.65)
+│     │  └─ bastion-root  gp3  → Storage                          ($1.90)
+│     └─ legacy-report [stopped]  203.0.113.61  t4g.medium          $0.00  free
+│        ├─ legacy-report-data  gp2  → Storage                   ($23.80)
+│        ├─ legacy-report  Elastic IP  → Network                  ($3.65)
+│        └─ legacy-report-root  gp2  → Storage                    ($3.57)
+├─ Storage  + up to $29.18                                        $629.86  list
+│  ├─ EBS volumes (17)                                            $479.90  list
+│  │  ├─ api-1-data  on api-1  io1  eu-central-1a                 $263.80  list
+│  │  │  ├─ Storage (io1)  200 GB-month                            $29.80  list
+│  │  │  └─ Provisioned IOPS  3,000 IOPS-month                    $234.00  list
+│  │  ├─ worker-1-scratch  on worker-1  gp3  eu-central-1b         $71.55  list
+│  │  │  ├─ Storage (gp3)  500 GB-month                            $47.60  list
+│  │  │  ├─ Provisioned IOPS above 3,000  3,000 IOPS-month         $18.00  list
+│  │  │  └─ Provisioned throughput above 125 MiB/s                  $5.95  list
+│  │  ├─ jenkins-builds  on old-jenkins  st1  eu-central-1a        $27.00  list
+│  │  ├─ db-restore-2025-03 [unattached]  gp3  eu-central-1b       $23.80  list
+│  │  ├─ legacy-report-data [gp2]  on legacy-report  gp2           $23.80  list
+│  │  ├─ api-1-root  on api-1  gp3  eu-central-1a                   $9.52  list
+│  │  ├─ old-jenkins-root  on old-jenkins  gp3                      $9.52  list
+│  │  ├─ worker-1-root  on worker-1  gp3  eu-central-1b             $9.52  list
+│  │  ├─ shop-prod-general-node-a-root  gp3  eu-central-1a          $7.62  list
+│  │  ├─ shop-prod-general-node-b-root  gp3  eu-central-1b          $7.62  list
+│  │  ├─ batch-spot-1-root  gp3  eu-central-1a                      $4.76  list
+│  │  ├─ web-1-root  on web-1  gp3  eu-central-1a                   $4.76  list
+│  │  ├─ web-2-root  on web-2  gp3  eu-central-1b                   $4.76  list
+│  │  ├─ staging-web-root  on staging-web  gp3  us-east-1a          $4.00  list
+│  │  ├─ legacy-report-root [gp2]  on legacy-report  gp2            $3.57  list
+│  │  ├─ staging-api-root  on staging-api  gp3  us-east-1b          $2.40  list
+│  │  └─ bastion-root  on bastion  gp3  eu-central-1a               $1.90  list
+│  ├─ S3 buckets (6)                                              $148.66  list
+│  │  ├─ demo-shop-backups  eu-central-1                           $76.50  list
+│  │  │  ├─ Standard-IA storage  2,400 GB-month                    $32.40  list
+│  │  │  ├─ Glacier Flexible Retrieval storage                     $21.06  list
+│  │  │  └─ Glacier Deep Archive storage  12,800 GB-month          $23.04  list
+│  │  ├─ demo-shop-assets  eu-central-1                            $53.47  list
+│  │  │  ├─ Standard storage  1,840.5 GB-month                     $45.09  list
+│  │  │  └─ Standard-IA storage  620.25 GB-month                    $8.37  list
+│  │  ├─ demo-shop-logs  eu-central-1                              $13.85  list
+│  │  │  ├─ Standard storage  310.2 GB-month                        $7.60  list
+│  │  │  └─ Glacier Instant Retrieval storage                       $6.25  list
+│  │  ├─ demo-shop-cloudtrail  us-east-1                            $3.85  list
+│  │  │  ├─ Standard storage  96.3 GB-month                         $2.21  list
+│  │  │  └─ Glacier Instant Retrieval storage  410 GB-month         $1.64  list
+│  │  ├─ demo-shop-staging-assets  us-east-1                        $0.98  list
+│  │  └─ demo-shop-terraform-state  us-east-1                       $0.01  list
+│  └─ EBS snapshots (5)  + up to $29.18                             $1.30  list
+│     ├─ audit-2024 [old]  archive  eu-central-1                    $1.30  list
+│     ├─ api-1-data-weekly  standard  eu-central-1            up to $8.88
+│     ├─ legacy-report-final [old]  standard  eu-central-1    up to $7.74
+│     ├─ pre-migration-2025 [old]  standard  eu-central-1    up to $11.49
+│     └─ staging-web-baseline  standard  us-east-1            up to $1.08
+├─ Network                                                        $237.06  mixed
+│  ├─ NAT gateways (2)                                            $139.29  mixed
+│  │  ├─ prod-nat-a  203.0.113.5  public  eu-central-1a           $104.76  mixed
+│  │  │  ├─ NAT gateway hours  1 gateway                           $37.96  list
+│  │  │  ├─ Data processed  1,284.6 GB  last 30 days               $66.80  usage
+│  │  │  └─ prod-nat-a  Elastic IP  → Network                     ($3.65)
+│  │  └─ staging-nat  198.51.100.7  public  us-east-1a             $34.53  mixed
+│  │     ├─ NAT gateway hours  1 gateway                           $32.85  list
+│  │     ├─ Data processed  37.25 GB  last 30 days                  $1.68  usage
+│  │     └─ staging-nat  Elastic IP  → Network                    ($3.65)
+│  ├─ Public IPv4 addresses (11)                                   $40.15  list
+│  │  ├─ 198.51.100.18  on staging-web  Auto-assigned               $3.65  list
+│  │  ├─ 203.0.113.101  on shop-prod  Service-managed               $3.65  list
+│  │  ├─ 203.0.113.102  on shop-prod  Service-managed               $3.65  list
+│  │  ├─ 203.0.113.27  on web-2  Auto-assigned  eu-central-1        $3.65  list
+│  │  ├─ bastion  on bastion  203.0.113.44  Elastic IP              $3.65  list
+│  │  ├─ legacy-report  on legacy-report  203.0.113.61              $3.65  list
+│  │  ├─ old-vpn-endpoint [unattached]  203.0.113.80                $3.65  list
+│  │  ├─ prod-nat-a  on prod-nat-a  203.0.113.5  Elastic IP         $3.65  list
+│  │  ├─ staging-nat  on staging-nat  198.51.100.7                  $3.65  list
+│  │  ├─ test-2023 [unattached]  192.0.2.33  Elastic IP             $3.65  list
+│  │  └─ web-1  on web-1  203.0.113.10  Elastic IP                  $3.65  list
+│  ├─ Application load balancers (1)                               $19.71  list
+│  │  └─ shop-prod  203.0.113.101  application  eu-central-1       $19.71  list
+│  │     ├─ 203.0.113.101  Service-managed  → Network             ($3.65)
+│  │     └─ 203.0.113.102  Service-managed  → Network             ($3.65)
+│  ├─ Network load balancers (1)                                   $19.71  list
+│  │  └─ internal-grpc  network  eu-central-1                      $19.71  list
+│  ├─ VPC endpoints (2, 1 free not shown)                          $17.70  mixed
+│  │  └─ ecr-api  Interface  eu-central-1                          $17.70  mixed
+│  │     ├─ Endpoint hours  2 Availability Zones                   $17.52  list
+│  │     └─ Data processed  18.4 GB  last 30 days                   $0.18  usage
+│  └─ Route 53 hosted zones (1)                                     $0.50  list
+│     └─ shop.example.com  public  global                           $0.50  list
+├─ Databases                                                      $990.36  list
+│  ├─ RDS DB instances (5)                                        $980.08  list
+│  │  ├─ shop-prod-pg  db.m5.large  eu-central-1a                 $364.32  list
+│  │  │  ├─ Instance hours (Multi-AZ)  1 instance                 $309.52  list
+│  │  │  └─ Storage (gp3)  200 GB-month                            $54.80  list
+│  │  ├─ orders-aurora-1  on orders-aurora  db.r6g.large          $228.49  list
+│  │  ├─ orders-aurora-2  on orders-aurora  db.r6g.large          $228.49  list
+│  │  ├─ staging-pg  db.m5.large  us-east-1a                      $141.44  list
+│  │  │  ├─ Instance hours (Single-AZ)  1 instance                $129.94  list
+│  │  │  └─ Storage (gp3)  100 GB-month                            $11.50  list
+│  │  └─ dev-mysql [idle]  db.t3.micro  eu-central-1b              $17.34  list
+│  │     ├─ Instance hours (Single-AZ)  1 instance                 $14.60  list
+│  │     └─ Storage (gp2)  20 GB-month                              $2.74  list
+│  └─ RDS and Aurora DB clusters (1)                               $10.28  list
+│     └─ orders-aurora  eu-central-1                               $10.28  list
+│        ├─ orders-aurora-1  db.r6g.large  → Databases          ($228.49)
+│        └─ orders-aurora-2  db.r6g.large  → Databases          ($228.49)
+├─ Containers                                                      $73.00  list
+│  └─ EKS clusters (1)                                             $73.00  list
+│     └─ shop-prod  Kubernetes 1.34  eu-central-1                  $73.00  list
+├─ Other  + up to $2.32                                             $3.60  list
+│  ├─ KMS keys (2)                                                  $2.00  list
+│  │  ├─ alias/newsletter  eu-west-1                                $1.00  list
+│  │  └─ alias/shop-prod-data  eu-central-1                         $1.00  list
+│  ├─ Secrets Manager secrets (4)                                   $1.60  list
+│  │  ├─ newsletter/smtp-password  eu-west-1                        $0.40  list
+│  │  ├─ shop/prod/db-password  eu-central-1                        $0.40  list
+│  │  ├─ shop/prod/payment-api-key  eu-central-1                    $0.40  list
+│  │  └─ shop/staging/db-password  us-east-1                        $0.40  list
+│  └─ CloudWatch log groups (5)                               up to $2.32
+│     ├─ /aws/eks/shop-prod/cluster  STANDARD  eu-central-1   up to $1.57
+│     ├─ /aws/lambda/image-resizer  STANDARD  eu-central-1    up to $0.11
+│     ├─ /aws/lambda/order-events  STANDARD  eu-central-1     up to $0.04
+│     ├─ /aws/rds/instance/shop-prod-pg/postgresql  STANDARD  up to $0.41
+│     └─ /staging/app  STANDARD  us-east-1                    up to $0.20
+├─ Not priced (7)                                              not priced
+│  ├─ alias/aws/rds (KMS keys): AWS managed key. The AWS                —
+│  │  pricing page says these keys have no monthly fee; that
+│  │  is not verified by CostMap, so it shows no price.
+│  ├─ batch-spot-1 (EC2 instances): Spot instance: the Spot             —
+│  │  price is not in the AWS price list and is lower than
+│  │  the on-demand list price, so no list price is shown.
+│  ├─ image-resizer (Lambda functions): Usage-based; CostMap            —
+│  │  does not price it yet.
+│  ├─ newsletter-cron (Lambda functions): Usage-based;                  —
+│  │  CostMap does not price it yet.
+│  ├─ order-events (Lambda functions): Usage-based; CostMap             —
+│  │  does not price it yet.
+│  ├─ recommendations (Other sagemaker resources): CostMap              —
+│  │  does not price this service yet.
+│  └─ webhook-relay (Lambda functions): Usage-based; CostMap            —
+│     does not price it yet.
+└─ Not scanned (1)
+   └─ eu-west-1 / rds: access denied, The credentials may not call
+      rds:DescribeDBInstances.
+
+Demo UpCloud  Demo demo-shop  + up to €1.40                       €163.55  list
+├─ Compute                                                         €34.22  list
+│  └─ Servers (4)                                                  €34.22  list
+│     ├─ web-1  192.0.2.10  1xCPU-1GB  fi-hel1                      €9.72  list
+│     │  ├─ Server plan  1 server                                   €8.10  list
+│     │  ├─ Simple Backup (dailies)  1 server                       €1.62  list
+│     │  ├─ Public outbound transfer  38.41 GiB                     €0.00  free
+│     │  │     this calendar month so far
+│     │  ├─ web-1-data  maxiops  → Storage                       (€29.81)
+│     │  ├─ 192.0.2.50  public IPv4  → Network                    (€3.46)
+│     │  ├─ 192.0.2.10  public IPv4  → Network                    (€0.00)
+│     │  └─ web-1-root  maxiops  → Storage                        (€0.00)
+│     ├─ reports  198.51.100.40  1xCPU-1GB  de-fra1                 €8.30  list
+│     │  ├─ Server plan  1 server                                   €8.30  list
+│     │  ├─ Public outbound transfer  2.75 GiB                      €0.00  free
+│     │  │     this calendar month so far
+│     │  ├─ 198.51.100.40  public IPv4  → Network                 (€0.00)
+│     │  └─ reports-root  maxiops  → Storage                      (€0.00)
+│     ├─ web-2  192.0.2.11  1xCPU-1GB  fi-hel1                      €8.10  list
+│     │  ├─ Server plan  1 server                                   €8.10  list
+│     │  ├─ Public outbound transfer  35.91 GiB                     €0.00  free
+│     │  │     this calendar month so far
+│     │  ├─ 192.0.2.80  public IPv4 floating  → Network           (€3.46)
+│     │  ├─ 192.0.2.11  public IPv4  → Network                    (€0.00)
+│     │  └─ web-2-root  maxiops  → Storage                        (€0.00)
+│     └─ worker-1 [low-cpu]  192.0.2.12  1xCPU-1GB  fi-hel1         €8.10  list
+│        ├─ Server plan  1 server                                   €8.10  list
+│        ├─ Public outbound transfer  0.21 GiB                      €0.00  free
+│        │     this calendar month so far
+│        ├─ worker-scratch  standard  → Storage                  (€22.90)
+│        ├─ 192.0.2.12  public IPv4  → Network                    (€0.00)
+│        └─ worker-1-root  maxiops  → Storage                     (€0.00)
+├─ Storage  + up to €1.40                                          €78.94  list
+│  ├─ Storage devices (7)                                          €57.71  list
+│  │  ├─ web-1-data  on web-1  maxiops  fi-hel1                    €29.81  list
+│  │  │  ├─ Storage (maxiops)  100 GiB                             €22.32  list
+│  │  │  └─ Simple Backup (dailies) of this device  100 GiB         €7.49  list
+│  │  ├─ worker-scratch  on worker-1  standard  fi-hel1            €22.90  list
+│  │  │  └─ worker-scratch before cleanup  backup  → Storage     (€11.23)
+│  │  ├─ old-migration-dump [unattached]  hdd  fi-hel1              €5.00  list
+│  │  ├─ reports-root  on reports  maxiops  de-fra1                 €0.00  incl.
+│  │  ├─ web-1-root  on web-1  maxiops  fi-hel1                     €0.00  incl.
+│  │  │  └─ web-1-root backup  backup  → Storage            (up to €1.40)
+│  │  ├─ web-2-root  on web-2  maxiops  fi-hel1                     €0.00  incl.
+│  │  └─ worker-1-root  on worker-1  maxiops  fi-hel1               €0.00  incl.
+│  ├─ Backups (2)  + up to €1.40                                   €11.23  list
+│  │  ├─ worker-scratch before cleanup  on worker-scratch          €11.23  list
+│  │  └─ web-1-root backup  on web-1-root  backup  fi-hel1    up to €1.40
+│  └─ Managed Object Storage (1)                                   €10.00  list
+│     └─ shop-media  europe-1                                      €10.00  list
+├─ Network                                                         €20.39  list
+│  ├─ IP addresses (7)                                             €10.39  list
+│  │  ├─ 192.0.2.50  on web-1  public IPv4  fi-hel1                 €3.46  list
+│  │  ├─ 192.0.2.80  on web-2  public IPv4 floating  fi-hel1        €3.46  list
+│  │  ├─ 192.0.2.81 [unattached]  public IPv4 floating              €3.46  list
+│  │  ├─ 192.0.2.10  on web-1  public IPv4  fi-hel1                 €0.00  incl.
+│  │  ├─ 192.0.2.11  on web-2  public IPv4  fi-hel1                 €0.00  incl.
+│  │  ├─ 192.0.2.12  on worker-1  public IPv4  fi-hel1              €0.00  incl.
+│  │  └─ 198.51.100.40  on reports  public IPv4  de-fra1            €0.00  incl.
+│  └─ Load balancers (1)                                           €10.00  list
+│     └─ shop-lb  development  fi-hel1                             €10.00  list
+├─ Databases                                                       €30.00  list
+│  └─ Managed Databases (1)                                        €30.00  list
+│     └─ shop-db  1x1xCPU-2GB-25GB  de-fra1                        €30.00  list
+└─ Billed this month, no longer present (1)  billed €1.63
+   └─ 0025bd9a  Servers  DEV-1xCPU-2GB  de-fra1  billed €1.63
+
+Total                                       at least  $2,903.03 + €163.55  mixed
+  + 7 not priced  + up to $131.24 + up to €1.40
+List prices for what runs now, plus measured usage of the last 30 days. Before
+discounts, credits and taxes. Not an invoice.
+Not in the total: 7 not priced, 1 not scanned.
+15 findings. Possible saving: up to $106.05 + €8.47 per month (one finding per
+resource; savings that are only an upper bound are not included).
+4 resources without charge not shown (--show-free lists them).
+Demo AWS: Demo data: this is a made-up AWS account. No cloud was contacted.
+Prices are AWS list prices read on 2026-11-29.
+Demo AWS: Active Reserved Instances exist (2 in eu-central-1): list prices
+overstate compute, because CostMap does not apply reservation discounts.
+Demo AWS: Savings Plans were not checked. If the account has any, list prices
+overstate compute.
+Demo UpCloud: Demo data: this is a made-up UpCloud account. No cloud was
+contacted. Prices are UpCloud list prices read on 2026-11-29.
+Demo UpCloud: The billed amount is UpCloud's billing summary for the whole
+account and includes resources deleted this month.
+No estimate covers data transfer (for EC2 instances, outbound traffic is shown
+only as an "up to" upper bound outside the total), request, I/O and other
+usage-based charges unless a line shows measured usage, taxes, support plans,
+credits, private discounts, Savings Plans, Reserved Instances, free tier or
+Marketplace charges. The detail of a resource lists the lines its estimate is
+made of.

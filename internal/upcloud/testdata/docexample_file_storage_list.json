@@ -1,0 +1,52 @@
+[
+  {
+    "configured_status": "started",
+    "created_at": "2025-08-01T10:40:04.140473Z",
+    "encrypted": false,
+    "labels": [
+      {
+        "key": "example-key-15",
+        "value": "example-value-16"
+      }
+    ],
+    "name": "test2",
+    "networks": [
+      {
+        "family": "IPv4",
+        "ip_address": "192.0.2.15",
+        "name": "net",
+        "uuid": "03aaaaaa-bbbb-4ccc-8ddd-00000000000d"
+      }
+    ],
+    "operational_state": "running",
+    "shares": [
+      {
+        "acl": [
+          {
+            "name": "read",
+            "permission": "ro",
+            "target": "*"
+          }
+        ],
+        "name": "data",
+        "path": "/data"
+      },
+      {
+        "acl": [
+          {
+            "name": "write",
+            "permission": "rw",
+            "target": "192.0.2.128/27"
+          }
+        ],
+        "name": "proj",
+        "path": "/project/data"
+      }
+    ],
+    "size_gib": 250,
+    "state_messages": [],
+    "updated_at": "2025-08-03T19:23:52.350216Z",
+    "uuid": "17aaaaaa-bbbb-4ccc-8ddd-00000000000e",
+    "zone": "fi-hel2"
+  }
+]

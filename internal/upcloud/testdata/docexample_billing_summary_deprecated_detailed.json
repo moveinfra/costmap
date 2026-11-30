@@ -1,0 +1,116 @@
+{
+  "billing": {
+    "currency": "EUR",
+    "networks": {
+      "bandwidth": {
+        "resources": [
+          {
+            "amount": 52.136,
+            "bandwidth_out": 953344,
+            "bandwidth_type": "public_ipv4",
+            "hours": 0,
+            "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-00000000001f"
+          }
+        ],
+        "total_amount": 52.136
+      },
+      "total_amount": 52.136
+    },
+    "managed_databases": {
+      "managed_database": {
+        "resources": [
+          {
+            "amount": 15.83323,
+            "hours": 114,
+            "plan": "2x2xCPU-4GB-50GB",
+            "resource_id": "09aaaaaa-bbbb-4ccc-8ddd-000000000020"
+          },
+          {
+            "amount": 33.29854,
+            "hours": 137,
+            "plan": "3x2xCPU-4GB-100GB",
+            "resource_id": "09aaaaaa-bbbb-4ccc-8ddd-000000000021"
+          },
+          {
+            "amount": 30.9995,
+            "hours": 744,
+            "plan": "1x1xCPU-2GB-25GB",
+            "resource_id": "09aaaaaa-bbbb-4ccc-8ddd-000000000022"
+          }
+        ],
+        "total_amount": 80.13127
+      },
+      "total_amount": 80.13127
+    },
+    "managed_object_storages": {
+      "managed_object_storage": {
+        "resources": [
+          {
+            "amount": 2.2253,
+            "hours": 2,
+            "resource_id": "12aaaaaa-bbbb-4ccc-8ddd-000000000023",
+            "size": 500
+          }
+        ],
+        "total_amount": 2.2253
+      },
+      "total_amount": 2.2253
+    },
+    "servers": {
+      "server": {
+        "resources": [
+          {
+            "amount": 7.66668,
+            "firewall": 2.8,
+            "hours": 553,
+            "plan": "1xCPU-1GB",
+            "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000024"
+          },
+          {
+            "amount": 6.16032,
+            "hours": 552,
+            "plan": "1xCPU-1GB",
+            "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000025"
+          },
+          {
+            "amount": 14.22432,
+            "hours": 552,
+            "plan": "1xCPU-1GB",
+            "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-00000000001f"
+          }
+        ],
+        "total_amount": 28.05132
+      },
+      "total_amount": 28.05132
+    },
+    "storages": {
+      "storage": {
+        "resources": [
+          {
+            "amount": 3.4224,
+            "hours": 552,
+            "resource_id": "01aaaaaa-bbbb-4ccc-8ddd-000000000026",
+            "size": 20
+          }
+        ],
+        "template": [
+          {
+            "amount": 0.1,
+            "resource_id": "01aaaaaa-bbbb-4ccc-8ddd-000000000027",
+            "size": 10
+          }
+        ],
+        "backup": [
+          {
+            "amount": 0.1,
+            "resource_id": "01aaaaaa-bbbb-4ccc-8ddd-000000000028",
+            "size": 10
+          }
+        ],
+        "total_amount": 3.6224
+      },
+      "total_amount": 3.6224
+    },
+    "total_amount": 166.16629
+  }
+}

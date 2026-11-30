@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>CostMap</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app" id="app">
+  <div class="drawer" id="drawer">
+    <nav class="rail" id="rail" aria-label="Accounts">
+      <a class="mark" href="#/" aria-label="CostMap, all accounts">C<span>M</span></a>
+      <ul class="rail-list" id="rail-list"></ul>
+      <ul class="rail-foot">
+        <li><a class="rail-btn" id="rail-advisor" href="#/advisor" title="Advisor"><span class="ico" data-icon="advisor" aria-hidden="true"></span><span class="rail-word">Advisor</span></a></li>
+        <li><a class="rail-btn" id="rail-settings" href="#/settings" title="Settings"><span class="ico" data-icon="settings" aria-hidden="true"></span><span class="rail-word">Settings</span></a></li>
+      </ul>
+    </nav>
+    <nav class="side" id="side" aria-label="Pages of the selected account"></nav>
+  </div>
+  <div class="shell">
+    <header class="bar">
+      <button type="button" id="menu-btn" class="btn menu-btn" aria-expanded="false" aria-controls="drawer">Menu</button>
+      <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Display currency">
+          <button type="button" id="cur-eur" data-currency="EUR" aria-pressed="false">EUR</button>
+          <button type="button" id="cur-usd" data-currency="USD" aria-pressed="false">USD</button>
+          <button type="button" id="cur-native" data-currency="native" aria-pressed="false" title="Each account in its own currency">Native</button>
+        </div>
+        <span id="scanned" class="scanned"></span>
+        <button type="button" id="rescan" class="btn">Rescan</button>
+        <div class="menu">
+          <button type="button" id="export-btn" class="btn" aria-haspopup="true" aria-expanded="false" aria-controls="export-menu">Export</button>
+          <div id="export-menu" class="menu-pop" hidden>
+            <a id="export-csv" href="/api/export?format=csv" download="costmap.csv">CSV, one row per cost line</a>
+            <a id="export-json" href="/api/export?format=json" download="costmap.json">JSON, the tree and the scans</a>
+            <a id="export-lines" href="/api/export?format=lines-json" download="costmap-lines.json">JSON, one row per cost line</a>
+            <p>Contains resource names and IP addresses.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div id="banner" class="banner" role="alert" hidden></div>
+    <main id="main" tabindex="-1"><p class="boot">Loading…</p></main>
+  </div>
+</div>
+<div id="status" class="sr-only" role="status"></div>
+<noscript><p class="boot">CostMap needs JavaScript. Everything runs on this computer.</p></noscript>
+</body>
+</html>

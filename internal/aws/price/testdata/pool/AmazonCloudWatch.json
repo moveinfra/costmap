@@ -1,0 +1,440 @@
+[
+ {
+  "product": {
+   "productFamily": "Storage Snapshot",
+   "attributes": {
+    "storageMedia": "Amazon S3",
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonCloudWatch",
+    "groupDescription": "Amazon CloudWatch Logs Storage Current version",
+    "usagetype": "EUC1-TimedStorage-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "AmazonCloudWatch",
+    "operation": "",
+    "version": "Current",
+    "group": "Amazon CloudWatch Standard Storage pricing current"
+   },
+   "sku": "4V9YKJHUP3C55Q2R"
+  },
+  "publicationDate": "2026-11-25T15:02:40Z",
+  "serviceCode": "AmazonCloudWatch",
+  "terms": {
+   "OnDemand": {
+    "4V9YKJHUP3C55Q2R.JRTCKXETXF": {
+     "priceDimensions": {
+      "4V9YKJHUP3C55Q2R.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "$0.0324 per GB-mo of log storage - EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "4V9YKJHUP3C55Q2R.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0324000000"
+       }
+      }
+     },
+     "sku": "4V9YKJHUP3C55Q2R",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150240"
+ },
+ {
+  "product": {
+   "productFamily": "Storage Snapshot",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonCloudWatch",
+    "usagetype": "EUC1-TimedStorage-IA-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "AmazonCloudWatch",
+    "operation": "",
+    "version": "Current"
+   },
+   "sku": "55E45XT4XVXZM796"
+  },
+  "publicationDate": "2026-11-25T15:02:40Z",
+  "serviceCode": "AmazonCloudWatch",
+  "terms": {
+   "OnDemand": {
+    "55E45XT4XVXZM796.JRTCKXETXF": {
+     "priceDimensions": {
+      "55E45XT4XVXZM796.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "$0.01944 per GB-Mo for TimedStorage-IA-ByteHrs in EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "55E45XT4XVXZM796.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0194400000"
+       }
+      }
+     },
+     "sku": "55E45XT4XVXZM796",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150240"
+ },
+ {
+  "product": {
+   "productFamily": "Storage Snapshot",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonCloudWatch",
+    "usagetype": "USE1-TimedStorage-AIA-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "AmazonCloudWatch",
+    "operation": "",
+    "version": "Current AIA"
+   },
+   "sku": "6DNTFZY2MPPW5ZSD"
+  },
+  "publicationDate": "2026-11-25T15:02:40Z",
+  "serviceCode": "AmazonCloudWatch",
+  "terms": {
+   "OnDemand": {
+    "6DNTFZY2MPPW5ZSD.JRTCKXETXF": {
+     "priceDimensions": {
+      "6DNTFZY2MPPW5ZSD.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "$0.006 per GB-Mo for TimedStorage-AIA-ByteHrs in US East (N. Virginia)",
+       "appliesTo": [],
+       "rateCode": "6DNTFZY2MPPW5ZSD.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0060000000"
+       }
+      }
+     },
+     "sku": "6DNTFZY2MPPW5ZSD",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150240"
+ },
+ {
+  "product": {
+   "productFamily": "Storage Snapshot",
+   "attributes": {
+    "storageMedia": "Amazon S3",
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonCloudWatch",
+    "groupDescription": "Amazon CloudWatch Logs Storage Current version",
+    "usagetype": "USE1-TimedStorage-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "AmazonCloudWatch",
+    "operation": "",
+    "version": "Current",
+    "group": "Amazon CloudWatch Standard Storage pricing current"
+   },
+   "sku": "6K9ADYQAHV5KX9KZ"
+  },
+  "publicationDate": "2026-11-25T15:02:40Z",
+  "serviceCode": "AmazonCloudWatch",
+  "terms": {
+   "OnDemand": {
+    "6K9ADYQAHV5KX9KZ.JRTCKXETXF": {
+     "priceDimensions": {
+      "6K9ADYQAHV5KX9KZ.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "$0.03 per GB-mo of log storage - US East (Northern Virginia)",
+       "appliesTo": [],
+       "rateCode": "6K9ADYQAHV5KX9KZ.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0300000000"
+       }
+      }
+     },
+     "sku": "6K9ADYQAHV5KX9KZ",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150240"
+ },
+ {
+  "product": {
+   "productFamily": "Data Payload",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonCloudWatch",
+    "groupDescription": "Existing system, application, and custom log files",
+    "usagetype": "DataProcessing-Bytes",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "AmazonCloudWatch",
+    "operation": "PutLogEvents",
+    "version": "Legacy",
+    "group": "Ingested Logs",
+    "logsDestination": "Amazon CloudWatch Logs"
+   },
+   "sku": "96K55R2PV3ZZZ3AM"
+  },
+  "publicationDate": "2026-11-25T15:02:40Z",
+  "serviceCode": "AmazonCloudWatch",
+  "terms": {
+   "OnDemand": {
+    "96K55R2PV3ZZZ3AM.JRTCKXETXF": {
+     "priceDimensions": {
+      "96K55R2PV3ZZZ3AM.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB",
+       "endRange": "Inf",
+       "description": "$0.50 per GB custom log data ingested in Standard log class - US East (Northern Virginia)",
+       "appliesTo": [],
+       "rateCode": "96K55R2PV3ZZZ3AM.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.5000000000"
+       }
+      }
+     },
+     "sku": "96K55R2PV3ZZZ3AM",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150240"
+ },
+ {
+  "product": {
+   "productFamily": "Storage Snapshot",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonCloudWatch",
+    "usagetype": "EUC1-TimedStorage-AIA-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "AmazonCloudWatch",
+    "operation": "",
+    "version": "Current AIA"
+   },
+   "sku": "DWTSMZ8Q6EW55WCB"
+  },
+  "publicationDate": "2026-11-25T15:02:40Z",
+  "serviceCode": "AmazonCloudWatch",
+  "terms": {
+   "OnDemand": {
+    "DWTSMZ8Q6EW55WCB.JRTCKXETXF": {
+     "priceDimensions": {
+      "DWTSMZ8Q6EW55WCB.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "$0.00648 per GB-Mo for TimedStorage-AIA-ByteHrs in EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "DWTSMZ8Q6EW55WCB.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0064800000"
+       }
+      }
+     },
+     "sku": "DWTSMZ8Q6EW55WCB",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150240"
+ },
+ {
+  "product": {
+   "productFamily": "Storage Snapshot",
+   "attributes": {
+    "storageMedia": "Amazon S3",
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonCloudWatch",
+    "groupDescription": "Amazon CloudWatch Logs Storage Legacy version",
+    "usagetype": "TimedStorage-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "AmazonCloudWatch",
+    "operation": "",
+    "version": "Legacy",
+    "group": "Amazon CloudWatch Standard Storage pricing legacy"
+   },
+   "sku": "JRHJQ2UMPUB5K73A"
+  },
+  "publicationDate": "2026-11-25T15:02:40Z",
+  "serviceCode": "AmazonCloudWatch",
+  "terms": {
+   "OnDemand": {
+    "JRHJQ2UMPUB5K73A.JRTCKXETXF": {
+     "priceDimensions": {
+      "JRHJQ2UMPUB5K73A.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "$0.03 per GB-mo of log storage - US East (Northern Virginia)",
+       "appliesTo": [],
+       "rateCode": "JRHJQ2UMPUB5K73A.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0300000000"
+       }
+      }
+     },
+     "sku": "JRHJQ2UMPUB5K73A",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150240"
+ },
+ {
+  "product": {
+   "productFamily": "Storage Snapshot",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonCloudWatch",
+    "usagetype": "USE1-TimedStorage-IA-ByteHrs",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "AmazonCloudWatch",
+    "operation": "",
+    "version": "Current"
+   },
+   "sku": "Q66EE3E3KFUWYBX2"
+  },
+  "publicationDate": "2026-11-25T15:02:40Z",
+  "serviceCode": "AmazonCloudWatch",
+  "terms": {
+   "OnDemand": {
+    "Q66EE3E3KFUWYBX2.JRTCKXETXF": {
+     "priceDimensions": {
+      "Q66EE3E3KFUWYBX2.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB-Mo",
+       "endRange": "Inf",
+       "description": "$0.018 per GB-Mo for TimedStorage-IA-ByteHrs in US East (N. Virginia)",
+       "appliesTo": [],
+       "rateCode": "Q66EE3E3KFUWYBX2.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.0180000000"
+       }
+      }
+     },
+     "sku": "Q66EE3E3KFUWYBX2",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150240"
+ },
+ {
+  "product": {
+   "productFamily": "Data Payload",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "AmazonCloudWatch",
+    "groupDescription": "Existing system, application, and custom log files",
+    "usagetype": "USE1-DataProcessing-Bytes",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "AmazonCloudWatch",
+    "operation": "PutLogEvents",
+    "version": "Current",
+    "group": "Ingested Logs",
+    "logsDestination": "Amazon CloudWatch Logs"
+   },
+   "sku": "S8QGXX5R2BKKMDSJ"
+  },
+  "publicationDate": "2026-11-25T15:02:40Z",
+  "serviceCode": "AmazonCloudWatch",
+  "terms": {
+   "OnDemand": {
+    "S8QGXX5R2BKKMDSJ.JRTCKXETXF": {
+     "priceDimensions": {
+      "S8QGXX5R2BKKMDSJ.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB",
+       "endRange": "Inf",
+       "description": "$0.50 per GB custom log data ingested in Standard log class - US East (Northern Virginia)",
+       "appliesTo": [],
+       "rateCode": "S8QGXX5R2BKKMDSJ.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.5000000000"
+       }
+      }
+     },
+     "sku": "S8QGXX5R2BKKMDSJ",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150240"
+ },
+ {
+  "product": {
+   "productFamily": "Data Payload",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "AmazonCloudWatch",
+    "groupDescription": "Existing system, application, and custom log files",
+    "usagetype": "EUC1-DataProcessing-Bytes",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "AmazonCloudWatch",
+    "operation": "PutLogEvents",
+    "version": "Current",
+    "group": "Ingested Logs",
+    "logsDestination": "Amazon CloudWatch Logs"
+   },
+   "sku": "XAE7GPNAZR6AWCQK"
+  },
+  "publicationDate": "2026-11-25T15:02:40Z",
+  "serviceCode": "AmazonCloudWatch",
+  "terms": {
+   "OnDemand": {
+    "XAE7GPNAZR6AWCQK.JRTCKXETXF": {
+     "priceDimensions": {
+      "XAE7GPNAZR6AWCQK.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "GB",
+       "endRange": "Inf",
+       "description": "$0.63 per GB custom log data ingested in Standard log class - EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "XAE7GPNAZR6AWCQK.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "0.6300000000"
+       }
+      }
+     },
+     "sku": "XAE7GPNAZR6AWCQK",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150240"
+ }
+]

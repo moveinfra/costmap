@@ -1,0 +1,62 @@
+[
+  {
+    "name": "advanced",
+    "per_gateway_bandwidth_mbps": 1000,
+    "per_gateway_max_connections": 250000,
+    "per_gateway_maximum_vpn_bandwidth_mbps": 500,
+    "server_number": 2,
+    "supported_features": [
+      "nat",
+      "vpn"
+    ],
+    "vpn_tunnel_amount": 10
+  },
+  {
+    "name": "development",
+    "per_gateway_bandwidth_mbps": 500,
+    "per_gateway_max_connections": 10000,
+    "per_gateway_maximum_vpn_bandwidth_mbps": 100,
+    "server_number": 1,
+    "supported_features": [
+      "nat",
+      "vpn"
+    ],
+    "vpn_tunnel_amount": 1
+  },
+  {
+    "name": "essentials",
+    "per_gateway_bandwidth_mbps": 500,
+    "per_gateway_max_connections": 10000,
+    "per_gateway_maximum_vpn_bandwidth_mbps": 100,
+    "server_number": 1,
+    "supported_features": [
+      "nat",
+      "vpn"
+    ],
+    "vpn_tunnel_amount": 1
+  },
+  {
+    "name": "production",
+    "per_gateway_bandwidth_mbps": 1000,
+    "per_gateway_max_connections": 100000,
+    "per_gateway_maximum_vpn_bandwidth_mbps": 300,
+    "server_number": 2,
+    "supported_features": [
+      "nat",
+      "vpn"
+    ],
+    "vpn_tunnel_amount": 2
+  },
+  {
+    "name": "standard",
+    "per_gateway_bandwidth_mbps": 500,
+    "per_gateway_max_connections": 100000,
+    "per_gateway_maximum_vpn_bandwidth_mbps": 100,
+    "server_number": 2,
+    "supported_features": [
+      "nat",
+      "vpn"
+    ],
+    "vpn_tunnel_amount": 1
+  }
+]

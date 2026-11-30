@@ -1,0 +1,60 @@
+[
+  {
+    "control_plane_ip_filter": [],
+    "labels": [
+      {
+        "key": "example-key-1",
+        "value": "example-value-3"
+      },
+      {
+        "key": "example-key-8",
+        "value": "example-value-9"
+      }
+    ],
+    "name": "example-cluster-1",
+    "network": "03aaaaaa-bbbb-4ccc-8ddd-00000000000a",
+    "network_cidr": "192.0.2.64/27",
+    "node_groups": [
+      {
+        "count": 3,
+        "kubelet_args": [],
+        "labels": [
+          {
+            "key": "example-key-10",
+            "value": "example-value-11"
+          }
+        ],
+        "name": "example-node-group-1",
+        "plan": "4xCPU-8GB",
+        "ssh_keys": [
+          "ssh-rsa AAAAB3NzaC1yc2EAA[...]ptshi44x [email protected]",
+          "ssh-dss AAAAB3NzaC1kc3MAA[...]VHRzAA== [email protected]"
+        ],
+        "state": "running",
+        "storage": "01aaaaaa-bbbb-4ccc-8ddd-00000000000b",
+        "taints": [],
+        "anti_affinity": false,
+        "utility_network_access": true
+      }
+    ],
+    "state": "running",
+    "plan": "dev-md",
+    "private_node_groups": false,
+    "uuid": "3faaaaaa-bbbb-4ccc-8ddd-00000000000c",
+    "zone": "fi-hel2"
+  },
+  {
+    "control_plane_ip_filter": [
+      "0.0.0.0/0"
+    ],
+    "name": "example-cluster-2",
+    "network": "03aaaaaa-bbbb-4ccc-8ddd-00000000000a",
+    "network_cidr": "192.0.2.96/27",
+    "node_groups": [],
+    "state": "pending",
+    "plan": "prod-md-ha",
+    "private_node_groups": true,
+    "uuid": "3faaaaaa-bbbb-4ccc-8ddd-00000000000c",
+    "zone": "de-fra1"
+  }
+]

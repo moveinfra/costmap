@@ -1,0 +1,149 @@
+{
+ "findings": [
+  {
+   "resource_id": "arn:aws:ec2:eu-central-1:123456789012:instance/i-0a1b2c3d4e5f60002",
+   "account_name": "prod-aws",
+   "name": "batch-worker-<b>02</b>",
+   "kind_label": "EC2 instances",
+   "region": "eu-central-1",
+   "monthly": {
+    "micro": 335800000,
+    "currency": "USD"
+   },
+   "basis": "list",
+   "finding": {
+    "code": "ec2.idle",
+    "badge": "idle",
+    "title": "Looks idle: CPU peak under 5% and under 5 MB of network traffic a day.",
+    "evidence": "CPU peak 4.1% in 14 days; network 38 MB in and out in 14 days. Its volumes and IP addresses are listed separately.",
+    "saving_micro": 335800000,
+    "currency": "USD",
+    "saving_kind": "exact",
+    "rule_source": "aws"
+   },
+   "saving": {
+    "micro": 335800000,
+    "currency": "USD"
+   }
+  },
+  {
+   "resource_id": "arn:aws:rds:eu-central-1:123456789012:db:orders-db",
+   "account_name": "prod-aws",
+   "name": "orders-db",
+   "kind_label": "RDS instances",
+   "region": "eu-central-1",
+   "monthly": {
+    "micro": 339500000,
+    "currency": "USD"
+   },
+   "basis": "list",
+   "finding": {
+    "code": "rds.oversized",
+    "badge": "oversized",
+    "title": "A smaller instance class would cover the measured load.",
+    "evidence": "CPU maximum 43% over 14 days; db.m6g.medium has half the vCPUs.",
+    "saving_micro": 142350000,
+    "currency": "USD",
+    "saving_kind": "estimate",
+    "rule_source": "costmap"
+   },
+   "saving": {
+    "micro": 142350000,
+    "currency": "USD"
+   }
+  },
+  {
+   "resource_id": "arn:aws:ec2:eu-central-1:123456789012:volume/vol-0bbb0000000077b0",
+   "account_name": "prod-aws",
+   "name": "old-data",
+   "kind_label": "EBS volumes",
+   "region": "eu-central-1",
+   "monthly": {
+    "micro": 47600000,
+    "currency": "USD"
+   },
+   "basis": "list",
+   "finding": {
+    "code": "ebs.unattached",
+    "badge": "unattached",
+    "title": "Not attached to any instance.",
+    "evidence": "Volume state: available. 500 GiB gp3.",
+    "saving_micro": 47600000,
+    "currency": "USD",
+    "saving_kind": "exact",
+    "rule_source": "costmap"
+   },
+   "saving": {
+    "micro": 47600000,
+    "currency": "USD"
+   }
+  },
+  {
+   "resource_id": "arn:aws:ec2:eu-west-1:123456789012:instance/i-0a1b2c3d4e5f60003",
+   "account_name": "prod-aws",
+   "name": "staging-api",
+   "kind_label": "EC2 instances",
+   "region": "eu-west-1",
+   "monthly": {
+    "micro": 0,
+    "currency": "USD"
+   },
+   "basis": "free",
+   "finding": {
+    "code": "ec2.stopped",
+    "badge": "stopped",
+    "title": "Stopped since 2026-09-29; disks and Elastic IPs still bill.",
+    "evidence": "Stopped for 61 days. Attached in this scan: 1 volume, 0 Elastic IP addresses.",
+    "saving_micro": 8800000,
+    "currency": "USD",
+    "saving_kind": "estimate",
+    "rule_source": "costmap"
+   },
+   "saving": {
+    "micro": 8800000,
+    "currency": "USD"
+   }
+  },
+  {
+   "resource_id": "arn:aws:ec2:eu-central-1:123456789012:elastic-ip/eipalloc-0eee000000002222",
+   "account_name": "prod-aws",
+   "name": "eipalloc-…2222",
+   "kind_label": "Public IPv4 addresses",
+   "region": "eu-central-1",
+   "monthly": {
+    "micro": 3650000,
+    "currency": "USD"
+   },
+   "basis": "list",
+   "finding": {
+    "code": "eip.unassociated",
+    "badge": "unattached",
+    "title": "Elastic IP not in use.",
+    "evidence": "Not associated with a running resource. AWS charges an idle public IPv4 address the same hourly price as one in use.",
+    "saving_micro": 3650000,
+    "currency": "USD",
+    "saving_kind": "exact",
+    "rule_source": "costmap"
+   },
+   "saving": {
+    "micro": 3650000,
+    "currency": "USD"
+   }
+  }
+ ],
+ "saving_total": {
+  "micro": 538200000,
+  "currency": "USD"
+ },
+ "checked": [
+  "AWS: running EC2 instances with a CPU peak under 5% and under 5 MB of network traffic a day for 14 days",
+  "AWS: EC2 instances stopped for more than 30 days whose disks and Elastic IP addresses still bill",
+  "AWS: EBS volumes not attached to any instance",
+  "AWS: Elastic IP addresses that are not in use",
+  "UpCloud: storage devices not attached to any server",
+  "UpCloud: IP addresses not attached to any server"
+ ],
+ "not_checked": [
+  "AWS: older-generation EC2 instance types with a cheaper successor of the same size (only when the scan has the successor's price): not checked for 6 of 6 running EC2 instances, the scan does not say whether their type is of the current generation"
+ ]
+}

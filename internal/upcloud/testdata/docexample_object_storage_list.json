@@ -1,0 +1,82 @@
+[
+  {
+    "configured_status": "started",
+    "created_at": "2023-05-07T15:55:24.655776Z",
+    "custom_domains": [
+      {
+        "domain_name": "objects.example-company.com",
+        "mode": "api",
+        "type": "public"
+      },
+      {
+        "domain_name": "static.example-company.com",
+        "mode": "static-website",
+        "type": "public"
+      }
+    ],
+    "endpoints": [
+      {
+        "domain_name": "7mf5k.upcloudobjects.com",
+        "iam_url": "https://7mf5k.upcloudobjects.com:4443/iam",
+        "mode": "api",
+        "sts_url": "https://7mf5k.upcloudobjects.com:4443/sts",
+        "type": "public"
+      },
+      {
+        "domain_name": "7mf5k-private.upcloudobjects.com",
+        "iam_url": "https://7mf5k-private.upcloudobjects.com:4443/iam",
+        "mode": "api",
+        "sts_url": "https://7mf5k-private.upcloudobjects.com:4443/sts",
+        "type": "private"
+      },
+      {
+        "domain_name": "7mf5k-static.upcloudobjects.com",
+        "mode": "static-website",
+        "type": "public"
+      }
+    ],
+    "labels": [
+      {
+        "key": "example-key-6",
+        "value": "example-value-7"
+      }
+    ],
+    "name": "example-service",
+    "networks": [
+      {
+        "family": "IPv4",
+        "name": "example-public-network",
+        "type": "public"
+      },
+      {
+        "family": "IPv4",
+        "name": "example-name-2",
+        "type": "private",
+        "uuid": "03aaaaaa-bbbb-4ccc-8ddd-000000000008"
+      }
+    ],
+    "operational_state": "running",
+    "region": "europe-1",
+    "state_messages": [],
+    "static_websites": [
+      {
+        "bucket_name": "my-website",
+        "bucket_prefix": "",
+        "created_at": "2023-05-07T16:00:00.000000Z",
+        "domain_name": "7mf5k-static.upcloudobjects.com",
+        "enabled": true,
+        "error_pages": [],
+        "index_document": "index.html",
+        "spa_mode": false,
+        "updated_at": "2023-05-07T16:00:00.000000Z"
+      }
+    ],
+    "termination_protection": false,
+    "updated_at": "2023-05-07T21:38:15.757405Z",
+    "usage": {
+      "total_objects": 310499,
+      "total_size_bytes": 32414921734
+    },
+    "uuid": "12aaaaaa-bbbb-4ccc-8ddd-000000000009"
+  }
+]

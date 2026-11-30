@@ -1,0 +1,9 @@
+{
+  "server_size_limits": {
+    "core_number_max": 64,
+    "core_number_min": 1,
+    "memory_amount_max": 524288,
+    "memory_amount_min": 1024,
+    "memory_amount_step": 1024
+  }
+}

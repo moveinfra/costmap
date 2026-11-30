@@ -1,0 +1,84 @@
+[
+ {
+  "product": {
+   "productFamily": "Encryption Key",
+   "attributes": {
+    "regionCode": "eu-central-1",
+    "servicecode": "awskms",
+    "usagetype": "eu-central-1-KMS-Keys",
+    "locationType": "AWS Region",
+    "location": "EU (Frankfurt)",
+    "servicename": "AWS Key Management Service",
+    "operation": ""
+   },
+   "sku": "PK7D6SUW8TP3XWZU"
+  },
+  "publicationDate": "2026-11-25T15:02:14Z",
+  "serviceCode": "awskms",
+  "terms": {
+   "OnDemand": {
+    "PK7D6SUW8TP3XWZU.JRTCKXETXF": {
+     "priceDimensions": {
+      "PK7D6SUW8TP3XWZU.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Keys",
+       "endRange": "Inf",
+       "description": "$1 per customer managed KMS key version in EU (Frankfurt)",
+       "appliesTo": [],
+       "rateCode": "PK7D6SUW8TP3XWZU.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "1.0000000000"
+       }
+      }
+     },
+     "sku": "PK7D6SUW8TP3XWZU",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150214"
+ },
+ {
+  "product": {
+   "productFamily": "Encryption Key",
+   "attributes": {
+    "regionCode": "us-east-1",
+    "servicecode": "awskms",
+    "usagetype": "us-east-1-KMS-Keys",
+    "locationType": "AWS Region",
+    "location": "US East (N. Virginia)",
+    "servicename": "AWS Key Management Service",
+    "operation": ""
+   },
+   "sku": "U553K98XGDXCYHWS"
+  },
+  "publicationDate": "2026-11-25T15:02:14Z",
+  "serviceCode": "awskms",
+  "terms": {
+   "OnDemand": {
+    "U553K98XGDXCYHWS.JRTCKXETXF": {
+     "priceDimensions": {
+      "U553K98XGDXCYHWS.JRTCKXETXF.6YS6EN2CT7": {
+       "unit": "Keys",
+       "endRange": "Inf",
+       "description": "$1 per customer managed KMS key version in US East (N. Virginia)",
+       "appliesTo": [],
+       "rateCode": "U553K98XGDXCYHWS.JRTCKXETXF.6YS6EN2CT7",
+       "beginRange": "0",
+       "pricePerUnit": {
+        "USD": "1.0000000000"
+       }
+      }
+     },
+     "sku": "U553K98XGDXCYHWS",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "offerTermCode": "JRTCKXETXF",
+     "termAttributes": {}
+    }
+   }
+  },
+  "version": "20261125150214"
+ }
+]

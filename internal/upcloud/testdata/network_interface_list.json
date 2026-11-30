@@ -1,0 +1,27 @@
+{
+  "interfaces": {
+    "interface": [
+      {
+        "bootable": "no",
+        "ip_addresses": {
+          "ip_address": [
+            {
+              "address": "203.0.113.10",
+              "dhcp_provided": "yes",
+              "family": "IPv4",
+              "floating": "no",
+              "release_policy": "release"
+            }
+          ]
+        },
+        "labels": [],
+        "mac": "de:ad:be:ef:00:01",
+        "network": "03aaaaaa-bbbb-4ccc-8ddd-000000000003",
+        "server": "00aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "source_ip_filtering": "yes",
+        "type": "public",
+        "uuid": "18aaaaaa-bbbb-4ccc-8ddd-000000000004"
+      }
+    ]
+  }
+}

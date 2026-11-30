@@ -1,0 +1,24 @@
+{
+  "plans": [
+    {
+      "name": "starter_beta",
+      "repository_limit": 25,
+      "max_webhooks": 2,
+      "max_private_networks": 0,
+      "max_allowlist_entries": 80,
+      "private_access": false,
+      "rate_limit_rps": 50,
+      "replicas": 2
+    },
+    {
+      "name": "pro_beta",
+      "repository_limit": 500,
+      "max_webhooks": 500,
+      "max_private_networks": 5,
+      "max_allowlist_entries": 160,
+      "private_access": true,
+      "rate_limit_rps": 200,
+      "replicas": 2
+    }
+  ]
+}

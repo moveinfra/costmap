@@ -1,0 +1,6 @@
+{
+  "error": {
+    "error_code": "INVALID_SERVICE",
+    "error_message": "Service parameter is invalid"
+  }
+}

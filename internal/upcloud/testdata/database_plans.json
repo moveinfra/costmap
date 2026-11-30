@@ -1,0 +1,1522 @@
+{
+  "service_types": [
+    {
+      "type": "mysql",
+      "latest_version": "8.4.11",
+      "componentised": true,
+      "zones": [
+        "au-syd1",
+        "de-fra1",
+        "dk-cph1",
+        "es-mad1",
+        "fi-hel1",
+        "fi-hel2",
+        "nl-ams1",
+        "no-svg1",
+        "pl-waw1",
+        "se-sto1",
+        "sg-sin1",
+        "uk-lon1",
+        "us-chi1",
+        "us-nyc1",
+        "us-sjo1"
+      ],
+      "backup_tiers": [
+        "mini",
+        "regular",
+        "extended"
+      ],
+      "node_counts": [
+        1,
+        2,
+        3
+      ],
+      "compute_shapes": [
+        {
+          "compute": "rdb.development.1CPU-1GB",
+          "family": "development",
+          "cpu": 1,
+          "memory_gb": 1,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1
+          ],
+          "backups": [
+            "mini"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 10,
+                "max_gib": 50
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.development.1CPU-2GB",
+          "family": "development",
+          "cpu": 1,
+          "memory_gb": 2,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1
+          ],
+          "backups": [
+            "mini"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 10,
+                "max_gib": 50
+              },
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.development.1CPU-4GB",
+          "family": "development",
+          "cpu": 1,
+          "memory_gb": 4,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1
+          ],
+          "backups": [
+            "mini"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 10,
+                "max_gib": 50
+              },
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.2CPU-16GB",
+          "family": "memory",
+          "cpu": 2,
+          "memory_gb": 16,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 10,
+                "max_gib": 50
+              },
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.4CPU-32GB",
+          "family": "memory",
+          "cpu": 4,
+          "memory_gb": 32,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.8CPU-64GB",
+          "family": "memory",
+          "cpu": 8,
+          "memory_gb": 64,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.12CPU-96GB",
+          "family": "memory",
+          "cpu": 12,
+          "memory_gb": 96,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.16CPU-128GB",
+          "family": "memory",
+          "cpu": 16,
+          "memory_gb": 128,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.24CPU-192GB",
+          "family": "memory",
+          "cpu": 24,
+          "memory_gb": 192,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.32CPU-256GB",
+          "family": "memory",
+          "cpu": 32,
+          "memory_gb": 256,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.48CPU-384GB",
+          "family": "memory",
+          "cpu": 48,
+          "memory_gb": 384,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.64CPU-512GB",
+          "family": "memory",
+          "cpu": 64,
+          "memory_gb": 512,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.2CPU-8GB",
+          "family": "standard",
+          "cpu": 2,
+          "memory_gb": 8,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 10,
+                "max_gib": 50
+              },
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.4CPU-16GB",
+          "family": "standard",
+          "cpu": 4,
+          "memory_gb": 16,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 10,
+                "max_gib": 50
+              },
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.8CPU-32GB",
+          "family": "standard",
+          "cpu": 8,
+          "memory_gb": 32,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.12CPU-48GB",
+          "family": "standard",
+          "cpu": 12,
+          "memory_gb": 48,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.16CPU-64GB",
+          "family": "standard",
+          "cpu": 16,
+          "memory_gb": 64,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.24CPU-96GB",
+          "family": "standard",
+          "cpu": 24,
+          "memory_gb": 96,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.32CPU-128GB",
+          "family": "standard",
+          "cpu": 32,
+          "memory_gb": 128,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.48CPU-192GB",
+          "family": "standard",
+          "cpu": 48,
+          "memory_gb": 192,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.64CPU-256GB",
+          "family": "standard",
+          "cpu": 64,
+          "memory_gb": 256,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.80CPU-320GB",
+          "family": "standard",
+          "cpu": 80,
+          "memory_gb": 320,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "pg",
+      "latest_version": "19.0",
+      "componentised": true,
+      "zones": [
+        "au-syd1",
+        "de-fra1",
+        "dk-cph1",
+        "es-mad1",
+        "fi-hel1",
+        "fi-hel2",
+        "nl-ams1",
+        "no-svg1",
+        "pl-waw1",
+        "se-sto1",
+        "sg-sin1",
+        "uk-lon1",
+        "us-chi1",
+        "us-nyc1",
+        "us-sjo1"
+      ],
+      "backup_tiers": [
+        "mini",
+        "regular",
+        "extended"
+      ],
+      "node_counts": [
+        1,
+        2,
+        3
+      ],
+      "compute_shapes": [
+        {
+          "compute": "rdb.development.1CPU-1GB",
+          "family": "development",
+          "cpu": 1,
+          "memory_gb": 1,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1
+          ],
+          "backups": [
+            "mini"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 10,
+                "max_gib": 50
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.development.1CPU-2GB",
+          "family": "development",
+          "cpu": 1,
+          "memory_gb": 2,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1
+          ],
+          "backups": [
+            "mini"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 10,
+                "max_gib": 50
+              },
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.development.1CPU-4GB",
+          "family": "development",
+          "cpu": 1,
+          "memory_gb": 4,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1
+          ],
+          "backups": [
+            "mini"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 10,
+                "max_gib": 50
+              },
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.2CPU-16GB",
+          "family": "memory",
+          "cpu": 2,
+          "memory_gb": 16,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 10,
+                "max_gib": 50
+              },
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.4CPU-32GB",
+          "family": "memory",
+          "cpu": 4,
+          "memory_gb": 32,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.8CPU-64GB",
+          "family": "memory",
+          "cpu": 8,
+          "memory_gb": 64,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.12CPU-96GB",
+          "family": "memory",
+          "cpu": 12,
+          "memory_gb": 96,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.16CPU-128GB",
+          "family": "memory",
+          "cpu": 16,
+          "memory_gb": 128,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.24CPU-192GB",
+          "family": "memory",
+          "cpu": 24,
+          "memory_gb": 192,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.32CPU-256GB",
+          "family": "memory",
+          "cpu": 32,
+          "memory_gb": 256,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.48CPU-384GB",
+          "family": "memory",
+          "cpu": 48,
+          "memory_gb": 384,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.memory.64CPU-512GB",
+          "family": "memory",
+          "cpu": 64,
+          "memory_gb": 512,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.2CPU-8GB",
+          "family": "standard",
+          "cpu": 2,
+          "memory_gb": 8,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 10,
+                "max_gib": 50
+              },
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.4CPU-16GB",
+          "family": "standard",
+          "cpu": 4,
+          "memory_gb": 16,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 10,
+                "max_gib": 50
+              },
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.8CPU-32GB",
+          "family": "standard",
+          "cpu": 8,
+          "memory_gb": 32,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.12CPU-48GB",
+          "family": "standard",
+          "cpu": 12,
+          "memory_gb": 48,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.16CPU-64GB",
+          "family": "standard",
+          "cpu": 16,
+          "memory_gb": 64,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.24CPU-96GB",
+          "family": "standard",
+          "cpu": 24,
+          "memory_gb": 96,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.32CPU-128GB",
+          "family": "standard",
+          "cpu": 32,
+          "memory_gb": 128,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 80,
+                "max_gib": 400
+              },
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.48CPU-192GB",
+          "family": "standard",
+          "cpu": 48,
+          "memory_gb": 192,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.64CPU-256GB",
+          "family": "standard",
+          "cpu": 64,
+          "memory_gb": 256,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        },
+        {
+          "compute": "rdb.standard.80CPU-320GB",
+          "family": "standard",
+          "cpu": 80,
+          "memory_gb": 320,
+          "dynamic_storage_supported": true,
+          "node_counts": [
+            1,
+            2,
+            3
+          ],
+          "backups": [
+            "regular",
+            "extended"
+          ],
+          "storage": {
+            "step_gib": 10,
+            "dynamic_max_multiplier": 4,
+            "total_cap_gib": 7168,
+            "options": [
+              {
+                "base_gib": 500,
+                "max_gib": 2500
+              },
+              {
+                "base_gib": 3000,
+                "max_gib": 7168
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

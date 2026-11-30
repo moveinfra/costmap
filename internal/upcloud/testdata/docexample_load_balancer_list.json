@@ -1,0 +1,230 @@
+[
+  {
+    "backends": [
+      {
+        "created_at": "2022-10-04T16:11:14.569638Z",
+        "members": [
+          {
+            "backup": false,
+            "created_at": "2022-10-04T16:11:14.569638Z",
+            "enabled": true,
+            "ip": "192.0.2.11",
+            "max_sessions": 1000,
+            "name": "example-member-1",
+            "port": 8000,
+            "type": "static",
+            "updated_at": "2022-10-04T16:11:14.569638Z",
+            "weight": 100
+          },
+          {
+            "backup": false,
+            "created_at": "2022-10-04T16:11:14.569638Z",
+            "enabled": true,
+            "ip": "192.0.2.12",
+            "max_sessions": 500,
+            "name": "example-member-2",
+            "port": 8080,
+            "type": "static",
+            "updated_at": "2022-10-04T16:11:14.569638Z",
+            "weight": 50
+          }
+        ],
+        "name": "example-backend-1",
+        "properties": {
+          "health_check_expected_status": 200,
+          "health_check_fall": 5,
+          "health_check_interval": 10,
+          "health_check_rise": 5,
+          "health_check_tls_verify": false,
+          "health_check_type": "http",
+          "health_check_on_down": "",
+          "health_check_url": "/health",
+          "sticky_session_cookie_name": "x-session",
+          "sticky_session_cookie_attributes": "Secure; HttpOnly",
+          "timeout_server": 10,
+          "timeout_tunnel": 3600,
+          "tls_enabled": false,
+          "tls_verify": false,
+          "tls_use_system_ca": false
+        },
+        "updated_at": "2022-10-04T16:11:14.569638Z"
+      },
+      {
+        "created_at": "2022-10-04T16:11:14.569638Z",
+        "members": [
+          {
+            "backup": false,
+            "created_at": "2022-10-04T16:11:14.569638Z",
+            "enabled": true,
+            "ip": "",
+            "max_sessions": 1000,
+            "name": "member.example.com",
+            "port": 8000,
+            "type": "dynamic",
+            "updated_at": "2022-10-04T16:11:14.569638Z",
+            "weight": 100
+          }
+        ],
+        "name": "example-backend-2",
+        "properties": {
+          "health_check_expected_status": 200,
+          "health_check_fall": 3,
+          "health_check_interval": 10,
+          "health_check_rise": 3,
+          "health_check_tls_verify": false,
+          "health_check_type": "tcp",
+          "health_check_on_down": "",
+          "health_check_url": "/",
+          "sticky_session_cookie_name": "",
+          "sticky_session_cookie_attributes": "",
+          "timeout_server": 10,
+          "timeout_tunnel": 3600,
+          "tls_enabled": false,
+          "tls_verify": false,
+          "tls_use_system_ca": false
+        },
+        "resolver": "example-resolver",
+        "tls_configs": [],
+        "updated_at": "2022-10-04T16:11:14.569638Z"
+      }
+    ],
+    "configured_status": "started",
+    "created_at": "2022-10-04T16:11:14.569638Z",
+    "dns_name": "lb-0a498284629e4629a55d0415a6e89dda-1.upcloudlb.com",
+    "maintenance_dow": "sunday",
+    "maintenance_time": "20:01:01Z",
+    "frontends": [
+      {
+        "created_at": "2022-10-04T16:11:14.569638Z",
+        "default_backend": "example-backend-1",
+        "mode": "http",
+        "name": "example-frontend",
+        "networks": [
+          {
+            "name": "example-network-1"
+          }
+        ],
+        "port": 443,
+        "properties": {
+          "timeout_client": 5
+        },
+        "rules": [
+          {
+            "actions": [
+              {
+                "type": "use_backend",
+                "action_use_backend": {
+                  "backend": "example-backend-2"
+                }
+              }
+            ],
+            "created_at": "2022-10-04T16:11:14.569638Z",
+            "matchers": [
+              {
+                "type": "path",
+                "inverse": false,
+                "match_path": {
+                  "method": "exact",
+                  "value": "/app"
+                }
+              }
+            ],
+            "name": "example-rule-1",
+            "priority": 100,
+            "updated_at": "2022-10-04T16:11:14.569638Z"
+          }
+        ],
+        "tls_configs": [
+          {
+            "certificate_bundle_uuid": "0aaaaaaa-bbbb-4ccc-8ddd-000000000004",
+            "created_at": "2022-10-04T16:11:14.569638Z",
+            "name": "example-tls-config",
+            "updated_at": "2022-10-04T16:11:14.569638Z"
+          }
+        ],
+        "updated_at": "2022-10-04T16:11:14.569638Z"
+      }
+    ],
+    "labels": [
+      {
+        "key": "example-key-1",
+        "value": "example-value-3"
+      },
+      {
+        "key": "example-key-4",
+        "value": "example-value-5"
+      }
+    ],
+    "name": "example-service",
+    "networks": [
+      {
+        "created_at": "2022-10-04T16:11:14.569638Z",
+        "dns_name": "lb-0a498284629e4629a55d0415a6e89dda-1.upcloudlb.com",
+        "family": "IPv4",
+        "name": "example-network-1",
+        "type": "public",
+        "updated_at": "2022-10-04T16:11:14.569638Z"
+      },
+      {
+        "created_at": "2022-10-04T16:11:14.569638Z",
+        "dns_name": "lb-0a498284629e4629a55d0415a6e89dda-2.upcloudlb.com",
+        "family": "IPv4",
+        "name": "example-name-1",
+        "type": "private",
+        "updated_at": "2022-10-04T16:11:14.569638Z",
+        "uuid": "03aaaaaa-bbbb-4ccc-8ddd-000000000005"
+      }
+    ],
+    "nodes": [
+      {
+        "networks": [
+          {
+            "ip_addresses": [
+              {
+                "address": "203.0.113.12",
+                "listen": true
+              }
+            ],
+            "name": "example-network-1",
+            "type": "public"
+          },
+          {
+            "ip_addresses": [
+              {
+                "address": "192.0.2.13",
+                "listen": false
+              },
+              {
+                "address": "192.0.2.14",
+                "listen": true
+              }
+            ],
+            "name": "example-network-2",
+            "type": "private"
+          }
+        ],
+        "operational_state": "running"
+      }
+    ],
+    "operational_state": "pending",
+    "plan": "development",
+    "resolvers": [
+      {
+        "cache_invalid": 10,
+        "cache_valid": 180,
+        "created_at": "2022-10-04T16:11:14.569638Z",
+        "name": "example-resolver",
+        "nameservers": [
+          "192.0.2.11:53"
+        ],
+        "retries": 5,
+        "timeout": 30,
+        "timeout_retry": 10,
+        "updated_at": "2022-10-04T16:11:14.569638Z"
+      }
+    ],
+    "updated_at": "2022-10-04T16:36:09.933249Z",
+    "uuid": "0aaaaaaa-bbbb-4ccc-8ddd-000000000006",
+    "zone": "fi-hel1"
+  }
+]

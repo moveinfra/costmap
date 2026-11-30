@@ -1,0 +1,450 @@
+{
+ "currency": "USD",
+ "accounts": [
+  {
+   "id": "a:upcloud-9f8e7d",
+   "kind": "account",
+   "label": "upcloud-main",
+   "sub": "UpCloud acme_main",
+   "share": 1.0,
+   "monthly": {
+    "micro": 278677476,
+    "currency": "USD",
+    "converted": true
+   },
+   "billed": {
+    "micro": 155285200,
+    "currency": "USD",
+    "converted": true
+   },
+   "not_priced": 1,
+   "count": 8,
+   "basis": "list",
+   "children": [
+    {
+     "id": "a:upcloud-9f8e7d/c:compute",
+     "kind": "category",
+     "label": "Compute",
+     "share": 0.303759,
+     "children": [
+      {
+       "id": "a:upcloud-9f8e7d/c:compute/k:upcloud.server",
+       "kind": "kind",
+       "label": "Servers",
+       "share": 0.303759,
+       "children": [
+        {
+         "id": "a:upcloud-9f8e7d/r:00bb1111-2222-4333-8444-555566668888",
+         "kind": "resource",
+         "label": "db-fi-1",
+         "share": 0.202506,
+         "sub": "00bb1111",
+         "type": "4xCPU-8GB",
+         "zone": "fi-hel1",
+         "addr": "198.51.100.22",
+         "state": "started",
+         "resource": "00bb1111-2222-4333-8444-555566668888",
+         "basis": "list",
+         "monthly": {
+          "micro": 56433888,
+          "currency": "USD",
+          "converted": true
+         },
+         "billed": {
+          "micro": 54087250,
+          "currency": "USD",
+          "converted": true
+         },
+         "children": [
+          {
+           "id": "a:upcloud-9f8e7d/r:00bb1111-2222-4333-8444-555566668888/ref:01aa1111-2222-4333-8444-555566660002",
+           "kind": "ref",
+           "label": "db-data",
+           "share": 0,
+           "sub": "01aa1112",
+           "type": "maxiops 250 GB",
+           "zone": "fi-hel1",
+           "state": "online",
+           "resource": "01aa1111-2222-4333-8444-555566660002",
+           "basis": "list",
+           "ref_to": "→ Storage",
+           "monthly": {
+            "micro": 60543000,
+            "currency": "USD",
+            "converted": true
+           }
+          }
+         ]
+        },
+        {
+         "id": "a:upcloud-9f8e7d/r:00aa1111-2222-4333-8444-555566667777",
+         "kind": "resource",
+         "label": "web-fi-1",
+         "share": 0.101253,
+         "sub": "00aa1111",
+         "type": "2xCPU-4GB",
+         "zone": "fi-hel1",
+         "addr": "198.51.100.21",
+         "state": "started",
+         "resource": "00aa1111-2222-4333-8444-555566667777",
+         "basis": "list",
+         "monthly": {
+          "micro": 28216944,
+          "currency": "USD",
+          "converted": true
+         },
+         "billed": {
+          "micro": 27038200,
+          "currency": "USD",
+          "converted": true
+         },
+         "children": [
+          {
+           "id": "a:upcloud-9f8e7d/r:00aa1111-2222-4333-8444-555566667777/ref:ip/198.51.100.21",
+           "kind": "ref",
+           "label": "198.51.100.21",
+           "share": 0,
+           "type": "IPv4 public",
+           "zone": "fi-hel1",
+           "addr": "198.51.100.21",
+           "resource": "ip/198.51.100.21",
+           "basis": "list",
+           "ref_to": "→ Network",
+           "monthly": {
+            "micro": 3257604,
+            "currency": "USD",
+            "converted": true
+           }
+          },
+          {
+           "id": "a:upcloud-9f8e7d/r:00aa1111-2222-4333-8444-555566667777/ref:01aa1111-2222-4333-8444-555566660001",
+           "kind": "ref",
+           "label": "web-fi-1 disk",
+           "share": 0,
+           "sub": "01aa1111",
+           "type": "maxiops 80 GB",
+           "zone": "fi-hel1",
+           "state": "online",
+           "resource": "01aa1111-2222-4333-8444-555566660001",
+           "basis": "included",
+           "ref_to": "→ Storage",
+           "monthly": {
+            "micro": 0,
+            "currency": "USD"
+           }
+          }
+         ]
+        }
+       ],
+       "monthly": {
+        "micro": 84650832,
+        "currency": "USD",
+        "converted": true
+       },
+       "billed": {
+        "micro": 81125450,
+        "currency": "USD",
+        "converted": true
+       },
+       "count": 2,
+       "basis": "list"
+      }
+     ],
+     "monthly": {
+      "micro": 84650832,
+      "currency": "USD",
+      "converted": true
+     },
+     "billed": {
+      "micro": 81125450,
+      "currency": "USD",
+      "converted": true
+     },
+     "count": 2,
+     "basis": "list"
+    },
+    {
+     "id": "a:upcloud-9f8e7d/c:storage",
+     "kind": "category",
+     "label": "Storage",
+     "share": 0.217251,
+     "children": [
+      {
+       "id": "a:upcloud-9f8e7d/c:storage/k:upcloud.storage",
+       "kind": "kind",
+       "label": "Storage devices",
+       "share": 0.217251,
+       "children": [
+        {
+         "id": "a:upcloud-9f8e7d/r:01aa1111-2222-4333-8444-555566660002",
+         "kind": "resource",
+         "label": "db-data",
+         "share": 0.217251,
+         "sub": "01aa1112",
+         "type": "maxiops 250 GB",
+         "zone": "fi-hel1",
+         "state": "online",
+         "resource": "01aa1111-2222-4333-8444-555566660002",
+         "basis": "list",
+         "monthly": {
+          "micro": 60543000,
+          "currency": "USD",
+          "converted": true
+         },
+         "billed": {
+          "micro": 54152350,
+          "currency": "USD",
+          "converted": true
+         }
+        },
+        {
+         "id": "a:upcloud-9f8e7d/r:01aa1111-2222-4333-8444-555566660001",
+         "kind": "resource",
+         "label": "web-fi-1 disk",
+         "share": 0.0,
+         "sub": "01aa1111",
+         "type": "maxiops 80 GB",
+         "zone": "fi-hel1",
+         "state": "online",
+         "resource": "01aa1111-2222-4333-8444-555566660001",
+         "basis": "included",
+         "monthly": {
+          "micro": 0,
+          "currency": "USD"
+         }
+        }
+       ],
+       "monthly": {
+        "micro": 60543000,
+        "currency": "USD",
+        "converted": true
+       },
+       "billed": {
+        "micro": 54152350,
+        "currency": "USD",
+        "converted": true
+       },
+       "count": 2,
+       "basis": "list"
+      }
+     ],
+     "monthly": {
+      "micro": 60543000,
+      "currency": "USD",
+      "converted": true
+     },
+     "billed": {
+      "micro": 54152350,
+      "currency": "USD",
+      "converted": true
+     },
+     "count": 2,
+     "basis": "list"
+    },
+    {
+     "id": "a:upcloud-9f8e7d/c:network",
+     "kind": "category",
+     "label": "Network",
+     "share": 0.01169,
+     "children": [
+      {
+       "id": "a:upcloud-9f8e7d/c:network/k:upcloud.ip",
+       "kind": "kind",
+       "label": "IP addresses",
+       "share": 0.01169,
+       "children": [
+        {
+         "id": "a:upcloud-9f8e7d/r:ip/198.51.100.21",
+         "kind": "resource",
+         "label": "198.51.100.21",
+         "share": 0.01169,
+         "type": "IPv4 public",
+         "zone": "fi-hel1",
+         "addr": "198.51.100.21",
+         "resource": "ip/198.51.100.21",
+         "basis": "list",
+         "monthly": {
+          "micro": 3257604,
+          "currency": "USD",
+          "converted": true
+         }
+        }
+       ],
+       "monthly": {
+        "micro": 3257604,
+        "currency": "USD",
+        "converted": true
+       },
+       "count": 1,
+       "basis": "list"
+      },
+      {
+       "id": "a:upcloud-9f8e7d/c:network/k:upcloud.network",
+       "kind": "kind",
+       "label": "Private networks",
+       "share": 0.0,
+       "children": [
+        {
+         "id": "a:upcloud-9f8e7d/r:03cc1111-2222-4333-8444-555566660003",
+         "kind": "resource",
+         "label": "backend-net",
+         "share": 0.0,
+         "sub": "03cc1111",
+         "type": "private",
+         "zone": "fi-hel1",
+         "resource": "03cc1111-2222-4333-8444-555566660003",
+         "basis": "free",
+         "monthly": {
+          "micro": 0,
+          "currency": "USD"
+         }
+        }
+       ],
+       "monthly": {
+        "micro": 0,
+        "currency": "USD"
+       },
+       "count": 1,
+       "basis": "free"
+      }
+     ],
+     "monthly": {
+      "micro": 3257604,
+      "currency": "USD",
+      "converted": true
+     },
+     "count": 2,
+     "basis": "list"
+    },
+    {
+     "id": "a:upcloud-9f8e7d/c:databases",
+     "kind": "category",
+     "label": "Databases",
+     "share": 0.4673,
+     "children": [
+      {
+       "id": "a:upcloud-9f8e7d/c:databases/k:upcloud.database",
+       "kind": "kind",
+       "label": "Managed Databases",
+       "share": 0.4673,
+       "children": [
+        {
+         "id": "a:upcloud-9f8e7d/r:09dd1111-2222-4333-8444-555566660004",
+         "kind": "resource",
+         "label": "analytics-pg",
+         "share": 0.4673,
+         "sub": "09dd1111",
+         "type": "2x2xCPU-4GB-100GB",
+         "zone": "fi-hel1",
+         "addr": "analytics-pg.db.example.com",
+         "state": "running",
+         "resource": "09dd1111-2222-4333-8444-555566660004",
+         "basis": "list",
+         "monthly": {
+          "micro": 130226040,
+          "currency": "USD",
+          "converted": true
+         }
+        }
+       ],
+       "monthly": {
+        "micro": 130226040,
+        "currency": "USD",
+        "converted": true
+       },
+       "count": 1,
+       "basis": "list"
+      }
+     ],
+     "monthly": {
+      "micro": 130226040,
+      "currency": "USD",
+      "converted": true
+     },
+     "count": 1,
+     "basis": "list"
+    },
+    {
+     "id": "a:upcloud-9f8e7d/notpriced",
+     "kind": "notpriced",
+     "label": "Not priced",
+     "share": 0,
+     "children": [
+      {
+       "id": "a:upcloud-9f8e7d/np:0aee1111-2222-4333-8444-555566660005",
+       "kind": "resource",
+       "label": "media",
+       "share": 0,
+       "sub": "Managed Object Storage",
+       "zone": "europe-1",
+       "state": "running",
+       "resource": "0aee1111-2222-4333-8444-555566660005",
+       "basis": "none",
+       "note": "The UpCloud price list has no entry \"managed_object_storage_250GB\".",
+       "not_priced": 1
+      }
+     ],
+     "not_priced": 1,
+     "count": 1,
+     "basis": "none"
+    },
+    {
+     "id": "a:upcloud-9f8e7d/unseen",
+     "kind": "unseen",
+     "label": "Billed this month, no longer present",
+     "count": 1,
+     "share": 0,
+     "children": [
+      {
+       "id": "a:upcloud-9f8e7d/u:0bff1111-2222-4333-8444-555566660006",
+       "kind": "unseen",
+       "label": "tmp-loadtest",
+       "share": 0,
+       "sub": "0bff1111",
+       "type": "8xCPU-32GB",
+       "zone": "de-fra1",
+       "resource": "0bff1111-2222-4333-8444-555566660006",
+       "billed": {
+        "micro": 20007400,
+        "currency": "USD",
+        "converted": true
+       }
+      }
+     ],
+     "billed": {
+      "micro": 20007400,
+      "currency": "USD",
+      "converted": true
+     }
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "monthly": {
+   "micro": 278677476,
+   "currency": "USD",
+   "converted": true
+  },
+  "not_priced": 1,
+  "gaps": 0,
+  "findings": 0,
+  "resources": 8,
+  "at_least": false,
+  "fx_rate": 1.085,
+  "fx_date": "2026-11-27",
+  "billed": {
+   "micro": 155285200,
+   "currency": "USD",
+   "converted": true
+  },
+  "billed_period": "2026-11"
+ },
+ "notes": [
+  "upcloud-main: The billed amount is UpCloud's billing summary for the whole account and includes resources deleted this month.",
+  "Prices as of 2026-11-27 (oldest price data used).",
+  "No estimate covers data transfer (for EC2 instances, outbound traffic is shown only as an \"up to\" upper bound outside the total), request, I/O and other usage-based charges unless a line shows measured usage, taxes, support plans, credits, private discounts, Savings Plans, Reserved Instances, free tier or Marketplace charges. The detail of a resource lists the lines its estimate is made of."
+ ],
+ "hours": "672 for server plans, 720 otherwise",
+ "scan_time": "2026-11-29T21:26:19Z"
+}

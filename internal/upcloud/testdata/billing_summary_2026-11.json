@@ -1,0 +1,560 @@
+{
+  "currency": "EUR",
+  "managed_databases": {
+    "managed_database": {
+      "resources": [
+        {
+          "amount": 0.04167,
+          "details": [
+            {
+              "amount": 0.04167,
+              "hours": 1,
+              "labels": [
+                {
+                  "key": "example-key-13",
+                  "value": "example-value-14"
+                }
+              ],
+              "plan": "1x1xCPU-2GB-25GB",
+              "zone": "de-fra1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "09aaaaaa-bbbb-4ccc-8ddd-000000000010"
+        }
+      ],
+      "total_amount": 0.04167
+    },
+    "total_amount": 0.04167
+  },
+  "managed_object_storages": {
+    "managed_object_storage": {
+      "resources": [
+        {
+          "amount": 0.00694,
+          "details": [
+            {
+              "amount": 0.00694,
+              "billable_size_gib": 250,
+              "hours": 1,
+              "labels": [
+                {
+                  "key": "example-key-13",
+                  "value": "example-value-15"
+                }
+              ],
+              "zone": "fi-hel2"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "12aaaaaa-bbbb-4ccc-8ddd-000000000011"
+        },
+        {
+          "amount": 0.09027,
+          "details": [
+            {
+              "amount": 0.09027,
+              "billable_size_gib": 250,
+              "hours": 13,
+              "zone": "fi-hel2"
+            }
+          ],
+          "hours": 13,
+          "resource_id": "12aaaaaa-bbbb-4ccc-8ddd-000000000012"
+        },
+        {
+          "amount": 2.76371,
+          "details": [
+            {
+              "amount": 2.76371,
+              "billable_size_gib": 250,
+              "hours": 398,
+              "labels": [
+                {
+                  "key": "example-key-13",
+                  "value": "example-value-16"
+                }
+              ],
+              "zone": "fi-hel2"
+            }
+          ],
+          "hours": 398,
+          "resource_id": "12aaaaaa-bbbb-4ccc-8ddd-000000000013"
+        },
+        {
+          "amount": 0.02083,
+          "details": [
+            {
+              "amount": 0.02083,
+              "billable_size_gib": 250,
+              "hours": 3,
+              "zone": "fi-hel2"
+            }
+          ],
+          "hours": 3,
+          "resource_id": "12aaaaaa-bbbb-4ccc-8ddd-000000000014"
+        },
+        {
+          "amount": 0.00694,
+          "details": [
+            {
+              "amount": 0.00694,
+              "billable_size_gib": 250,
+              "hours": 1,
+              "labels": [
+                {
+                  "key": "example-key-13",
+                  "value": "example-value-14"
+                }
+              ],
+              "zone": "fi-hel2"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "12aaaaaa-bbbb-4ccc-8ddd-000000000015"
+        },
+        {
+          "amount": 0.00694,
+          "details": [
+            {
+              "amount": 0.00694,
+              "billable_size_gib": 250,
+              "hours": 1,
+              "zone": "fi-hel2"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "12aaaaaa-bbbb-4ccc-8ddd-000000000016"
+        }
+      ],
+      "total_amount": 2.89563
+    },
+    "total_amount": 2.89563
+  },
+  "servers": {
+    "server": {
+      "resources": [
+        {
+          "amount": 0.02009,
+          "details": [
+            {
+              "amount": 0.02009,
+              "hours": 3,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 3,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000017"
+        },
+        {
+          "amount": 0.10714,
+          "details": [
+            {
+              "amount": 0.10714,
+              "hours": 16,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 16,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000018"
+        },
+        {
+          "amount": 0.0067,
+          "details": [
+            {
+              "amount": 0.0067,
+              "hours": 1,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000019"
+        },
+        {
+          "amount": 0.01205,
+          "details": [
+            {
+              "amount": 0.01205,
+              "hours": 1,
+              "plan": "1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-00000000001a"
+        },
+        {
+          "amount": 0.0067,
+          "details": [
+            {
+              "amount": 0.0067,
+              "hours": 1,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-00000000001b"
+        },
+        {
+          "amount": 0.0067,
+          "details": [
+            {
+              "amount": 0.0067,
+              "hours": 1,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-00000000001c"
+        },
+        {
+          "amount": 0.10714,
+          "details": [
+            {
+              "amount": 0.10714,
+              "hours": 16,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 16,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-00000000001d"
+        },
+        {
+          "amount": 0.01235,
+          "details": [
+            {
+              "amount": 0.01235,
+              "hours": 1,
+              "labels": [
+                {
+                  "key": "example-key-13",
+                  "value": "example-value-15"
+                }
+              ],
+              "plan": "1xCPU-1GB",
+              "zone": "de-fra1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-00000000001e"
+        },
+        {
+          "amount": 0.0067,
+          "details": [
+            {
+              "amount": 0.0067,
+              "hours": 1,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-00000000001f"
+        },
+        {
+          "amount": 0.0067,
+          "details": [
+            {
+              "amount": 0.0067,
+              "hours": 1,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000020"
+        },
+        {
+          "amount": 0.01235,
+          "details": [
+            {
+              "amount": 0.01235,
+              "hours": 1,
+              "labels": [
+                {
+                  "key": "example-key-13",
+                  "value": "example-value-14"
+                }
+              ],
+              "plan": "1xCPU-1GB",
+              "zone": "de-fra1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000021"
+        },
+        {
+          "amount": 0.0067,
+          "details": [
+            {
+              "amount": 0.0067,
+              "hours": 1,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000022"
+        },
+        {
+          "amount": 0.0067,
+          "details": [
+            {
+              "amount": 0.0067,
+              "hours": 1,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000023"
+        },
+        {
+          "amount": 0.0067,
+          "details": [
+            {
+              "amount": 0.0067,
+              "hours": 1,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000024"
+        },
+        {
+          "amount": 0.01235,
+          "details": [
+            {
+              "amount": 0.01235,
+              "hours": 1,
+              "labels": [
+                {
+                  "key": "example-key-13",
+                  "value": "example-value-17"
+                }
+              ],
+              "plan": "1xCPU-1GB",
+              "zone": "de-fra1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000025"
+        },
+        {
+          "amount": 0.10714,
+          "details": [
+            {
+              "amount": 0.10714,
+              "hours": 16,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 16,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000026"
+        },
+        {
+          "amount": 0.10714,
+          "details": [
+            {
+              "amount": 0.10714,
+              "hours": 16,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 16,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000027"
+        },
+        {
+          "amount": 0.0067,
+          "details": [
+            {
+              "amount": 0.0067,
+              "hours": 1,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000028"
+        },
+        {
+          "amount": 0.0067,
+          "details": [
+            {
+              "amount": 0.0067,
+              "hours": 1,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000029"
+        },
+        {
+          "amount": 0.0067,
+          "details": [
+            {
+              "amount": 0.0067,
+              "hours": 1,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-00000000002a"
+        },
+        {
+          "amount": 0.0067,
+          "details": [
+            {
+              "amount": 0.0067,
+              "hours": 1,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-00000000002b"
+        },
+        {
+          "amount": 0.01205,
+          "details": [
+            {
+              "amount": 0.01205,
+              "hours": 1,
+              "plan": "1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-00000000002c"
+        },
+        {
+          "amount": 7.7701,
+          "details": [
+            {
+              "amount": 7.7701,
+              "firewall": "0",
+              "hours": 672,
+              "plan": "1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 672,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000001"
+        },
+        {
+          "amount": 0.02009,
+          "details": [
+            {
+              "amount": 0.02009,
+              "hours": 3,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 3,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-00000000002d"
+        },
+        {
+          "amount": 2.15463,
+          "details": [
+            {
+              "amount": 2.15463,
+              "hours": 181,
+              "plan": "DEV-1xCPU-2GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 181,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-00000000002e"
+        },
+        {
+          "amount": 0.02009,
+          "details": [
+            {
+              "amount": 0.02009,
+              "hours": 3,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 3,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-00000000002f"
+        },
+        {
+          "amount": 0.02009,
+          "details": [
+            {
+              "amount": 0.02009,
+              "hours": 3,
+              "plan": "DEV-1xCPU-1GB",
+              "zone": "fi-hel1"
+            }
+          ],
+          "hours": 3,
+          "resource_id": "00aaaaaa-bbbb-4ccc-8ddd-000000000030"
+        }
+      ],
+      "total_amount": 10.5752
+    },
+    "total_amount": 10.5752
+  },
+  "storages": {
+    "storage": {
+      "resources": [
+        {
+          "amount": 0.0031,
+          "details": [
+            {
+              "amount": 0.0031,
+              "hours": 1,
+              "size": 10,
+              "zone": "de-fra1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "01aaaaaa-bbbb-4ccc-8ddd-000000000031"
+        },
+        {
+          "amount": 0.0031,
+          "details": [
+            {
+              "amount": 0.0031,
+              "hours": 1,
+              "size": 10,
+              "zone": "de-fra1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "01aaaaaa-bbbb-4ccc-8ddd-000000000032"
+        },
+        {
+          "amount": 0.0031,
+          "details": [
+            {
+              "amount": 0.0031,
+              "hours": 1,
+              "size": 10,
+              "zone": "de-fra1"
+            }
+          ],
+          "hours": 1,
+          "resource_id": "01aaaaaa-bbbb-4ccc-8ddd-000000000033"
+        }
+      ],
+      "total_amount": 0.0093
+    },
+    "total_amount": 0.0093
+  },
+  "total_amount": 13.5218
+}

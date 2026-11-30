@@ -1,0 +1,125 @@
+[
+  {
+    "addresses": [
+      {
+        "address": "203.0.113.10",
+        "name": "public-ip-1"
+      }
+    ],
+    "configured_status": "started",
+    "created_at": "2022-12-01T09:04:08.529138Z",
+    "features": [
+      "nat",
+      "vpn"
+    ],
+    "connections": [
+      {
+        "uuid": "10aaaaaa-bbbb-4ccc-8ddd-000000000001",
+        "name": "example-connection",
+        "type": "ipsec",
+        "local_routes": [
+          {
+            "name": "upcloud-example-route",
+            "type": "static",
+            "static_network": "192.0.2.0/27"
+          }
+        ],
+        "remote_routes": [
+          {
+            "name": "remote-example-route",
+            "type": "static",
+            "static_network": "192.0.2.32/27"
+          }
+        ],
+        "tunnels": [
+          {
+            "local_address": {
+              "name": "public-ip-1"
+            },
+            "name": "example-tunnel-1",
+            "uuid": "10aaaaaa-bbbb-4ccc-8ddd-000000000002",
+            "remote_address": {
+              "address": "203.0.113.11"
+            },
+            "ipsec": {
+              "authentication": {
+                "authentication": "psk"
+              },
+              "child_rekey_time": 1440,
+              "dpd_delay": 30,
+              "dpd_timeout": 120,
+              "ike_lifetime": 86400,
+              "phase1_algorithms": [
+                "aes128gcm128",
+                "aes256gcm128"
+              ],
+              "phase1_dh_group_numbers": [
+                14,
+                16,
+                18,
+                19,
+                20,
+                21
+              ],
+              "phase1_integrity_algorithms": [
+                "aes128gmac",
+                "aes256gmac",
+                "sha256",
+                "sha384",
+                "sha512"
+              ],
+              "phase2_algorithms": [
+                "aes128gcm128",
+                "aes256gcm128"
+              ],
+              "phase2_dh_group_numbers": [
+                14,
+                16,
+                18,
+                19,
+                20,
+                21
+              ],
+              "phase2_integrity_algorithms": [
+                "aes128gmac",
+                "aes256gmac",
+                "sha256",
+                "sha384",
+                "sha512"
+              ],
+              "rekey_time": 14400
+            },
+            "tunnel_healthy": true,
+            "tunnel_up": true,
+            "tunnel_internal_ip": "192.0.2.10",
+            "internal_peer_ping_interval": 0,
+            "operational_state": "established",
+            "created_at": "2022-12-01T09:04:08.529138Z",
+            "updated_at": "2022-12-01T19:04:08.529138Z"
+          }
+        ],
+        "created_at": "2022-12-01T09:04:08.529138Z",
+        "updated_at": "2022-12-01T19:04:08.529138Z"
+      }
+    ],
+    "name": "example-gateway",
+    "operational_state": "running",
+    "plan": "production",
+    "routers": [
+      {
+        "created_at": "2022-12-01T09:04:08.529138Z",
+        "uuid": "10aaaaaa-bbbb-4ccc-8ddd-000000000001"
+      }
+    ],
+    "labels": [
+      {
+        "key": "example-key-1",
+        "value": "example-value-2"
+      }
+    ],
+    "automatic_tunnel_internal_ip_allocation": true,
+    "updated_at": "2022-12-01T19:04:08.529138Z",
+    "uuid": "10aaaaaa-bbbb-4ccc-8ddd-000000000003",
+    "zone": "fi-hel1"
+  }
+]

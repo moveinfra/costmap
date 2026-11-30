@@ -1,0 +1,36 @@
+{
+  "routers": {
+    "router": [
+      {
+        "attached_network_gateways": [],
+        "attached_networks": {
+          "network": [
+            {
+              "uuid": "03aaaaaa-bbbb-4ccc-8ddd-00000000000c"
+            }
+          ]
+        },
+        "labels": [],
+        "name": "Utility network router for zone de-fra1",
+        "static_routes": [],
+        "type": "service",
+        "uuid": "04aaaaaa-bbbb-4ccc-8ddd-00000000000b"
+      },
+      {
+        "attached_network_gateways": [],
+        "attached_networks": {
+          "network": [
+            {
+              "uuid": "03aaaaaa-bbbb-4ccc-8ddd-00000000000e"
+            }
+          ]
+        },
+        "labels": [],
+        "name": "Utility network router for zone fi-hel1",
+        "static_routes": [],
+        "type": "service",
+        "uuid": "04aaaaaa-bbbb-4ccc-8ddd-00000000000d"
+      }
+    ]
+  }
+}

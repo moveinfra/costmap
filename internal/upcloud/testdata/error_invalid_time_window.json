@@ -1,0 +1,6 @@
+{
+  "error": {
+    "error_code": "INVALID_TIME_WINDOW_SIZE",
+    "error_message": "Days between FROM and TO can't be over 31 days."
+  }
+}

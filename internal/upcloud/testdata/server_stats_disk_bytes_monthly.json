@@ -1,0 +1,24 @@
+{
+  "stats": {
+    "monthly": {
+      "summary": {
+        "variable": [
+          {
+            "average": "15 KiBps",
+            "current": "1.5 KiBps",
+            "maximum": "196 KiBps",
+            "title": "Read",
+            "total": "37 GiB"
+          },
+          {
+            "average": "15 KiBps",
+            "current": "7.5 KiBps",
+            "maximum": "231 KiBps",
+            "title": "Write",
+            "total": "38 GiB"
+          }
+        ]
+      }
+    }
+  }
+}

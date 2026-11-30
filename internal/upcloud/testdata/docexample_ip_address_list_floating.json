@@ -1,0 +1,70 @@
+{
+  "ip_addresses": {
+    "ip_address": [
+      {
+        "access": "utility",
+        "address": "192.0.2.16",
+        "family": "IPv4",
+        "ptr_record": "",
+        "server": "00aaaaaa-bbbb-4ccc-8ddd-000000000013",
+        "mac": "mm:mm:mm:mm:mm:m1",
+        "floating": "no",
+        "release_policy": "release",
+        "zone": "fi-hel2"
+      },
+      {
+        "access": "utility",
+        "address": "192.0.2.17",
+        "family": "IPv4",
+        "ptr_record": "",
+        "server": "00aaaaaa-bbbb-4ccc-8ddd-000000000014",
+        "mac": "mm:mm:mm:mm:mm:m2",
+        "floating": "no",
+        "release_policy": "keep",
+        "zone": "de-fra1"
+      },
+      {
+        "access": "public",
+        "address": "x.x.x.x",
+        "family": "IPv4",
+        "part_of_plan": "yes",
+        "ptr_record": "x-x-x-x.de-fra1.upcloud.host",
+        "server": "00aaaaaa-bbbb-4ccc-8ddd-000000000013",
+        "mac": "mm:mm:mm:mm:mm:m1",
+        "floating": "yes",
+        "release_policy": "release",
+        "zone": "de-fra1"
+      },
+      {
+        "access": "public",
+        "address": "xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx",
+        "family": "IPv6",
+        "ptr_record": "xxxx-xxxx-xxxx-xxxx-xxxx-xxxx-xxxx-xxxx.fi-hel1.upcloud.host",
+        "server": "00aaaaaa-bbbb-4ccc-8ddd-000000000014",
+        "mac": "mm:mm:mm:mm:mm:m3",
+        "floating": "no",
+        "release_policy": "release",
+        "zone": "fi-hel1"
+      },
+      {
+        "access": "public",
+        "address": "y.y.y.y",
+        "family": "IPv4",
+        "ptr_record": "y-y-y-y.nl-ams1.upcloud.host",
+        "floating": "yes",
+        "release_policy": "keep",
+        "zone": "nl-ams1"
+      },
+      {
+        "access": "public",
+        "address": "z.z.z.z",
+        "family": "IPv4",
+        "ptr_record": "z-z-z-z.nl-ams1.upcloud.host",
+        "floating": "yes",
+        "release_policy": "keep",
+        "is_delegated": "yes",
+        "zone": "nl-ams1"
+      }
+    ]
+  }
+}

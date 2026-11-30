@@ -1,0 +1,206 @@
+{
+  "stats": {
+    "stat": [
+      {
+        "accumulated_quota_bytes": 1663174954421,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 1360248,
+        "start_time": "2026-11-28T00:00:00Z",
+        "total_sent_bytes": 22661151046
+      },
+      {
+        "accumulated_quota_bytes": 1664811132438,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 849116,
+        "start_time": "2026-11-28T01:00:00Z",
+        "total_sent_bytes": 22662000162
+      },
+      {
+        "accumulated_quota_bytes": 1666447310455,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 1064013,
+        "start_time": "2026-11-28T02:00:00Z",
+        "total_sent_bytes": 22663064175
+      },
+      {
+        "accumulated_quota_bytes": 1668083488472,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 1159504,
+        "start_time": "2026-11-28T03:00:00Z",
+        "total_sent_bytes": 22664223679
+      },
+      {
+        "accumulated_quota_bytes": 1669719666489,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 851353,
+        "start_time": "2026-11-28T04:00:00Z",
+        "total_sent_bytes": 22665075032
+      },
+      {
+        "accumulated_quota_bytes": 1671355844506,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 2309486,
+        "start_time": "2026-11-28T05:00:00Z",
+        "total_sent_bytes": 22667384518
+      },
+      {
+        "accumulated_quota_bytes": 1672992022523,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 1819171,
+        "start_time": "2026-11-28T06:00:00Z",
+        "total_sent_bytes": 22669203689
+      },
+      {
+        "accumulated_quota_bytes": 1674628200540,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 1347941,
+        "start_time": "2026-11-28T07:00:00Z",
+        "total_sent_bytes": 22670551630
+      },
+      {
+        "accumulated_quota_bytes": 1676264378557,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 2339064,
+        "start_time": "2026-11-28T08:00:00Z",
+        "total_sent_bytes": 22672890694
+      },
+      {
+        "accumulated_quota_bytes": 1677900556574,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 2027048,
+        "start_time": "2026-11-28T09:00:00Z",
+        "total_sent_bytes": 22674917742
+      },
+      {
+        "accumulated_quota_bytes": 1679536734591,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 2287625,
+        "start_time": "2026-11-28T10:00:00Z",
+        "total_sent_bytes": 22677205367
+      },
+      {
+        "accumulated_quota_bytes": 1681172912608,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 2954302,
+        "start_time": "2026-11-28T11:00:00Z",
+        "total_sent_bytes": 22680159669
+      },
+      {
+        "accumulated_quota_bytes": 1682809090625,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 1532051,
+        "start_time": "2026-11-28T12:00:00Z",
+        "total_sent_bytes": 22681691720
+      },
+      {
+        "accumulated_quota_bytes": 1684445268642,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 1499041,
+        "start_time": "2026-11-28T13:00:00Z",
+        "total_sent_bytes": 22683190761
+      },
+      {
+        "accumulated_quota_bytes": 1686081446659,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 1220208,
+        "start_time": "2026-11-28T14:00:00Z",
+        "total_sent_bytes": 22684410969
+      },
+      {
+        "accumulated_quota_bytes": 1687717624676,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 1308241,
+        "start_time": "2026-11-28T15:00:00Z",
+        "total_sent_bytes": 22685719210
+      },
+      {
+        "accumulated_quota_bytes": 1689353802693,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 910300,
+        "start_time": "2026-11-28T16:00:00Z",
+        "total_sent_bytes": 22686629510
+      },
+      {
+        "accumulated_quota_bytes": 1690989980710,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 1046298,
+        "start_time": "2026-11-28T17:00:00Z",
+        "total_sent_bytes": 22687675808
+      },
+      {
+        "accumulated_quota_bytes": 1692626158727,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 1367100,
+        "start_time": "2026-11-28T18:00:00Z",
+        "total_sent_bytes": 22689042908
+      },
+      {
+        "accumulated_quota_bytes": 1694262336744,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 1131086,
+        "start_time": "2026-11-28T19:00:00Z",
+        "total_sent_bytes": 22690173994
+      },
+      {
+        "accumulated_quota_bytes": 1695898514761,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 6206386,
+        "start_time": "2026-11-28T20:00:00Z",
+        "total_sent_bytes": 22696380380
+      },
+      {
+        "accumulated_quota_bytes": 1697534692778,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 1633778,
+        "start_time": "2026-11-28T21:00:00Z",
+        "total_sent_bytes": 22698014158
+      },
+      {
+        "accumulated_quota_bytes": 1699170870795,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 1414255,
+        "start_time": "2026-11-28T22:00:00Z",
+        "total_sent_bytes": 22699428413
+      },
+      {
+        "accumulated_quota_bytes": 1700807048812,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 1173289,
+        "start_time": "2026-11-28T23:00:00Z",
+        "total_sent_bytes": 22700601702
+      },
+      {
+        "accumulated_quota_bytes": 1702443226829,
+        "projected_monthly_quota_bytes": 1779343593628,
+        "quota_increase_bytes": 1636178017,
+        "sent_bytes": 1455978,
+        "start_time": "2026-11-29T00:00:00Z",
+        "total_sent_bytes": 22702057680
+      }
+    ]
+  }
+}
