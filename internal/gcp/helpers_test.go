@@ -31,6 +31,9 @@ type fakeGoogle struct {
 	reqs     []*http.Request
 	paths    []string
 	quota    []string // X-Goog-User-Project of each request
+	// denyQuota, when set, is a quota project Google refuses (USER_PROJECT_DENIED), as for an account that may read a
+	// project but not bill requests to it.
+	denyQuota string
 }
 
 func newFakeGoogle(t *testing.T) *fakeGoogle {
@@ -99,6 +102,11 @@ func (f *fakeGoogle) serve(w http.ResponseWriter, r *http.Request) {
 	}
 	if r.Header.Get("Authorization") != "Bearer test-token" {
 		f.t.Errorf("%s: no bearer token", r.URL.Path)
+	}
+	if f.denyQuota != "" && r.Header.Get("X-Goog-User-Project") == f.denyQuota {
+		w.WriteHeader(http.StatusForbidden)
+		_, _ = w.Write([]byte(`{"error":{"code":403,"message":"Caller does not have required permission to use project ` + f.denyQuota + `.","status":"PERMISSION_DENIED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"USER_PROJECT_DENIED","domain":"googleapis.com"}]}}`))
+		return
 	}
 	if override != "" {
 		w.WriteHeader(http.StatusForbidden)
@@ -181,7 +189,7 @@ var testNow = time.Date(2026, 11, 30, 12, 30, 0, 0, time.UTC)
 // testProvider is the provider against the fake, with user credentials unless user is false.
 func testProvider(t *testing.T, f *fakeGoogle, user bool) (*Provider, *[]call) {
 	t.Helper()
-	p := newProvider(t.TempDir())
+	p := newProvider(t.TempDir(), nil)
 	p.creds = testCreds(user)
 	p.ep = f.endpoints()
 	p.now = func() time.Time { return testNow }

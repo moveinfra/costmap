@@ -498,8 +498,16 @@ func TestDemoIsWiredToNothingReal(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if b.provs["aws"] == nil || b.provs["upcloud"] == nil || b.deps().AWSProfiles == nil || b.deps().AWSSetup == nil || b.deps().Edition != b.ed {
-		t.Error("the normal wiring lost a provider, the profile list, the AWS setup or the edition")
+	if b.provs["aws"] == nil || b.provs["upcloud"] == nil || b.provs["gcp"] == nil || b.deps().AWSProfiles == nil || b.deps().Edition != b.ed {
+		t.Error("the normal wiring lost a provider, the profile list or the edition")
+	}
+	// The automatic ways (they run this computer's AWS and Google tools) only in the Mac app.
+	if d := b.deps(); d.App || d.AWSSetup != nil || d.GCPLogin != nil {
+		t.Error("the browser page got the automatic ways")
+	}
+	b.inApp = true
+	if d := b.deps(); !d.App || d.AWSSetup == nil || d.GCPLogin == nil {
+		t.Error("the Mac app page lost the automatic ways")
 	}
 }
 

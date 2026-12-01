@@ -41,10 +41,12 @@ type Provider struct {
 }
 
 // New returns the Google Cloud provider. cacheDir holds the cached price catalog (as the AWS price lists).
-func New(cacheDir string) provider.Provider { return newProvider(cacheDir) }
+// New returns the Google Cloud provider. secret resolves the service-account key of an account added the manual way
+// (config.Account.SecretRef, kept in the OS keychain); it is called at every check and scan.
+func New(cacheDir string, secret SecretFunc) provider.Provider { return newProvider(cacheDir, secret) }
 
-func newProvider(cacheDir string) *Provider {
-	return &Provider{creds: defaultCreds, ep: defaultEndpoints, cacheDir: cacheDir, now: time.Now, retryWait: time.Second}
+func newProvider(cacheDir string, secret SecretFunc) *Provider {
+	return &Provider{creds: credsWith(secret), ep: defaultEndpoints, cacheDir: cacheDir, now: time.Now, retryWait: time.Second}
 }
 
 // ID implements provider.Provider.
@@ -63,7 +65,7 @@ func (p *Provider) client(ctx context.Context, acct config.Account) (*client, *c
 		Transport: &oauth2.Transport{Source: oauth2.ReuseTokenSource(nil, cr.ts), Base: readOnly{base: p.transport}},
 		Timeout:   2 * time.Minute,
 	}
-	return &client{http: hc, ep: p.ep, quota: quotaProject(acct, cr), retryWait: p.retryWait, seen: p.seen}, cr, nil
+	return &client{http: hc, ep: p.ep, quota: quotaProject(acct, cr), fallback: fallbackQuota(acct, cr), retryWait: p.retryWait, seen: p.seen}, cr, nil
 }
 
 // project is the answer of Cloud Resource Manager projects.get (v3).
@@ -122,7 +124,9 @@ func (p *Provider) Check(ctx context.Context, acct config.Account) (provider.Ide
 		}
 		id.Warnings = append(id.Warnings, "CostMap uses the user credentials of "+who+", with all the roles it has. CostMap sends only GET "+
 			"requests; for an identity that can only read, use a service account with the CostMap role (docs/gcp-permissions.json).")
-		id.Warnings = append(id.Warnings, "Requests are counted against the quota project "+c.quota+".")
+		if q := c.quotaNow(); q != "" && q != acct.GCPProject {
+			id.Warnings = append(id.Warnings, "Requests are counted against the quota project "+q+".")
+		}
 	}
 	return id, nil
 }
@@ -162,8 +166,8 @@ func disabledText(c *client, proj string, err error, what string) string {
 		}
 	}
 	switch {
-	case c != nil && c.quota != "":
-		in = c.quota
+	case c != nil && c.quotaNow() != "":
+		in = c.quotaNow()
 	case ae != nil && ae.Consumer != "":
 		in = strings.TrimPrefix(ae.Consumer, "projects/")
 	}
@@ -278,7 +282,7 @@ func (p *Provider) Scan(ctx context.Context, acct config.Account, opt provider.O
 		"Prices are Google Cloud list prices in USD from the Cloud Billing catalog. Committed use discounts, sustained use discounts, "+
 			"credits and negotiated prices are not applied, so the estimate can be higher than the bill.")
 	if cr.user {
-		r.scan.Notes = append(r.scan.Notes, "Read with user credentials; requests were counted against the quota project "+c.quota+".")
+		r.scan.Notes = append(r.scan.Notes, "Read with user credentials; requests were counted against the quota project "+c.quotaNow()+".")
 	}
 	r.scan.PriceDate = r.cat.date()
 	r.scan.Finished = p.now().UTC()

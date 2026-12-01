@@ -1,7 +1,7 @@
 //go:build ignore
 
 // gen writes index.json, the copy of MoveInfra's EU Cloud Price Index that package eucompare embeds, from the
-// index's own data file. It keeps what the comparison needs and changes no value: the four EU-owned providers, their
+// index's own data file. It keeps what the comparison needs and changes no value: the EU-owned providers, their
 // server lists and unit prices, the vCPU and memory of every AWS instance type (to look up what an instance or a
 // database class is), the date, the exchange rate and the method of the index.
 //
@@ -21,7 +21,7 @@ import (
 )
 
 // The EU-owned providers of the comparison, in the order the page and the command line show them.
-var euProviders = []string{"upcloud", "hetzner", "scaleway", "ovhcloud"}
+var euProviders = []string{"upcloud", "hetzner", "scaleway", "ovhcloud", "exoscale"}
 
 type server struct {
 	Name      string  `json:"name"`

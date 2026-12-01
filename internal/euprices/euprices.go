@@ -1,5 +1,5 @@
 // Package euprices holds the server baskets of MoveInfra's EU Cloud Price Index for the EU-owned clouds (UpCloud,
-// Hetzner, Scaleway, OVHcloud), embedded in the binary, and matches a server size to the nearest basket. The data
+// Hetzner, Scaleway, OVHcloud, Exoscale), embedded in the binary, and matches a server size to the nearest basket. The data
 // is a copy of the index of IndexDate; nothing is fetched.
 package euprices
 
@@ -35,6 +35,7 @@ type Provider struct {
 	Name     string `json:"name"`
 	Location string `json:"location"`
 	Region   string `json:"region"`
+	Priced   string `json:"priced,omitempty"` // the day its prices were read, when it differs from PriceDate
 }
 
 // Plan is the cheapest server of one provider in a basket, in EUR per month at list price.
@@ -116,6 +117,10 @@ func Nearest(vcpu, memGiB float64, skip ...string) []model.Alternative {
 	}
 	var out []model.Alternative
 	for _, p := range data.Providers {
+		date := PriceDate
+		if p.Priced != "" {
+			date = p.Priced
+		}
 		pl, ok := b.Prices[p.ID]
 		if skipped[p.ID] || !ok || !(pl.Monthly > 0) || pl.Plan == "" {
 			continue
@@ -123,7 +128,7 @@ func Nearest(vcpu, memGiB float64, skip ...string) []model.Alternative {
 		out = append(out, model.Alternative{
 			Label: p.Name + " " + pl.Plan, Provider: p.ID, Region: p.Location, Type: pl.Plan,
 			VCPU: b.VCPU, MemoryGiB: b.MemoryGB, Monthly: model.FromFloat(pl.Monthly), Currency: data.Currency,
-			Group: model.AltEUCloud, Source: Source, PriceDate: PriceDate, Note: Note,
+			Group: model.AltEUCloud, Source: Source, PriceDate: date, Note: Note,
 		})
 	}
 	return out

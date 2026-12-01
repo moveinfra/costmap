@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"os"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -39,6 +40,8 @@ type Provider struct {
 	cacheDir string
 
 	load       func(ctx context.Context, profile string) (awssdk.Config, error)
+	keys       func(ctx context.Context, keyID, secretKey string) (awssdk.Config, error)
+	secret     SecretFunc // resolves the secret access key of an account added the manual way
 	identity   func(ctx context.Context, cfg awssdk.Config) (callerIdentity, error)
 	org        func(ctx context.Context, cfg awssdk.Config) (string, error) // nil: the Organization is not looked up
 	regions    func(ctx context.Context, cfg awssdk.Config) ([]regionInfo, error)
@@ -58,10 +61,12 @@ type Provider struct {
 }
 
 // New returns the AWS provider. cacheDir is where the price cache lives.
-func New(cacheDir string) provider.Provider {
+func New(cacheDir string, secret SecretFunc) provider.Provider {
 	return &Provider{
 		cacheDir:     cacheDir,
+		secret:       secret,
 		load:         loadConfig,
+		keys:         loadKeys,
 		identity:     getIdentity,
 		org:          describeOrganization,
 		regions:      listRegions,
@@ -98,7 +103,7 @@ func (p *Provider) Check(ctx context.Context, acct config.Account) (provider.Ide
 		out.Warnings = append(out.Warnings, "These are root user credentials. Use an IAM role or user that has only "+
 			"the read-only CostMap policy.")
 	}
-	if p.envKeys != nil && p.envKeys() {
+	if acct.SecretRef == "" && p.envKeys != nil && p.envKeys() { // a stored key is used as it is, whatever the environment says
 		out.Warnings = append(out.Warnings, envKeysWarning)
 	}
 	out.OrgID, out.OrgCheck = p.lookupOrg(ctx, cfg)
@@ -124,22 +129,37 @@ func (p *Provider) lookupOrg(ctx context.Context, cfg awssdk.Config) (orgID, che
 	return "", provider.OrgFailed
 }
 
-// connect loads the profile and resolves the account behind it.
+// connect loads the account's credentials (its access key from the keychain, or its named profile) and resolves the
+// account behind them.
 func (p *Provider) connect(ctx context.Context, acct config.Account) (awssdk.Config, callerIdentity, error) {
-	profile := strings.TrimSpace(acct.AWSProfile)
-	if profile == "" {
-		return awssdk.Config{}, callerIdentity{}, errors.New("no AWS profile is set for this account; CostMap only " +
-			"uses an explicitly named profile")
-	}
-	cfg, err := p.load(ctx, profile)
-	if err != nil {
-		return awssdk.Config{}, callerIdentity{}, fmt.Errorf("load AWS profile %q: %w", profile, err)
+	var cfg awssdk.Config
+	var what string
+	if acct.SecretRef != "" {
+		key, err := accountKey(acct, p.secret)
+		if err != nil {
+			return awssdk.Config{}, callerIdentity{}, err
+		}
+		what = "access key " + MaskKeyID(acct.AWSAccessKeyID)
+		if cfg, err = p.keys(ctx, acct.AWSAccessKeyID, key); err != nil {
+			return awssdk.Config{}, callerIdentity{}, fmt.Errorf("use %s: %w", what, err)
+		}
+	} else {
+		profile := strings.TrimSpace(acct.AWSProfile)
+		if profile == "" {
+			return awssdk.Config{}, callerIdentity{}, errors.New("no AWS profile or access key is set for this account; CostMap only " +
+				"uses an explicitly named profile or a key you added")
+		}
+		what = "AWS profile " + strconv.Quote(profile)
+		var err error
+		if cfg, err = p.load(ctx, profile); err != nil {
+			return awssdk.Config{}, callerIdentity{}, fmt.Errorf("load %s: %w", what, err)
+		}
 	}
 	ictx, cancel := context.WithTimeout(ctx, time.Minute)
 	defer cancel()
 	id, err := p.identity(ictx, cfg)
 	if err != nil {
-		return awssdk.Config{}, callerIdentity{}, fmt.Errorf("check AWS profile %q (sts:GetCallerIdentity): %w", profile, err)
+		return awssdk.Config{}, callerIdentity{}, fmt.Errorf("check %s (sts:GetCallerIdentity): %w", what, err)
 	}
 	return cfg, id, nil
 }
@@ -329,7 +349,7 @@ func (p *Provider) Scan(ctx context.Context, acct config.Account, opt provider.O
 	scan.PriceDate = oldestPriceDate(scan.Resources)
 	scan.Notes = append(scan.Notes, commitments.notes()...)
 	scan.Notes = append(scan.Notes, savingsPlansNote)
-	if p.envKeys != nil && p.envKeys() {
+	if acct.SecretRef == "" && p.envKeys != nil && p.envKeys() { // a stored key is used as it is, whatever the environment says
 		scan.Notes = append(scan.Notes, envKeysWarning)
 	}
 	scan.Notes = append(scan.Notes, sel.notes...)

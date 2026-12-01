@@ -82,7 +82,7 @@ func TestLiveScan(t *testing.T) {
 	profile := liveProfile(t)
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
 	defer cancel()
-	p := New(t.TempDir())
+	p := New(t.TempDir(), nil)
 	acct := config.Account{ID: "aws-live", Name: "live", Provider: "aws", AWSProfile: profile}
 	id, err := p.Check(ctx, acct)
 	if err != nil {

@@ -23,6 +23,8 @@ type run struct {
 	regions map[string]bool // empty: every region
 	scan    *model.Scan
 	cat     *catalog
+	// off are the APIs found switched off in the scanned project itself: the project has nothing of their kind.
+	off map[string]bool
 
 	// The inventory, read first and priced afterwards.
 	instances []instance
@@ -70,6 +72,28 @@ func (r *run) fail(scope, perm, unused string, err error) {
 		r.failed = map[string]bool{}
 	}
 	r.failed[scope] = true
+	if isDisabled(err) && r.offHere(err) {
+		// The API was never switched on (or was switched off) in the scanned project itself: Google keeps no
+		// resource of its kind there, so there is nothing to miss. A note, not a gap; the totals stay complete.
+		delete(r.failed, scope)
+		name := "the API"
+		if ae := asAPIError(err); ae != nil {
+			name = apiNames[ae.API]
+			if a, ok := serviceAPIs[ae.Service]; ok {
+				name = apiNames[a]
+			}
+		}
+		if r.off == nil {
+			r.off = map[string]bool{}
+		}
+		if !r.off[name] {
+			r.off[name] = true
+			r.scan.Notes = append(r.scan.Notes, "The "+name+" is not switched on in project "+r.project+", so the project has none of what it serves. "+
+				"Nothing of that kind is missing from the totals.")
+		}
+		r.event(scope, "done", 0, "Not used in this project (the "+name+" is off).")
+		return
+	}
 	g := model.Gap{Scope: "gcp / " + scope}
 	status := "failed"
 	switch {
@@ -205,4 +229,18 @@ func (r *run) note(s string) {
 // partialGap is a gap for a read that answered only in part.
 func partialGap(scope, message string) model.Gap {
 	return model.Gap{Scope: "gcp / " + scope, Status: model.GapPartial, Message: message}
+}
+
+// offHere tells whether a SERVICE_DISABLED error is about the scanned project itself, not about another quota
+// project the requests were counted against.
+func (r *run) offHere(err error) bool {
+	ae := asAPIError(err)
+	if ae == nil {
+		return false
+	}
+	// With a quota project the error is about it (Google names it as the consumer, often by number).
+	if r.c != nil && r.c.quotaNow() != "" {
+		return r.c.quotaNow() == r.project
+	}
+	return ae.Consumer == "projects/"+r.project
 }

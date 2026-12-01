@@ -15,9 +15,16 @@ trap 'rm -rf "$WORK"' EXIT
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
-# The window program.
-swiftc -O -target "$(uname -m)-apple-macos13.0" -o "$APP/Contents/MacOS/CostMap" "$HERE/main.swift" \
-  -framework Cocoa -framework WebKit
+# The window program, for both Apple silicon and Intel (UNIVERSAL=0 builds only this Mac's architecture).
+if [ "${UNIVERSAL:-1}" = 1 ]; then
+  for a in arm64 x86_64; do
+    swiftc -O -target "$a-apple-macos13.0" -o "$WORK/CostMap-$a" "$HERE/main.swift" -framework Cocoa -framework WebKit
+  done
+  lipo -create -output "$APP/Contents/MacOS/CostMap" "$WORK/CostMap-arm64" "$WORK/CostMap-x86_64"
+else
+  swiftc -O -target "$(uname -m)-apple-macos13.0" -o "$APP/Contents/MacOS/CostMap" "$HERE/main.swift" \
+    -framework Cocoa -framework WebKit
+fi
 
 # The CostMap program it starts. Not named "costmap": macOS file names ignore case, so it would replace "CostMap".
 cp "$BIN" "$APP/Contents/MacOS/costmap-cli"

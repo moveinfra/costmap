@@ -29,8 +29,16 @@ On macOS or Linux with [Homebrew](https://brew.sh):
 
 ```sh
 brew install moveinfra/tap/costmap
+costmap-app        # macOS: the CostMap app
 costmap            # opens the page in your browser; Ctrl+C stops it
 ```
+
+On macOS the formula installs the Mac app as well. To see it in Launchpad, copy it to your Applications folder:
+the install message (shown again by `brew info costmap`) prints the command.
+
+The Mac app is also attached to each release as `CostMap-<version>-macOS.zip`. It is signed ad hoc, not notarized by
+Apple, so a browser download gets the "could not verify" warning; open it with System Settings, Privacy & Security,
+Open Anyway. Installed with Homebrew it opens without the warning.
 
 Or download a build: each [release](../../releases) has archives for macOS (Intel and Apple silicon), Linux (x86-64 and Arm64) and Windows
 (x86-64), and a `SHA256SUMS` file:
@@ -228,7 +236,26 @@ Resources that cost nothing by design are left out, with the reference rows that
 
 ## Connecting accounts
 
-**AWS.** CostMap uses a named profile from the shared AWS configuration and nothing else. The AWS SDK reads the
+The page offers two ways under "Add an account":
+
+- **Manual** (the only way in a browser; in the Mac app the default unless it finds an AWS profile): you create a read-only key in the cloud's
+  own console, following the steps on the page, and paste it. For AWS that is an IAM user with read-only access and
+  its access key; for Google Cloud a service account with the Viewer role and its JSON key file; for UpCloud an API
+  token. CostMap checks the key with one read-only call, then keeps the secret part in the system keychain (macOS
+  Keychain, Windows Credential Manager, the Secret Service on Linux): never in its config file, never shown again.
+  Removing the account removes the secret; deleting the key in the cloud stops CostMap's access at any time.
+- **Automatic** (Mac app only): CostMap uses the AWS CLI and gcloud of this computer, as described below. In a
+  browser these ways are not offered and their routes answer 404, because they run local tools for the page; the
+  command line (`costmap accounts add aws --profile NAME`, `costmap accounts add gcp`) keeps them for people who
+  use a terminal.
+
+**AWS, manual.** An access key of an IAM user (its id starts with `AKIA`; temporary `ASIA` keys are refused, they
+expire within hours). The page suggests the AWS managed policy `ReadOnlyAccess`, which is simple to attach but also
+allows reading the data in S3 buckets and DynamoDB tables; CostMap never does, and the CostMap policy below is the
+tighter choice. With a stored key the AWS SDK gets only that key: the shared config and credentials files are not
+read for such an account, and `AWS_ACCESS_KEY_ID` in the environment does not override it.
+
+**AWS, automatic.** CostMap uses a named profile from the shared AWS configuration and nothing else. The AWS SDK reads the
 credentials of that profile; CostMap does not open the credential files for keys and does not copy keys anywhere.
 `costmap policy` prints the read-only policy to attach to the role or user behind the profile. The policy holds
 the actions CostMap calls and no other; a test derives the calls from the source and fails when the two differ.
@@ -236,7 +263,7 @@ When an account is added, CostMap calls `sts:GetCallerIdentity` to learn the acc
 credentials belong to the root user or when `AWS_ACCESS_KEY_ID` is set in the environment (it takes precedence over
 the profile). Only the standard `aws` partition is supported.
 
-**Adding AWS from the page.** "Add an account", AWS, offers three ways. The first is a profile that already has the
+**Adding AWS from the page (Mac app, Automatic).** It offers three ways. The first is a profile that already has the
 policy ("Use an existing read-only profile"). The second creates the access for you ("Or create read-only access in
 AWS"):
 
@@ -264,7 +291,7 @@ AWS"):
 With a profile that signs in with single sign-on, the new profile uses it as its source: when the sign-on session
 has expired, run `aws sso login --profile <your profile>` before a scan. A profile that asks for an MFA code
 (`mfa_serial`) cannot be used: CostMap cannot type the code, so the page says so and stops. Use the third way then,
-"Set it up by hand instead": the policy and example profiles, as above.
+"Write the profile yourself": the policy and example profiles, as above, or the Manual way.
 
 **UpCloud.** CostMap needs an API token and sends only GET requests. UpCloud tokens cannot be limited to read-only,
 so set an expiry and an allowed IP range on the token. On the page, "Open the API tokens page" opens
@@ -274,7 +301,12 @@ where the token is made; paste it, "Check access", then add. By default the toke
 
 **Google Cloud.** CostMap reads one project per account and sends only GET requests; a test fails if the code
 names any other method, and the HTTP client refuses anything but a GET before it leaves the computer (the OAuth token
-exchange of the Google sign-in library is the one exception). It signs in in one of two ways:
+exchange of the Google sign-in library is the one exception). It signs in in one of three ways:
+
+- **A stored service-account key** (Manual, on the page): a service account with the Viewer role (or the custom role
+  below) and its JSON key file, chosen on the page. Only keys of type `service_account` are accepted; the key is
+  kept in the system keychain, the downloaded file can be deleted afterwards. An organization policy may forbid
+  key creation (`iam.disableServiceAccountKeyCreation`); then use the Application Default Credentials.
 
 - **Application Default Credentials** (the default): install the gcloud CLI and run
   `gcloud auth application-default login` once, or press "Sign in with Google" on the page: CostMap then runs that
@@ -284,8 +316,11 @@ exchange of the Google sign-in library is the one exception). It signs in in one
   access" on the page, and `costmap accounts add gcp`, say which account that is. Requests made with user
   credentials carry a quota project (the `x-goog-user-project` header), which must have the APIs below enabled and in
   which your account needs `serviceusage.services.use` (`roles/serviceusage.serviceUsageConsumer`): the one given
-  with `--quota-project` (on the page "Billing/quota project, optional"), else the quota project of the Application
-  Default Credentials, else the scanned project.
+  with `--quota-project` (on the page "Billing/quota project, optional"), else the scanned project itself, so the
+  APIs only need to be enabled where the resources are. When Google refuses the scanned project as a quota project
+  (`USER_PROJECT_DENIED`: you may read it but not bill requests to it), CostMap switches to the quota project of the
+  Application Default Credentials. An API that was never switched on in the scanned project means the project has
+  nothing of its kind: the scan says so in a note, not as a gap.
 - **A service-account key file** (`--credentials KEY_FILE`, on the page its full path): only keys of type
   `service_account` are accepted. CostMap stores the path, not the key, and reads the file at every check and scan.
   Requests of a service account carry no quota project.

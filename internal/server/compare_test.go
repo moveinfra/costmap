@@ -26,7 +26,7 @@ func TestCompareRoute(t *testing.T) {
 		t.Fatalf("GET /api/compare: %d %s", a.status, a.body)
 	}
 	a.json(t, &c)
-	if c.Currency != "EUR" || c.Resources != 1 || c.Compared != 1 || c.NotPriced != 1 || !c.AtLeast || len(c.Providers) != 4 || c.Index.Date == "" {
+	if c.Currency != "EUR" || c.Resources != 1 || c.Compared != 1 || c.NotPriced != 1 || !c.AtLeast || len(c.Providers) != 5 || c.Index.Date == "" {
 		t.Errorf("comparison: %+v", c)
 	}
 	if c.Call.URL != eucompare.CallURL {
@@ -41,7 +41,7 @@ func TestCompareRoute(t *testing.T) {
 	}
 	res := scan.Resources[0].ID
 	e.do("GET", "/api/resource?id="+res+"&currency=USD", nil).json(t, &d)
-	if d.EUCompare == nil || d.EUCompare.Compared == nil || d.EUCompare.Compared.Currency != "USD" || len(d.EUCompare.Cells) != 4 {
+	if d.EUCompare == nil || d.EUCompare.Compared == nil || d.EUCompare.Compared.Currency != "USD" || len(d.EUCompare.Cells) != 5 {
 		t.Errorf("resource: %+v", d.EUCompare)
 	}
 	for _, path := range []string{"/api/compare?currency=native", "/api/resource?id=" + res + "&currency=EUR"} {
@@ -69,7 +69,7 @@ func TestResourceOtherEUClouds(t *testing.T) {
 		EUOthers  *eucompare.Others `json:"eu_others"`
 	}
 	e.do("GET", "/api/resource?id=up-1&currency=EUR", nil).json(t, &d)
-	if d.EUCompare != nil || d.EUOthers == nil || len(d.EUOthers.Cells) != 3 {
+	if d.EUCompare != nil || d.EUOthers == nil || len(d.EUOthers.Cells) != 4 {
 		t.Errorf("UpCloud: %+v %+v", d.EUCompare, d.EUOthers)
 	}
 	d.EUCompare, d.EUOthers = nil, nil

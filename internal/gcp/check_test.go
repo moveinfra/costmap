@@ -22,7 +22,8 @@ func TestCheckUserCredentials(t *testing.T) {
 		t.Errorf("detail %q", id.Detail)
 	}
 	joined := strings.Join(id.Warnings, " ")
-	if !strings.Contains(joined, "jane@example.com") || !strings.Contains(joined, "quota project "+testProject) {
+	// The scanned project is the quota project: nothing to say about it.
+	if !strings.Contains(joined, "jane@example.com") || strings.Contains(joined, "quota project") {
 		t.Errorf("warnings %v", id.Warnings)
 	}
 }

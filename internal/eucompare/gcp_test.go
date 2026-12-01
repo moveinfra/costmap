@@ -54,7 +54,7 @@ func TestGCPResourcesAreCompared(t *testing.T) {
 		"gke": "1 control plane", "https": "1 load balancer",
 	} {
 		r := rows[name]
-		if r.Compared == nil || r.What != want || len(r.Cells) != 4 || r.Cheapest < 0 {
+		if r.Compared == nil || r.What != want || len(r.Cells) != 5 || r.Cheapest < 0 {
 			t.Errorf("%s: %+v", name, r)
 		}
 	}

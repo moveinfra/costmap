@@ -72,7 +72,16 @@ var linkTargets = []string{"https://moveinfra.eu/eu-cloud-prices/", "https://mov
 	// The page of the UpCloud Control Panel where API tokens are made ("Open the API tokens page").
 	"https://hub.upcloud.com/account/api-tokens",
 	// The read-only custom role for Google Cloud in the public source ("docs/gcp-permissions.json on GitHub").
-	"https://github.com/moveinfra/costmap/blob/main/docs/gcp-permissions.json", "https://cloud.google.com/sdk/docs/install"}
+	"https://github.com/moveinfra/costmap/blob/main/docs/gcp-permissions.json", "https://cloud.google.com/sdk/docs/install",
+	// The consoles where the manual way creates a read-only key: AWS IAM users, Google Cloud service accounts.
+	"https://console.aws.amazon.com/iam/home#/users/create", "https://console.aws.amazon.com/iam/home#/users",
+	"https://console.cloud.google.com/iam-admin/serviceaccounts",
+	// The (i) links of the guide beside the steps: the clouds' own documentation.
+	"https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html", "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+	"https://docs.aws.amazon.com/aws-managed-policy/latest/reference/ReadOnlyAccess.html", "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html",
+	"https://cloud.google.com/iam/docs/service-accounts-create", "https://cloud.google.com/iam/docs/keys-create-delete", "https://cloud.google.com/iam/docs/roles-overview",
+	"https://cloud.google.com/resource-manager/docs/organization-policy/restricting-service-accounts", "https://cloud.google.com/docs/authentication/provide-credentials-adc",
+	"https://upcloud.com/docs/guides/getting-started-upcloud-api/"}
 
 func TestPageReferencesOnlyEmbeddedFiles(t *testing.T) {
 	html := read(t, "index.html")

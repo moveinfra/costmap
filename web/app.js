@@ -273,7 +273,7 @@
   // demo, whose scans were made up on one day and do not age) the scan is named by its date, not by how long ago
   // it was.
   function accountFacts(a, nowMs, fixed) {
-    var facts = [providerLabel(a.provider) + (a.cloud_id ? " " + a.cloud_id : ""), a.aws_profile ? "profile " + a.aws_profile : "",
+    var facts = [providerLabel(a.provider) + (a.cloud_id ? " " + a.cloud_id : ""), a.aws_profile ? "profile " + a.aws_profile : "", a.aws_key ? "key " + a.aws_key : "",
       a.gcp_project && a.gcp_project !== a.cloud_id ? "project " + a.gcp_project : ""];
     if (a.scanning) facts.push("scanning");
     else if (validTime(a.last_scan) !== null) facts.push((fixed ? "made-up scan of " + fmtDate(a.last_scan) : "scanned " + fmtAgo(a.last_scan, nowMs)) + ": " + plural(a.resources || 0, "resource", "resources") + (a.gaps ? ", " + plural(a.gaps, "gap", "gaps") : ""));
@@ -1733,7 +1733,8 @@
       if (S.route.page === "findings") jobs.push(loadFindings());
       if (S.route.page === "notscanned") jobs.push(loadGaps());
       if (S.route.page === "resource") openDetail(S.route.id, true);
-      if (S.route.page === "settings" || S.route.page === "advisor" || S.route.page === "scan" || S.route.page === "add") renderPage();
+      // The page of one provider holds a form the user may be filling in: it is not drawn again.
+      if (S.route.page === "settings" || S.route.page === "advisor" || S.route.page === "scan" || (S.route.page === "add" && !S.route.provider)) renderPage();
       return Promise.all(jobs);
     }).catch(function (err) { if (!S.dead) showBanner(err.message); });
   }
@@ -2513,7 +2514,7 @@
 
   /* ------------------------------------------------------------------ on EU clouds */
 
-  var EU_NAMES = { upcloud: "UpCloud", hetzner: "Hetzner", scaleway: "Scaleway", ovhcloud: "OVHcloud" };
+  var EU_NAMES = { upcloud: "UpCloud", hetzner: "Hetzner", scaleway: "Scaleway", ovhcloud: "OVHcloud", exoscale: "Exoscale" };
 
   // callOffer is the short line under the button of the call: what comes with it (the answer's call.offer, else the
   // built-in text, so that an older answer still shows it).
@@ -2618,7 +2619,7 @@
   }
 
   PAGES.compare = function () {
-    var screen = h("div", { class: "page" }, pageHead("On EU clouds", "The AWS resources of the latest scans at the list prices of UpCloud, Hetzner, Scaleway and OVHcloud"));
+    var screen = h("div", { class: "page" }, pageHead("On EU clouds", "The AWS resources of the latest scans at the list prices of UpCloud, Hetzner, Scaleway, OVHcloud and Exoscale"));
     var cs = S.compare;
     if (cs.err) {
       append(screen, h("p", { class: "notice err", role: "alert", text: "Could not load the comparison: " + cs.err.message }), h("p", null, h("button", { type: "button", class: "btn", text: "Try again", on: { click: loadCompare } })));
@@ -2752,7 +2753,7 @@
       return;
     }
     var title = a ? a.name || a.id : "All accounts";
-    var sub = a ? [providerLabel(a.provider), a.cloud_id, a.aws_profile ? "profile " + a.aws_profile : "", a.gcp_project && a.gcp_project !== a.cloud_id ? "project " + a.gcp_project : ""].filter(Boolean).join(" · ") : plural(accountsOf().length, "account", "accounts");
+    var sub = a ? [providerLabel(a.provider), a.cloud_id, a.aws_profile ? "profile " + a.aws_profile : "", a.aws_key ? "key " + a.aws_key : "", a.gcp_project && a.gcp_project !== a.cloud_id ? "project " + a.gcp_project : ""].filter(Boolean).join(" · ") : plural(accountsOf().length, "account", "accounts");
     append(screen, pageHead(title, sub, a ? null : reportAction()));
     if (a && a.locked) append(screen, h("p", { class: "notice warn", text: "Over the plan limit: not scanned. " + limitLine() }));
     if (a && a.last_error && accountHealth(a, null, S.lastStatus[a.id]) === "failed") append(screen, h("p", { class: "notice err", role: "alert", text: "The last scan of this account failed: " + a.last_error + (validTime(a.last_scan) !== null ? " Showing the scan before it." : "") }));
@@ -3946,6 +3947,17 @@
   }
 
   // addAccount connects the account and starts its first scan; the page then shows the progress of that scan.
+  // checkGate makes "Add and scan" work before "Check access" was pressed: the add runs the check first and goes on
+  // when it passes. checked() tells whether the current values passed; ok() and failed() are called by the check.
+  function checkGate(form, check) {
+    var g = { ok: false, pending: false };
+    g.reset = function () { g.ok = false; };
+    g.passed = function () { g.ok = true; if (g.pending) { g.pending = false; form.requestSubmit(); } };
+    g.failed = function () { g.pending = false; };
+    g.needCheck = function () { if (g.ok) return false; g.pending = true; check.click(); return true; };
+    return g;
+  }
+
   function addAccount(body, resultEl, button) {
     button.disabled = true;
     replace(resultEl, h("p", { class: "muted", role: "status", text: "Connecting…" }));
@@ -3976,29 +3988,35 @@
     return box;
   }
 
-  function policyBlock() {
+  // The IAM policy and the Google custom role come from one request. Their blocks are filled in place when it
+  // answers, so that the page is not drawn again: a new rendering would empty a form the user is filling in.
+  function policyContent(kind) {
+    var c = S.add;
+    if (c.policyErr) return h("p", { class: "notice err", role: "alert", text: "Could not load the " + (kind === "gcp" ? "role" : "policy") + ": " + c.policyErr.message });
+    if (c.policy == null) return h("p", { class: "muted", role: "status", text: kind === "gcp" ? "Loading the role…" : "Loading the policy…" });
+    if (kind === "gcp") {
+      if (!c.gcpPerms) return h("p", { class: "hint", text: "The role is in docs/gcp-permissions.json of the CostMap source." });
+      return codeBlock("gcp-perms-text", "Custom role (JSON)", c.gcpPerms, "Copy role");
+    }
+    return codeBlock("policy-text", "IAM policy (JSON)", c.policy, "Copy policy");
+  }
+
+  function policySlot(kind) {
     var c = S.add;
     if (c.policy == null && !c.policyErr && !c.policyLoading) {
       c.policyLoading = true;
       api("GET", "/api/policy").then(function (d) { c.policy = (d && d.policy) || ""; c.gcpPerms = (d && d.gcp_permissions) || ""; }, function (err) { c.policyErr = err; }).then(function () {
         c.policyLoading = false;
-        if (S.route.page === "add") renderPage();
+        Array.prototype.forEach.call(document.querySelectorAll(".policy-slot"), function (el) { replace(el, policyContent(el.getAttribute("data-kind"))); });
       });
     }
-    if (c.policyErr) return h("p", { class: "notice err", role: "alert", text: "Could not load the policy: " + c.policyErr.message });
-    if (c.policy == null) return h("p", { class: "muted", role: "status", text: "Loading the policy…" });
-    return codeBlock("policy-text", "IAM policy (JSON)", c.policy, "Copy policy");
+    return h("div", { class: "policy-slot", "data-kind": kind }, policyContent(kind));
   }
 
+  function policyBlock() { return policySlot("aws"); }
+
   // gcpPermsBlock is the custom role of docs/gcp-permissions.json, from the same answer as the AWS policy.
-  function gcpPermsBlock() {
-    var c = S.add;
-    if (c.policy == null && !c.policyErr) policyBlock(); // starts the one request
-    if (c.policyErr) return h("p", { class: "notice err", role: "alert", text: "Could not load the role: " + c.policyErr.message });
-    if (c.policy == null) return h("p", { class: "muted", role: "status", text: "Loading the role…" });
-    if (!c.gcpPerms) return h("p", { class: "hint", text: "The role is in docs/gcp-permissions.json of the CostMap source." });
-    return codeBlock("gcp-perms-text", "Custom role (JSON)", c.gcpPerms, "Copy role");
-  }
+  function gcpPermsBlock() { return policySlot("gcp"); }
 
   // gcpRequest is the body of POST /api/accounts/check and /api/accounts for Google Cloud, from the values of the
   // form: trimmed, and the optional fields left out when empty. problem names what is missing ("" when nothing).
@@ -4023,17 +4041,20 @@
     var project = h("input", { class: "input", type: "text", id: "gcp-project", name: "gcp-project", autocomplete: "off", spellcheck: "false", maxlength: "100", placeholder: "for example example-project-123456" });
     var quota = h("input", { class: "input", type: "text", id: "gcp-quota", name: "gcp-quota-project", autocomplete: "off", spellcheck: "false", maxlength: "100", placeholder: "the scanned project" });
     var name = h("input", { class: "input", type: "text", id: "gcp-name", name: "gcp-account-name", autocomplete: "off", maxlength: "60", placeholder: "for example prod-gcp" });
-    var add = h("button", { type: "submit", id: "gcp-add", class: "btn primary", text: "Add and scan", disabled: true });
+    var add = h("button", { type: "submit", id: "gcp-add", class: "btn primary", text: "Add and scan", disabled: atLimit() });
     var check = h("button", { type: "button", id: "gcp-check", class: "btn", text: "Check access" });
     function values(withName) { return { project: project.value, key: key.value, quota: quota.value, name: name.value, withName: withName }; }
-    function reset() { add.disabled = true; clear(result); }
+    var gate;
+    function reset() { gate.reset(); clear(result); }
     [key, project, quota].forEach(function (el) { el.addEventListener("input", reset); });
     // "Sign in with Google": CostMap runs "gcloud auth application-default login" (that one command) and reports
     // its state; when it is done, the access is checked again.
     var signin = h("button", { type: "button", id: "gcp-signin", class: "btn primary", text: "Sign in with Google" });
-    var signStatus = h("div", { id: "gcp-signin-status", role: "status" });
+    var signStatusEl = h("div", { id: "gcp-signin-status", role: "status" });
     function showSignin(st) {
       st = st || {};
+      S.add.gcpSignin = st; // kept, so that a new rendering of the page (the permissions arriving) shows it again
+      var signStatus = $("gcp-signin-status") || signStatusEl;
       if (st.state === "running") replace(signStatus, h("p", { class: "notice", text: "A browser window opened. Finish the sign-in there; CostMap checks the access again when it is done." }));
       else if (st.state === "done") replace(signStatus, h("p", { class: "notice ok", text: st.message || "Signed in." }));
       else if (st.state === "missing") replace(signStatus, h("div", { class: "notice err", role: "alert" },
@@ -4042,45 +4063,60 @@
       else if (st.state === "failed") replace(signStatus, h("p", { class: "notice err", role: "alert", text: st.message || "The sign-in failed." }));
       else clear(signStatus);
     }
+    // One poll at a time, whatever rendering of the page started it; it updates the elements on the page now.
+    function startPoll() {
+      if (S.add.gcpPolling) return;
+      S.add.gcpPolling = true;
+      setTimeout(pollSignin, 2000);
+    }
     function pollSignin() {
+      var live = function (id, el) { return $(id) || el; };
       api("GET", "/api/gcp/login").then(function (st) {
+        S.add.gcpPolling = false;
         showSignin(st);
-        if (st && st.state === "running") { setTimeout(pollSignin, 2000); return; }
-        signin.disabled = false;
-        if (st && st.state === "done" && project.value.trim()) check.click();
-      }, function (err) { signin.disabled = false; replace(signStatus, h("p", { class: "notice err", role: "alert", text: "Could not read the state of the sign-in: " + err.message })); });
+        if (st && st.state === "running") { startPoll(); return; }
+        live("gcp-signin", signin).disabled = false;
+        if (st && st.state === "done") loadProjects(true);
+      }, function (err) { S.add.gcpPolling = false; live("gcp-signin", signin).disabled = false; replace(live("gcp-signin-status", signStatusEl), h("p", { class: "notice err", role: "alert", text: "Could not read the state of the sign-in: " + err.message })); });
+    }
+    if (S.add.gcpSignin && S.add.gcpSignin.state) {
+      showSignin(S.add.gcpSignin);
+      if (S.add.gcpSignin.state === "running") { signin.disabled = true; startPoll(); }
     }
     signin.addEventListener("click", function () {
       signin.disabled = true;
       api("POST", "/api/gcp/login", {}).then(function (st) {
         showSignin(st);
-        if (st && st.state === "running") setTimeout(pollSignin, 2000);
+        if (st && st.state === "running") startPoll();
         else signin.disabled = false;
-      }, function (err) { signin.disabled = false; replace(signStatus, h("p", { class: "notice err", role: "alert", text: "Could not start the sign-in: " + err.message })); });
+      }, function (err) { signin.disabled = false; replace($("gcp-signin-status") || signStatusEl, h("p", { class: "notice err", role: "alert", text: "Could not start the sign-in: " + err.message })); });
     });
     check.addEventListener("click", function () {
       var req = gcpRequest(values(false));
-      if (req.problem) { replace(result, h("p", { class: "notice err", role: "alert", text: req.problem })); return; }
+      if (req.problem) { gate.failed(); replace(result, h("p", { class: "notice err", role: "alert", text: req.problem })); return; }
       check.disabled = true;
       replace(result, h("p", { class: "muted", role: "status", text: "Checking access…" }));
       var sent = JSON.stringify(req.body);
       api("POST", "/api/accounts/check", req.body).then(function (id) {
         check.disabled = false;
-        if (JSON.stringify(gcpRequest(values(false)).body) !== sent) return;
+        if (JSON.stringify(gcpRequest(values(false)).body) !== sent) { gate.failed(); return; }
         replace(result, identityBox(id, null, "Project"));
-        add.disabled = atLimit();
         if (!name.value && id && id.cloud_id) name.value = id.cloud_id;
+        gate.passed();
       }, function (err) {
         check.disabled = false;
+        gate.failed();
         replace(result, h("p", { class: "notice err", role: "alert" }, linkText("Could not read project " + req.body.gcp_project + ": " + err.message)));
       });
     });
     var form = h("form", { class: "stack", novalidate: true, on: { submit: function (e) {
       e.preventDefault();
+      if (gate.needCheck()) return;
       var req = gcpRequest(values(true));
       if (req.problem) { replace(addResult, h("p", { class: "notice err", role: "alert", text: req.problem })); return; }
       addAccount(req.body, addResult, add);
     } } });
+    gate = checkGate(form, check);
     var perms = h("details", { class: "card fold", id: "gcp-perms" }, h("summary", { text: "Permissions CostMap needs" }),
       h("div", { class: "stack" },
         h("p", { class: "hint", text: GCP_ROLES }),
@@ -4095,22 +4131,50 @@
         step(2, "Enter the project id and check access", h("div", { class: "btnrow" }, earlyAccess("btn small"))),
         step(3, "Add and scan", h("div", { class: "btnrow" }, earlyAccess("btn primary small")))), perms];
     }
-    return [h("ol", { class: "steps-list" },
-      step(1, "Sign in with the Google Cloud CLI",
-        h("p", { class: "hint", text: "CostMap runs the Google Cloud CLI (gcloud) to sign you in: a browser window opens for your Google account. CostMap uses the Application Default Credentials it writes and sends only GET requests." }),
-        h("div", { class: "btnrow" }, signin), signStatus,
-        h("p", { class: "hint", text: "Or run this once in a terminal:" }),
+    // The projects of the signed-in account, to pick from instead of typing an id. Asked when the page opens (an
+    // earlier sign-in may exist) and again after "Sign in with Google".
+    var pickWrap = h("div", { id: "gcp-pick", class: "stack" });
+    function loadProjects(afterSignin) {
+      replace(pickWrap, h("p", { class: "muted", role: "status", text: "Looking for your projects…" }));
+      api("GET", "/api/gcp/projects").then(function (d) {
+        var list = (d && d.projects) || [];
+        if (!list.length) { replace(pickWrap, h("p", { class: "hint", text: "This Google account sees no project. Type the project id below." })); return; }
+        var sel = select("Project", [["", "Choose a project"]].concat(list.map(function (p) { return [p.id, p.name && p.name !== p.id ? p.name + " (" + p.id + ")" : p.id]; })), project.value.trim(), function (v) {
+          project.value = v; reset(); name.value = "";
+          if (v) check.click();
+        }, { id: "gcp-project-pick" });
+        replace(pickWrap, h("label", { class: "field" }, h("span", { text: "Your projects (" + list.length + ")" }), sel));
+        if (list.length === 1 && !project.value.trim()) { sel.value = list[0].id; project.value = list[0].id; check.click(); }
+        else if (afterSignin && project.value.trim()) check.click();
+      }, function (err) {
+        if (afterSignin && project.value.trim()) check.click();
+        replace(pickWrap, afterSignin
+          ? h("p", { class: "notice err", role: "alert", text: err.message })
+          : h("p", { class: "hint", text: "Sign in first (step 1): then your projects are listed here." }));
+      });
+    }
+    loadProjects(false);
+    var others = h("details", { class: "fold-inline", id: "gcp-other-ways" }, h("summary", { text: "Other ways to sign in" }),
+      h("div", { class: "stack" },
+        h("p", { class: "hint", text: "Run this once in a terminal, then reload this page:" }),
         codeBlock("gcp-cmd", "Command", GCP_ADC_CMD, "Copy", "gcp-copy"),
-        h("label", { class: "field" }, h("span", { text: "Or the path of a service-account key file (optional)" }), key),
-        h("p", { class: "hint", text: "CostMap keeps the path only and reads the file at every scan." })),
-      step(2, "Enter the project and check access",
-        h("label", { class: "field" }, h("span", { text: "Project id" }), project),
+        h("label", { class: "field" }, h("span", { text: "Or the path of a service-account key file" }), key),
+        h("p", { class: "hint", text: "CostMap keeps the path only and reads the file at every scan." })));
+    var advanced = h("details", { class: "fold-inline", id: "gcp-advanced" }, h("summary", { text: "Advanced: billing/quota project" }),
+      h("div", { class: "stack" },
         h("label", { class: "field" }, h("span", { text: "Billing/quota project, optional" }), quota),
-        h("p", { class: "hint", text: "With your own Google account, API calls are counted against this project. Empty: the quota project of your gcloud sign-in, else the scanned project." }),
-        h("div", { class: "btnrow" }, check), result),
-      step(3, "Add and scan",
+        h("p", { class: "hint", text: "With your own Google account, API calls are counted against this project. Empty: the scanned project (or, if Google refuses that, the quota project of your gcloud sign-in)." })));
+    return [h("ol", { class: "steps-list" },
+      step(1, "Sign in with Google", split(
+        [h("div", { class: "btnrow" }, signin), signStatusEl, others],
+        [h("p", { class: "hint", text: "A browser window opens: sign in with your Google account there and come back. CostMap runs the Google Cloud CLI (gcloud) for this and then only reads." }), others])),
+      step(2, "Pick the project", split(
+        [pickWrap, h("label", { class: "field" }, h("span", { text: "Or type the project id" }), project), h("div", { class: "btnrow" }, check), result, advanced],
+        [h("p", { class: "hint", text: "The list shows the projects your Google account can see. CostMap checks access as soon as you pick one." }), advanced])),
+      step(3, "Add and scan", split(
         append(form, h("label", { class: "field" }, h("span", { text: "Name in CostMap" }), name),
-          h("div", { class: "btnrow" }, add, h("span", { class: "hint", text: "The first scan starts right away." })), addResult))), perms];
+          h("div", { class: "btnrow" }, add, h("span", { class: "hint", text: "Checks access if needed, adds the project and starts the first scan." })), addResult),
+        h("p", { class: "hint", text: "You can rename it later. The first scan takes a minute or two." })))), perms];
   }
 
   // existingProfileCard is the first and simplest way: a profile whose role or user already has the policy.
@@ -4158,7 +4222,7 @@
 
   // manualSetup is the written way, folded: the policy to attach and the lines of a profile.
   function manualSetup() {
-    return h("details", { class: "card fold", id: "aws-manual" }, h("summary", { text: "Set it up by hand instead" }),
+    return h("details", { class: "card fold", id: "aws-profile-by-hand" }, h("summary", { text: "Write the profile yourself" }),
       h("div", { class: "stack" },
         h("h3", { text: "1. Attach this read-only policy to a role or user" }),
         policyBlock(),
@@ -4345,6 +4409,306 @@
       step(3, "Add the profile and scan", three));
   }
 
+  // ---- Two ways to connect an account ----
+  // Manual: the user creates a read-only key in the cloud's own console and pastes it here; CostMap keeps the
+  // secret in the OS keychain. Written for people without a technical background, and the only way in a browser.
+  // Automatic: CostMap uses this computer's AWS CLI or gcloud. Only inside the Mac app (state.app), where it is
+  // offered next to the manual way.
+  var AWS_IAM_CREATE_URL = "https://console.aws.amazon.com/iam/home#/users/create";
+  var AWS_IAM_USERS_URL = "https://console.aws.amazon.com/iam/home#/users";
+  var GCP_SA_URL = "https://console.cloud.google.com/iam-admin/serviceaccounts";
+  var AWS_KEY_ID_RE = /^AKIA[A-Z0-9]{16}$/;
+
+  function inApp() { return !!(S.state && S.state.app === true); }
+
+  // modeFlow shows the manual way, and in the Mac app a choice between it and the automatic way.
+  function modeOf(provider, autoDefault) {
+    if (STATIC || !inApp()) return "manual";
+    return (S.add.mode && S.add.mode[provider]) || (autoDefault ? "auto" : "manual");
+  }
+
+  function modeFlow(provider, manual, auto, autoLabel, autoHint, autoDefault) {
+    if (STATIC || !inApp()) {
+      return [manual(), h("p", { class: "hint", id: provider + "-auto-note", text: autoHint + " The CostMap Mac app can use them for you (choose Automatic there)." })];
+    }
+    if (!S.add.mode) S.add.mode = {};
+    var mode = S.add.mode[provider] || (autoDefault ? "auto" : "manual");
+    var texts = { manual: "Create a read-only key in your browser and paste it here. No other tools needed.", auto: autoLabel };
+    var tab = function (m, title) {
+      var b = h("button", { type: "button", role: "tab", id: provider + "-mode-" + m, "aria-selected": String(mode === m), "aria-controls": provider + "-mode-panel", tabindex: mode === m ? "0" : "-1", text: title });
+      b.addEventListener("click", function () { S.add.mode[provider] = m; renderPage(); });
+      return b;
+    };
+    var bar = h("div", { class: "tabs mode-tabs", role: "tablist", "aria-label": "How to connect" }, tab("manual", "Manual"), tab("auto", "Automatic"));
+    var panel = h("div", { role: "tabpanel", id: provider + "-mode-panel", "aria-labelledby": provider + "-mode-" + mode, class: "stack" },
+      h("p", { class: "hint mode-text", text: texts[mode] }), mode === "auto" ? auto() : manual());
+    return [bar, panel];
+  }
+
+  // split is what one step box holds: what to do. How to do it is explained in the guide beside the steps
+  // (guideFor), so the box stays short; the second argument is kept for the reader of the code only.
+  function split(todo) {
+    return h("div", { class: "step-do" }, todo);
+  }
+
+  // ---- The guide beside the steps: plain text, a section per step, (i) links to the cloud's own documentation.
+  var DOCS = {
+    awsUser: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html",
+    awsKeys: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+    awsReadOnly: "https://docs.aws.amazon.com/aws-managed-policy/latest/reference/ReadOnlyAccess.html",
+    awsCLI: "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html",
+    gcpSA: "https://cloud.google.com/iam/docs/service-accounts-create",
+    gcpKeys: "https://cloud.google.com/iam/docs/keys-create-delete",
+    gcpRoles: "https://cloud.google.com/iam/docs/roles-overview",
+    gcpOrgPolicy: "https://cloud.google.com/resource-manager/docs/organization-policy/restricting-service-accounts",
+    gcpADC: "https://cloud.google.com/docs/authentication/provide-credentials-adc",
+    upcloudAPI: "https://upcloud.com/docs/guides/getting-started-upcloud-api/"
+  };
+  function info(text, url) {
+    return h("p", { class: "info-line" }, h("a", { class: "info-link", href: url, target: "_blank", rel: "noopener noreferrer" },
+      h("span", { class: "info-i", "aria-hidden": "true", text: "i" }), text));
+  }
+  function gsec(n, title) {
+    var sec = h("section", { class: "guide-sec" }, h("h3", null, n ? h("span", { class: "guide-no", text: n + "." }) : null, title));
+    for (var i = 2; i < arguments.length; i++) appendOne(sec, typeof arguments[i] === "string" ? h("p", { text: arguments[i] }) : arguments[i]);
+    return sec;
+  }
+
+  function guideFor(provider, mode) {
+    if (provider === "aws" && mode === "manual") return [
+      gsec(0, "What you are doing", "CostMap needs to read what runs in your AWS account. You give it a key that can only look: it cannot start, change or delete anything. The key stays on this computer.",
+        "You need an AWS login that may create users (an administrator, or someone with IAM rights). If you do not have one, ask your AWS admin to do steps 1 and 2 and to send you the two values in a safe way."),
+      gsec(1, "Create a read-only user", "An IAM user is a separate identity inside your AWS account, used only by CostMap. Calling it costmap-readonly makes it easy to recognise and remove later. It needs no password and no access to the AWS console.",
+        howList(["On the page that opens, enter the user name costmap-readonly.", "Leave “Provide user access to the AWS Management Console” unticked and click Next.",
+          "Choose “Attach policies directly”. In the search box type ReadOnlyAccess and tick the policy with exactly that name.", "Click Next, check the summary and click Create user."]),
+        "ReadOnlyAccess is a policy made by AWS. It allows listing and describing everything, and nothing that changes your account. It also allows reading the files in S3 buckets and the items in DynamoDB tables: CostMap never reads them, it only counts and sizes them.",
+        info("AWS: creating an IAM user", DOCS.awsUser), info("AWS: the ReadOnlyAccess policy", DOCS.awsReadOnly),
+        h("details", { class: "fold-inline", id: "aws-policy-fold" }, h("summary", { text: "Tighter access: the CostMap policy" }),
+          h("div", { class: "stack" }, h("p", { text: "This policy allows exactly the calls CostMap makes and no others. In AWS: IAM, Policies, Create policy, JSON; paste it, save it as CostMapReadOnly and attach it in step 1 instead of ReadOnlyAccess." }),
+            STATIC ? null : policyBlock()))),
+      gsec(2, "Create an access key", "An access key is how a program signs in as the user: two values, the access key ID (20 characters, starting with AKIA) and the secret access key (40 characters).",
+        howList(["Open the list of users and click costmap-readonly.", "Open the tab Security credentials and scroll to Access keys.", "Click Create access key. AWS asks what the key is for: choose “Third-party service”, tick the confirmation and click Next.",
+          "Click Create access key. Leave the page open: the secret access key is shown only once."]),
+        "AWS may suggest other ways than an access key. For a key that can only read, used on your own computer, an access key is fine. If you lose the secret, delete the key and create a new one.",
+        info("AWS: managing access keys", DOCS.awsKeys)),
+      gsec(3, "Paste the key", "Copy the two values into the fields on the left. “Check access” asks AWS who the key belongs to (one call, sts:GetCallerIdentity) and shows the account number. “Add and scan” then adds the account and starts the first scan, which takes one to a few minutes.",
+        "The secret access key is kept in the keychain of this computer, never in a file and never shown again. To stop CostMap's access at any time: in AWS open the user costmap-readonly, Security credentials, and deactivate or delete the key; or delete the user.")];
+    if (provider === "aws") return [
+      gsec(0, "What you are doing", "Automatic uses the AWS CLI on this Mac. CostMap never reads your AWS keys itself; the AWS SDK signs in with a profile, as the aws command does."),
+      gsec(1, "A profile you already have", "If a profile in ~/.aws/config already has read-only rights, pick it and check access. That is all."),
+      gsec(2, "Or create read-only access in one click", "Pick the profile you normally use (one that may create IAM roles). CostMap opens CloudFormation with a template that creates one role with the CostMap read-only policy, which only your profile may use. You click Create stack in AWS; CostMap then adds a profile for that role to ~/.aws/config (with a backup of the file) and starts the scan."),
+      info("AWS: profiles in the config file", DOCS.awsCLI)];
+    if (provider === "gcp" && mode === "manual") return [
+      gsec(0, "What you are doing", "CostMap needs to read what runs in one Google Cloud project. You give it the key of a service account that may only look. The key stays on this computer.",
+        "You need rights to create service accounts in the project (Owner, or the role Service Account Admin). If you do not have them, ask your Google Cloud admin to do steps 2 and 3 and send you the key file in a safe way."),
+      gsec(1, "Find the project id", "The project id is the unique name of the project, in lowercase letters, digits and hyphens. In the Google Cloud console it is shown in the project picker at the top and on the Dashboard. The display name can differ from the id: CostMap needs the id. Choosing the key file in step 4 fills it in for you."),
+      gsec(2, "Create a read-only service account", "A service account is an identity for a program, not a person. Calling it costmap-readonly makes it easy to recognise and remove later.",
+        howList(["On the page that opens, click Create service account.", "Name: costmap-readonly. Click Create and continue.", "Under “Grant this service account access”, choose the role Viewer (under Basic). Click Continue, then Done."]),
+        "Viewer may read the settings of everything in the project, and change nothing. CostMap also offers a narrower custom role (in the Automatic tab of the Mac app, under permissions).",
+        info("Google Cloud: create service accounts", DOCS.gcpSA), info("Google Cloud: basic roles such as Viewer", DOCS.gcpRoles)),
+      gsec(3, "Download its key", howList(["In the list, click the service account costmap-readonly.", "Open the tab Keys, click Add key, then Create new key.", "Choose JSON and click Create. A file downloads, usually into your Downloads folder."]),
+        "Many organisations forbid service-account keys (the policy “Disable service account key creation”, on by default for new organisations). Google then says so when you click Create. Ask your admin for an exception for this project, or use the Automatic way in the CostMap Mac app.",
+        info("Google Cloud: create and delete keys", DOCS.gcpKeys), info("Google Cloud: the policy that blocks keys", DOCS.gcpOrgPolicy)),
+      gsec(4, "Choose the file", "Choose the downloaded file in the field on the left. “Check access” reads the project once; “Add and scan” adds it and starts the first scan.",
+        "The key is kept in the keychain of this computer, never in a file. You can delete the downloaded file afterwards. To stop CostMap's access: in Google Cloud open the service account, Keys, and delete the key; or delete the service account.")];
+    if (provider === "gcp") return [
+      gsec(0, "What you are doing", "Automatic signs you in with your own Google account through the Google Cloud CLI (gcloud) on this Mac. CostMap then reads with your rights, sending only read (GET) requests, and lists the projects you can see."),
+      gsec(1, "Sign in", "“Sign in with Google” opens a browser window. Choose your account and allow access; the window then says you can close it. gcloud stores the sign-in on this computer as Application Default Credentials. Without gcloud installed, the page links to its installer.",
+        info("Google Cloud: Application Default Credentials", DOCS.gcpADC)),
+      gsec(2, "Pick the project", "The list shows every active project your account can see. Picking one checks access at once. Google counts the requests against a “quota project”: by default the scanned project itself, so its APIs only need to be on there. Change it under Advanced only if Google asks you to."),
+      gsec(3, "Add and scan", "Adds the project and starts the first scan. The sign-in stays valid until you sign out with gcloud or Google ends the session.")];
+    if (provider === "upcloud") return [
+      gsec(0, "What you are doing", "CostMap needs an UpCloud API token to read your servers, storage and other resources. It sends only read requests."),
+      gsec(1, "Create an API token", "In the UpCloud Control Panel open Account, API tokens (in a workspace: Workspace settings, API tokens) and create a token. UpCloud tokens cannot be limited to reading, so give the token an expiry date and an allowed IP range: your own address.",
+        info("UpCloud: getting started with the API", DOCS.upcloudAPI)),
+      gsec(2, "Paste it", "“Check access” reads your account once. The token is kept in the keychain of this computer and never shown again. Delete the token in UpCloud to stop CostMap's access.")];
+    return [];
+  }
+
+  // helpBox offers a person who is stuck: a free video call, or an email that already names the provider, the
+  // step and the last error shown on the page (no key: the fields with secrets are never read).
+  var HELP_EMAIL = "hello@moveinfra.eu";
+  function helpBox(provider) {
+    var mail = h("a", { class: "btn", id: "help-email", href: "mailto:" + HELP_EMAIL, text: "Email us what went wrong" });
+    mail.addEventListener("click", function () {
+      var errs = document.querySelectorAll("#main .notice.err");
+      var last = errs.length ? errs[errs.length - 1].textContent : "";
+      var body = "Hello,\n\nI am connecting " + providerLabel(provider) + " in CostMap " + ((S.state && S.state.version) || "") +
+        ".\nWhere I am stuck (which step):\n\n" + (last ? "The message CostMap shows:\n" + last.slice(0, 600) + "\n" : "") +
+        "\n(Please do not send keys or tokens.)\n";
+      mail.href = "mailto:" + HELP_EMAIL + "?subject=" + encodeURIComponent("CostMap: help connecting " + providerLabel(provider)) + "&body=" + encodeURIComponent(body);
+    });
+    return h("aside", { class: "card help-box", id: "help-box" },
+      h("h2", { text: "Stuck? We help you connect it" }),
+      h("p", { class: "hint", text: "Tell us where it stops, and we fix it together on a free video call. You keep the keys: we never ask for them." }),
+      h("div", { class: "btnrow" },
+        h("a", { class: "btn primary", id: "help-call", href: CALL_URL, target: "_blank", rel: "noopener noreferrer", text: "Book a free call" }), mail));
+  }
+
+  function howList(items) {
+    return h("ol", { class: "how" }, items.map(function (t) { return h("li", null, t); }));
+  }
+
+  function keychainNote() {
+    var place = secretPlace(STATIC ? "keyring" : S.state && S.state.secret_backend);
+    return h("p", { class: "hint", text: "Kept in " + place + ", never in a file and never shown again. CostMap only reads: it cannot change or delete anything." });
+  }
+
+  // awsManualFlow: an IAM user with read-only access and its access key, pasted into the page.
+  function awsManualFlow() {
+    var result = h("div"), addResult = h("div");
+    var keyID = h("input", { class: "input mono", type: "text", id: "aws-key-id", name: "aws-access-key-id", autocomplete: "off", spellcheck: "false", maxlength: "20", placeholder: "AKIA…" });
+    var secret = h("input", { class: "input", type: "password", id: "aws-secret", name: "aws-secret-access-key", autocomplete: "off", spellcheck: "false", maxlength: "128" });
+    var name = h("input", { class: "input", type: "text", id: "aws-key-name", name: "aws-account-name", autocomplete: "off", maxlength: "60", placeholder: "for example prod-aws" });
+    var add = h("button", { type: "submit", id: "aws-key-add", class: "btn primary", text: "Add and scan", disabled: atLimit() });
+    var check = h("button", { type: "button", id: "aws-key-check", class: "btn", text: "Check access" });
+    function body() { return { provider: "aws", aws_access_key_id: keyID.value.trim(), token: secret.value.trim(), name: name.value.trim() }; }
+    function problem(b) {
+      if (/^ASIA/.test(b.aws_access_key_id)) return "This is a temporary key (it starts with ASIA). Create an access key for the IAM user instead: it starts with AKIA.";
+      if (!AWS_KEY_ID_RE.test(b.aws_access_key_id)) return "Paste the access key ID: 20 characters, starting with AKIA.";
+      if (b.token.length < 30) return "Paste the secret access key too (40 characters).";
+      return "";
+    }
+    var gate;
+    [keyID, secret].forEach(function (el) { el.addEventListener("input", function () { gate.reset(); clear(result); }); });
+    check.addEventListener("click", function () {
+      var b = body(), p = problem(b);
+      if (p) { gate.failed(); replace(result, h("p", { class: "notice err", role: "alert", text: p })); return; }
+      check.disabled = true;
+      replace(result, h("p", { class: "muted", role: "status", text: "Checking access…" }));
+      api("POST", "/api/accounts/check", { provider: "aws", aws_access_key_id: b.aws_access_key_id, token: b.token }).then(function (id) {
+        check.disabled = false;
+        replace(result, identityBox(id));
+        if (!name.value && id && id.cloud_id) name.value = "AWS " + id.cloud_id;
+        gate.passed();
+      }, function (err) {
+        check.disabled = false;
+        gate.failed();
+        replace(result, h("p", { class: "notice err", role: "alert", text: "AWS did not accept this key: " + err.message }));
+      });
+    });
+    var form = h("form", { class: "stack", novalidate: true, on: { submit: function (e) {
+      e.preventDefault();
+      if (gate.needCheck()) return;
+      var b = body(), p = problem(b);
+      if (p) { replace(addResult, h("p", { class: "notice err", role: "alert", text: p })); return; }
+      if (!b.name) b.name = "AWS " + b.aws_access_key_id.slice(-4);
+      addAccount(b, addResult, add).then(function (acct) { if (acct) secret.value = ""; });
+    } } });
+    gate = checkGate(form, check);
+    var openCreate = STATIC ? earlyAccess("btn small")
+      : h("a", { class: "btn", id: "aws-open-iam", href: AWS_IAM_CREATE_URL, target: "_blank", rel: "noopener noreferrer", text: "Open AWS: create a user" });
+    var openUsers = STATIC ? null
+      : h("a", { class: "btn", id: "aws-open-users", href: AWS_IAM_USERS_URL, target: "_blank", rel: "noopener noreferrer", text: "Open AWS: users" });
+    return h("ol", { class: "steps-list", id: "aws-manual" },
+      step(1, "Create a read-only user in AWS", split(
+        [h("p", { text: "Open the AWS console (sign in as usual) on the page for a new user." }), h("div", { class: "btnrow" }, openCreate)],
+        [howList(["User name: costmap-readonly. Leave “Provide user access to the AWS Management Console” unticked. Click Next.",
+          "Choose “Attach policies directly”, search for ReadOnlyAccess and tick it. Click Next, then Create user."])])),
+      step(2, "Create an access key", split(
+        [h("p", { text: "Open the list of users and create a key for costmap-readonly." }), openUsers ? h("div", { class: "btnrow" }, openUsers) : null],
+        howList(["Click the user costmap-readonly, then the tab Security credentials.",
+          "Under Access keys click Create access key. Choose “Third-party service”, confirm and click Next, then Create access key.",
+          "Keep that page open: the secret access key is shown only once."]))),
+      step(3, "Paste the key and add the account", split(
+        STATIC ? h("div", { class: "btnrow" }, earlyAccess("btn primary small"))
+          : [h("label", { class: "field" }, h("span", { text: "Access key ID" }), keyID),
+            h("label", { class: "field" }, h("span", { text: "Secret access key" }), secret),
+            h("div", { class: "btnrow" }, check), result,
+            append(form, h("label", { class: "field" }, h("span", { text: "Name in CostMap" }), name),
+              h("div", { class: "btnrow" }, add, h("span", { class: "hint", text: "Checks access, adds the account and starts the first scan." })), addResult)],
+        [h("p", { class: "hint", text: "Copy both values from the AWS page of step 2: the access key ID (starts with AKIA) and the secret access key." }),
+          keychainNote(),
+          h("p", { class: "hint", text: "To stop CostMap's access at any time, delete the access key in AWS." })])));
+  }
+
+  // gcpManualFlow: a service account with the Viewer role and its JSON key file, chosen in the page.
+  function gcpManualFlow() {
+    var result = h("div"), addResult = h("div");
+    var keyText = "";
+    var project = h("input", { class: "input", type: "text", id: "gcpm-project", name: "gcp-project", autocomplete: "off", spellcheck: "false", maxlength: "100", placeholder: "for example example-project-123456" });
+    var file = h("input", { class: "file-input", type: "file", id: "gcpm-file", name: "gcp-key-file", accept: ".json,application/json" });
+    var fileNote = h("p", { class: "hint", id: "gcpm-file-note", role: "status" });
+    var name = h("input", { class: "input", type: "text", id: "gcpm-name", name: "gcp-account-name", autocomplete: "off", maxlength: "60", placeholder: "for example prod-gcp" });
+    var add = h("button", { type: "submit", id: "gcpm-add", class: "btn primary", text: "Add and scan", disabled: atLimit() });
+    var check = h("button", { type: "button", id: "gcpm-check", class: "btn", text: "Check access" });
+    var openSA = STATIC ? earlyAccess("btn small")
+      : h("a", { class: "btn", id: "gcpm-open", href: GCP_SA_URL, target: "_blank", rel: "noopener noreferrer", text: "Open Google Cloud: service accounts" });
+    function link() { if (!STATIC) openSA.href = GCP_SA_URL + (project.value.trim() ? "?project=" + encodeURIComponent(project.value.trim()) : ""); }
+    var gate;
+    function reset() { gate.reset(); clear(result); }
+    project.addEventListener("input", function () { link(); reset(); });
+    file.addEventListener("change", function () {
+      reset(); keyText = ""; fileNote.textContent = "";
+      var f = file.files && file.files[0];
+      if (!f) return;
+      if (f.size > 16384) { fileNote.textContent = "This file is too large to be a key file."; return; }
+      var r = new FileReader();
+      r.onload = function () {
+        var t = String(r.result || "");
+        var j = null;
+        try { j = JSON.parse(t); } catch (e) { j = null; }
+        if (!j || j.type !== "service_account") { fileNote.textContent = "This is not a service-account key file. Download a JSON key (step 3)."; return; }
+        keyText = t;
+        fileNote.textContent = "Key of " + (j.client_email || "a service account") + ".";
+        if (!project.value.trim() && j.project_id) { project.value = j.project_id; link(); }
+      };
+      r.readAsText(f);
+    });
+    function body() { return { provider: "gcp", gcp_project: project.value.trim(), gcp_key: keyText, name: name.value.trim() }; }
+    function problem(b) {
+      if (!b.gcp_project) return "Enter the project id first.";
+      if (!b.gcp_key) return "Choose the key file you downloaded.";
+      return "";
+    }
+    check.addEventListener("click", function () {
+      var b = body(), p = problem(b);
+      if (p) { gate.failed(); replace(result, h("p", { class: "notice err", role: "alert", text: p })); return; }
+      check.disabled = true;
+      replace(result, h("p", { class: "muted", role: "status", text: "Checking access…" }));
+      api("POST", "/api/accounts/check", { provider: "gcp", gcp_project: b.gcp_project, gcp_key: b.gcp_key }).then(function (id) {
+        check.disabled = false;
+        replace(result, identityBox(id, null, "Project"));
+        if (!name.value && id && id.cloud_id) name.value = id.cloud_id;
+        gate.passed();
+      }, function (err) {
+        check.disabled = false;
+        gate.failed();
+        replace(result, h("p", { class: "notice err", role: "alert" }, linkText("Could not read project " + b.gcp_project + ": " + err.message)));
+      });
+    });
+    var form = h("form", { class: "stack", novalidate: true, on: { submit: function (e) {
+      e.preventDefault();
+      if (gate.needCheck()) return;
+      var b = body(), p = problem(b);
+      if (p) { replace(addResult, h("p", { class: "notice err", role: "alert", text: p })); return; }
+      if (!b.name) b.name = b.gcp_project;
+      addAccount(b, addResult, add).then(function (acct) { if (acct) { keyText = ""; file.value = ""; } });
+    } } });
+    gate = checkGate(form, check);
+    return h("ol", { class: "steps-list", id: "gcp-manual" },
+      step(1, "Enter your project id", split(
+        STATIC ? null : h("label", { class: "field" }, h("span", { text: "Project id" }), project),
+        h("p", { class: "hint", text: "In the Google Cloud console, the project picker at the top shows it (for example my-shop-123456). Choosing the key file in step 4 fills it in too." }))),
+      step(2, "Create a read-only service account", split(
+        [h("p", { text: "Open the service accounts of the project." }), h("div", { class: "btnrow" }, openSA)],
+        howList(["Click Create service account. Name: costmap-readonly. Click Create and continue.",
+          "Role: Viewer (under Basic). Click Continue, then Done."]))),
+      step(3, "Download its key", split(
+        h("p", { text: "On the same page, download a JSON key of costmap-readonly." }),
+        [howList(["Click the service account costmap-readonly, then the tab Keys.",
+          "Click Add key, Create new key, choose JSON and click Create. A file downloads."]),
+          h("p", { class: "hint", text: "If Google says key creation is disabled by an organization policy, ask your Google Cloud admin, or use the Automatic way in the CostMap Mac app." })])),
+      step(4, "Choose the file and add the project", split(
+        STATIC ? h("div", { class: "btnrow" }, earlyAccess("btn primary small"))
+          : [h("label", { class: "field" }, h("span", { text: "Key file (.json)" }), file), fileNote,
+            h("div", { class: "btnrow" }, check), result,
+            append(form, h("label", { class: "field" }, h("span", { text: "Name in CostMap" }), name),
+              h("div", { class: "btnrow" }, add, h("span", { class: "hint", text: "Checks access, adds the project and starts the first scan." })), addResult)],
+        [h("p", { class: "hint", text: "The file is usually in your Downloads folder, named after the project." }), keychainNote(),
+          h("p", { class: "hint", text: "Afterwards you can delete the downloaded file. To stop CostMap's access, delete the key in Google Cloud." })])));
+  }
+
   function awsFlow() {
     return [existingProfileCard(),
       h("h2", { class: "flow-or", text: "Or create read-only access in AWS" }),
@@ -4437,9 +4801,9 @@
         return h("li", null, h("a", { class: "card choice", href: "#/add/" + id, id: "add-" + id }, h("strong", { text: title }), h("span", { class: "hint", text: text }), extra || null));
       };
       var list = h("ul", { class: "choices" },
-        choice("aws", "AWS", "A read-only role, created in AWS in one click. Or a profile you have."),
-        choice("upcloud", "UpCloud", "An API token. 2 steps."),
-        choice("gcp", "Google Cloud", "Your gcloud sign-in or a service-account key. 3 steps."),
+        choice("aws", "AWS", "Paste a read-only access key. 3 steps." + (inApp() ? " Or use the AWS CLI." : "")),
+        choice("upcloud", "UpCloud", "Paste an API token. 2 steps."),
+        choice("gcp", "Google Cloud", "Choose a read-only key file. 4 steps." + (inApp() ? " Or sign in with gcloud." : "")),
         canDemo() ? choice("demo", "Demo data", "Made-up resources. Free.") : null,
         COMING_SOON.map(function (name) {
           // Not a link and not focusable: a tile that says what is planned, never a way that fails.
@@ -4451,11 +4815,25 @@
       replace($("main"), screen);
       return;
     }
-    append(screen, h("p", null, h("a", { href: "#/add", text: "← Choose another provider" })));
-    if (p === "aws") append(screen, awsFlow());
-    else if (p === "upcloud") append(screen, upcloudFlow());
-    else if (p === "gcp") append(screen, gcpFlow());
-    else append(screen, canDemo() ? demoFlow() : h("p", { class: "notice", text: "The demo account is already connected." }));
+    var helpFor = p === "aws" || p === "gcp" || p === "upcloud" ? p : "";
+    append(screen, h("p", { class: "add-back" }, h("a", { href: "#/add", text: "← Choose another provider" }),
+      helpFor ? h("a", { href: "#help-box", class: "add-help-link", id: "add-help-link", on: { click: function (e) { e.preventDefault(); var b = $("help-box"); if (b) b.scrollIntoView({ block: "start" }); } } , text: "Need help? We connect it with you" }) : null));
+    var awsAuto = ((S.state && S.state.aws_profiles) || []).length > 0;
+    var steps;
+    if (p === "aws") steps = modeFlow("aws", awsManualFlow, awsFlow, "Use the AWS CLI on this Mac: a profile you have, or a read-only role created in one click.",
+      "Already use the AWS CLI? Run costmap accounts add aws --profile NAME in a terminal.", awsAuto);
+    else if (p === "upcloud") steps = upcloudFlow();
+    else if (p === "gcp") steps = modeFlow("gcp", gcpManualFlow, gcpFlow, "Sign in with your Google account through gcloud on this Mac.",
+      "Already use gcloud? Run costmap accounts add gcp in a terminal.", false);
+    else steps = canDemo() ? demoFlow() : h("p", { class: "notice", text: "The demo account is already connected." });
+    if (helpFor) {
+      screen.className = "page add-page";
+      var mode = p === "upcloud" ? "manual" : modeOf(p, p === "aws" && awsAuto);
+      append(screen, h("div", { class: "add-layout" },
+        h("div", { class: "add-main stack" }, steps),
+        h("aside", { class: "add-side", "aria-label": "Help and instructions" }, helpBox(helpFor),
+          h("div", { class: "guide", id: "add-guide" }, h("h2", { text: "Step by step" }), guideFor(p, mode)))));
+    } else append(screen, steps);
     replace($("main"), screen);
   };
   function enterAdvisor() {
@@ -4617,7 +4995,7 @@
     var accts = (st.accounts || []).filter(function (a) { return a.provider === "gcp"; });
     if (!accts.length) return null;
     var card = h("div", { class: "card", id: "gcp-settings" }, h("h2", { text: "Google Cloud" }),
-      h("p", { class: "hint", text: "Quota project: with your own Google account, API calls are counted against it, and the Cloud Billing API (the price catalog) must be enabled there. Use a project of your own to leave the scanned project unchanged. Empty: the quota project of your gcloud sign-in, else the scanned project." }));
+      h("p", { class: "hint", text: "Quota project: with your own Google account, API calls are counted against it, and the Cloud Billing API (the price catalog) must be enabled there. Use a project of your own to leave the scanned project unchanged. Empty: the scanned project (or, if Google refuses that, the quota project of your gcloud sign-in)." }));
     accts.forEach(function (a) {
       var id = controlName(a.id);
       var input = h("input", { class: "input", type: "text", id: "gcp-quota-" + id, name: "gcp-quota-" + id, autocomplete: "off", spellcheck: "false", maxlength: "100",

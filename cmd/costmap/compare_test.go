@@ -55,7 +55,7 @@ func TestCompareCommand(t *testing.T) {
 	if err := json.Unmarshal([]byte(out), &c); err != nil {
 		t.Fatal(err)
 	}
-	if c.Currency != "USD" || c.Compared == 0 || c.Compared > c.Resources || c.Index.Date != snap.Generated || len(c.Providers) != 4 {
+	if c.Currency != "USD" || c.Compared == 0 || c.Compared > c.Resources || c.Index.Date != snap.Generated || len(c.Providers) != 5 {
 		t.Errorf("compare json: currency %s, %d of %d compared, index %q, %d providers", c.Currency, c.Compared, c.Resources, c.Index.Date, len(c.Providers))
 	}
 

@@ -1,5 +1,5 @@
 // Package eucompare compares the AWS resources of the scans with their nearest equivalents on the EU-owned clouds
-// UpCloud, Hetzner, Scaleway and OVHcloud, at the list prices of MoveInfra's EU Cloud Price Index. The prices are a
+// UpCloud, Hetzner, Scaleway, OVHcloud and Exoscale, at the list prices of MoveInfra's EU Cloud Price Index. The prices are a
 // dated copy of the index built into the binary (index.json, CC BY 4.0); nothing is fetched. The matching rules are
 // those of MoveInfra's cloud bill analyzer (github.com/moveinfra/cloud-bill-analyzer, src/core/estimate.ts), so that
 // the two tools pick the same equivalents.

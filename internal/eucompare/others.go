@@ -20,7 +20,7 @@ type Others struct {
 	Reference *Cell `json:"reference,omitempty"`
 }
 
-// OthersFor compares one UpCloud resource with Hetzner, Scaleway and OVHcloud in the given currency: a server by its
+// OthersFor compares one UpCloud resource with Hetzner, Scaleway, OVHcloud and Exoscale in the given currency: a server by its
 // plan (vCPU and memory, as for an EC2 instance), a storage device by its size at the block storage price. It
 // returns nil for any other resource, a resource that is not on UpCloud or costs nothing on its own (a device
 // included in its server's plan).

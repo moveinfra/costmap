@@ -47,6 +47,7 @@ type account struct {
 	Name       string `json:"name"`
 	Provider   string `json:"provider"`
 	AWSProfile string `json:"aws_profile"`
+	AWSKey     string `json:"aws_key,omitempty"` // masked access key id of an account added the manual way
 	GCPProject string `json:"gcp_project,omitempty"`
 	// GCPQuotaProject is the quota project set for a Google Cloud account.
 	GCPQuotaProject string `json:"gcp_quota_project,omitempty"`
@@ -95,6 +96,7 @@ type state struct {
 	Advisor       advisorState `json:"advisor"`
 	Demo          bool         `json:"demo"`          // "costmap demo": no real account can be connected
 	DemoProvider  bool         `json:"demo_provider"` // a demo account can be added
+	App           bool         `json:"app"`           // inside the Mac app: the automatic ways are offered (scenario "app")
 }
 
 type event struct {
@@ -161,6 +163,9 @@ func main() {
 func (s *server) applyScenarios() {
 	if s.scen["empty"] {
 		s.st.Accounts = []account{}
+	}
+	if s.scen["app"] {
+		s.st.App = true
 	}
 	if s.scen["scanfail"] && len(s.st.Accounts) > 1 {
 		s.st.Accounts[1].LastError = "Could not sign in to UpCloud: the API token has expired."
@@ -249,6 +254,7 @@ func (s *server) routes(web string) http.Handler {
 	mux.HandleFunc("GET /api/report", s.handleReport)
 	mux.HandleFunc("GET /api/gcp/login", s.handleGCPLogin)
 	mux.HandleFunc("POST /api/gcp/login", s.handleGCPLogin)
+	mux.HandleFunc("GET /api/gcp/projects", s.handleGCPProjects)
 	mux.HandleFunc("POST /api/aws/setup/start", s.handleSetupStart)
 	mux.HandleFunc("POST /api/aws/setup/stack", s.handleSetupStack)
 	mux.HandleFunc("POST /api/aws/setup/profile", s.handleSetupProfile)
@@ -360,6 +366,9 @@ type accountRequest struct {
 	Name       string `json:"name"`
 	AWSProfile string `json:"aws_profile"`
 	Token      string `json:"token"`
+	// The manual way: an AWS access key id (the secret access key is in Token) and a Google service-account key.
+	AWSAccessKeyID string `json:"aws_access_key_id"`
+	GCPKey         string `json:"gcp_key"`
 	// Google Cloud: the project, an optional key file path and an optional quota project.
 	GCPProject      string `json:"gcp_project"`
 	GCPCredentials  string `json:"gcp_credentials"`
@@ -370,6 +379,12 @@ type accountRequest struct {
 func (s *server) checkIdentity(req accountRequest) (fixture string, problem string) {
 	switch req.Provider {
 	case "aws":
+		if req.AWSAccessKeyID != "" {
+			if req.Token == "wrong" {
+				return "", "The security token included in the request is invalid. (InvalidClientTokenId)"
+			}
+			return "identity_aws.json", ""
+		}
 		if req.AWSProfile == "" {
 			return "", "Choose an AWS profile."
 		}
@@ -455,6 +470,9 @@ func (s *server) handleAddAccount(w http.ResponseWriter, r *http.Request) {
 	}
 	s.nextID++
 	a := account{ID: fmt.Sprintf("%s-dev%03d", req.Provider, s.nextID), Name: strings.TrimSpace(req.Name), Provider: req.Provider, AWSProfile: req.AWSProfile, CloudID: id.CloudID}
+	if k := req.AWSAccessKeyID; len(k) == 20 {
+		a.AWSKey = k[:4] + "…" + k[16:]
+	}
 	if req.Provider == "gcp" {
 		a.GCPProject = strings.TrimSpace(req.GCPProject)
 	}
@@ -1268,6 +1286,16 @@ func (s *server) handleSetupVerify(w http.ResponseWriter, r *http.Request) {
 	time.Sleep(500 * time.Millisecond)
 	sendJSON(w, http.StatusOK, map[string]any{"profile": req.Profile, "account_id": setupAccount,
 		"arn": "arn:aws:sts::111122223333:assumed-role/CostMapReadOnly-CostMapReadOnly-1Q2W3E4R5T6Y/aws-go-sdk-1", "regions": 17})
+}
+
+// handleGCPProjects fakes the project list of the signed-in Google account (the Mac app only: scenario "app").
+func (s *server) handleGCPProjects(w http.ResponseWriter, r *http.Request) {
+	if !s.scen["app"] {
+		sendError(w, http.StatusNotFound, "not_found", "Listing Google Cloud projects is not available here.")
+		return
+	}
+	sendJSON(w, http.StatusOK, map[string]any{"projects": []map[string]string{
+		{"id": "example-project-123456", "name": "Example Shop"}, {"id": "shop-staging-654321", "name": "Shop staging"}}})
 }
 
 // handleGCPLogin fakes the sign-in with gcloud: POST starts it, it runs for 3 seconds and then is done. With the

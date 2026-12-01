@@ -303,27 +303,45 @@ func TestRefusedCallsBecomeGaps(t *testing.T) {
 	}
 }
 
-// TestDisabledAPIIsNamed: a disabled inventory API is a gap that names the API and the project to enable it in.
+// TestDisabledAPIIsNamed: an inventory API that is off in the scanned project itself means the project has nothing of
+// its kind: a note, no gap. When it is off in another quota project, it is a gap that names that project and links
+// to the page where it is switched on.
 func TestDisabledAPIIsNamed(t *testing.T) {
 	f := newFakeGoogle(t)
 	f.override["/container/"] = "error_disabled_container.json"
 	p, _ := testProvider(t, f, true)
 	s, _ := scan(t, p, provider.Options{Metrics: "off"})
-	var g model.Gap
 	for _, x := range s.Gaps {
 		if x.Scope == "gcp / gke clusters" {
-			g = x
+			t.Errorf("an API that is off in the scanned project is a gap: %+v", x)
 		}
 	}
-	if g.Status != model.GapSkipped || !strings.HasPrefix(g.Message, "Enable the Kubernetes Engine API ") || !strings.Contains(g.Message, "in project "+testProject) ||
-		!strings.Contains(g.Message, "https://console.cloud.google.com/apis/library/container.googleapis.com?project="+testProject) || !strings.Contains(g.Message, "no GKE clusters") {
-		t.Errorf("gap %+v", g)
+	if !strings.Contains(strings.Join(s.Notes, " "), "The Kubernetes Engine API is not switched on in project "+testProject) {
+		t.Errorf("notes %v", s.Notes)
 	}
 	if f.count("/monitoring/") != 0 {
 		t.Error("metrics off reads no metrics")
 	}
 	if b := byName(t, s, KindBucket, "example-shop-assets"); !strings.Contains(b.NotPricedReason, "metrics off") {
 		t.Errorf("bucket reason %q", b.NotPricedReason)
+	}
+
+	// Off in the quota project the requests are counted against: a gap, naming that project.
+	acct := testAcct
+	acct.GCPQuotaProject = "example-quota-654321"
+	s2, err := p.Scan(context.Background(), acct, provider.Options{Metrics: "off"}, func(provider.Event) {})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var g model.Gap
+	for _, x := range s2.Gaps {
+		if x.Scope == "gcp / gke clusters" {
+			g = x
+		}
+	}
+	if g.Status != model.GapSkipped || !strings.HasPrefix(g.Message, "Enable the Kubernetes Engine API ") || !strings.Contains(g.Message, "in project example-quota-654321") ||
+		!strings.Contains(g.Message, "https://console.cloud.google.com/apis/library/container.googleapis.com?project=example-quota-654321") || !strings.Contains(g.Message, "no GKE clusters") {
+		t.Errorf("gap %+v", g)
 	}
 }
 

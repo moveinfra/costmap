@@ -1,6 +1,7 @@
 package server
 
 import (
+	"context"
 	"net/http"
 	"strings"
 
@@ -30,6 +31,26 @@ func (s *Server) gcpLoginStart(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, s.d.GCPLogin.Start())
+}
+
+// gcpProjects lists the projects of the signed-in Google account, so the page can offer them instead of asking for
+// an id. Nothing is stored.
+func (s *Server) gcpProjects(w http.ResponseWriter, r *http.Request) {
+	if s.d.GCPProjects == nil {
+		fail(w, http.StatusNotFound, "not_found", "Listing Google Cloud projects is not available here.")
+		return
+	}
+	ctx, cancel := context.WithTimeout(r.Context(), checkTimeout)
+	defer cancel()
+	list, err := s.d.GCPProjects(ctx)
+	if err != nil {
+		fail(w, http.StatusUnprocessableEntity, "failed", "Could not list your Google Cloud projects: "+err.Error())
+		return
+	}
+	if list == nil {
+		list = []gcp.ProjectInfo{}
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"projects": list})
 }
 
 // accountUpdate is the body of PUT /api/accounts/{id}: the settings of an account that can change after it was

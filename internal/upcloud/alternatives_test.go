@@ -79,7 +79,7 @@ func TestServerAlternatives(t *testing.T) {
 	if strings.Join(sizes, ",") != "PREMIUM-2xCPU-2GB,PREMIUM-2xCPU-8GB" {
 		t.Errorf("sizes = %v", sizes)
 	}
-	if strings.Join(eu, ",") != "hetzner,scaleway,ovhcloud" {
+	if strings.Join(eu, ",") != "hetzner,scaleway,ovhcloud,exoscale" {
 		t.Errorf("EU rows = %v (UpCloud itself is left out)", eu)
 	}
 	for _, a := range r.Alternatives {
@@ -97,7 +97,7 @@ func TestServerAlternatives(t *testing.T) {
 		"family|PREMIUM-2xCPU-4GB|fi-hel1|25999680|EUR|false|2/4",
 		"family|STARTER-2xCPU-4GB|fi-hel1|11999904|EUR|false|2/4",
 	}
-	if strings.Join(got[:5], "\n") != strings.Join(want, "\n") || len(got) != 8 {
+	if strings.Join(got[:5], "\n") != strings.Join(want, "\n") || len(got) != 9 {
 		t.Fatalf("flexible:\n%s", strings.Join(got, "\n"))
 	}
 	// A stopped Cloud Native server is not billed: no comparison.
@@ -110,7 +110,7 @@ func TestServerAlternatives(t *testing.T) {
 func TestServerAlternativesWithoutPlans(t *testing.T) {
 	inv := &inventory{servers: []server{{UUID: "s", Zone: "de-fra1", State: "started", Plan: "PREMIUM-2xCPU-4GB", CoreNumber: n(2), MemoryAmount: n(4096)}}}
 	rs, _ := build(inv, newPricer(testBook(t), ""), nil)
-	if g := altRows(rs[0]); len(g) != 2+3 || !strings.HasPrefix(g[1], "region|PREMIUM-2xCPU-4GB|fi-hel1|") {
+	if g := altRows(rs[0]); len(g) != 2+4 || !strings.HasPrefix(g[1], "region|PREMIUM-2xCPU-4GB|fi-hel1|") {
 		t.Errorf("rows = %v", g)
 	}
 	rs, _ = build(inv, newPricer(nil, "EUR"), nil)

@@ -35,6 +35,7 @@ import (
 	"github.com/moveinfra/costmap/internal/advice"
 	"github.com/moveinfra/costmap/internal/edition"
 	"github.com/moveinfra/costmap/internal/fx"
+	"github.com/moveinfra/costmap/internal/gcp"
 	"github.com/moveinfra/costmap/internal/model"
 	"github.com/moveinfra/costmap/internal/provider"
 	"github.com/moveinfra/costmap/internal/store"
@@ -62,12 +63,18 @@ type Deps struct {
 	Edition     edition.Edition
 	Rates       func(ctx context.Context) fx.Rates
 	AWSProfiles func() ([]string, error)
+	// App is true when the page runs inside the Mac app, which offers the automatic ways of connecting an account
+	// (AWSSetup, GCPLogin). In a browser the page offers the manual way only.
+	App bool
 	// AWSSetup creates the read-only access of an AWS account from the page (POST /api/aws/setup/*). Nil (the
 	// demo) answers those routes with 404.
 	AWSSetup AWSSetupAPI
 	Policy   string // contents of docs/iam-policy.json
 	// GCPPermissions is the contents of docs/gcp-permissions.json (the read-only custom role for Google Cloud).
 	GCPPermissions string
+	// GCPProjects lists the Google Cloud projects the Application Default Credentials can see (GET
+	// /api/gcp/projects), for the project picker of the automatic way; nil (a browser, the demo) answers 404.
+	GCPProjects func(ctx context.Context) ([]gcp.ProjectInfo, error)
 	// GCPLogin runs "gcloud auth application-default login" for the page (POST /api/gcp/login starts it, GET
 	// reports it); nil in the demo, where the routes answer 404. *gcp.Login.
 	GCPLogin GCPLoginAPI
@@ -547,6 +554,7 @@ func (s *Server) newRoutes() http.Handler {
 	mux.HandleFunc("GET /api/report", s.getReport)
 	mux.HandleFunc("GET /api/gcp/login", s.gcpLoginStatus)
 	mux.HandleFunc("POST /api/gcp/login", s.gcpLoginStart)
+	mux.HandleFunc("GET /api/gcp/projects", s.gcpProjects)
 	s.awsSetupRoutes(mux)
 
 	// The mux answers unknown paths and wrong methods in plain text; the API promises JSON.

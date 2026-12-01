@@ -60,6 +60,7 @@ func TestInstanceAlternatives(t *testing.T) {
 		"eu-cloud|Hetzner CCX13|Falkenstein|42990000|EUR|false|2/8|nearest size, list price",
 		"eu-cloud|Scaleway PRO2-XXS|Paris|40950000|EUR|false|2/8|nearest size, list price",
 		"eu-cloud|OVHcloud b3-8|Europe|37380000|EUR|false|2/8|nearest size, list price",
+		"eu-cloud|Exoscale standard.large|Frankfurt|68130000|EUR|false|2/8|nearest size, list price",
 	}
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Fatalf("alternatives:\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
@@ -147,8 +148,8 @@ func TestInstanceAlternativesBound(t *testing.T) {
 		t.Errorf("%d lookups (%d distinct), want %d", len(pr.asked), len(types), want)
 	}
 	for _, r := range rs {
-		if len(r.Alternatives) != 5 || !r.Alternatives[0].Current {
-			t.Errorf("%s: %d rows, want the current row and 4 EU rows", r.ShortID, len(r.Alternatives))
+		if len(r.Alternatives) != 6 || !r.Alternatives[0].Current {
+			t.Errorf("%s: %d rows, want the current row and 5 EU rows", r.ShortID, len(r.Alternatives))
 		}
 	}
 }

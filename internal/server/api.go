@@ -20,10 +20,12 @@ import (
 	"unicode/utf8"
 
 	"github.com/moveinfra/costmap/internal/advice"
+	awsp "github.com/moveinfra/costmap/internal/aws"
 	"github.com/moveinfra/costmap/internal/config"
 	"github.com/moveinfra/costmap/internal/edition"
 	"github.com/moveinfra/costmap/internal/eucompare"
 	"github.com/moveinfra/costmap/internal/fx"
+	"github.com/moveinfra/costmap/internal/gcp"
 	"github.com/moveinfra/costmap/internal/license"
 	"github.com/moveinfra/costmap/internal/model"
 	"github.com/moveinfra/costmap/internal/provider"
@@ -148,6 +150,8 @@ type accountView struct {
 	Name       string `json:"name"`
 	Provider   string `json:"provider"`
 	AWSProfile string `json:"aws_profile"`
+	// AWSKey is the masked access key id of an AWS account added the manual way ("AKIA…WXYZ").
+	AWSKey     string `json:"aws_key,omitempty"`
 	GCPProject string `json:"gcp_project,omitempty"`
 	// GCPQuotaProject is the quota project set for a Google Cloud account (empty: the default).
 	GCPQuotaProject string     `json:"gcp_quota_project,omitempty"`
@@ -192,6 +196,9 @@ type stateView struct {
 	// DemoProvider is true when a made-up account can be added ("Try with demo data"): the demo provider is
 	// registered, in the demo and next to the real providers alike.
 	DemoProvider bool `json:"demo_provider"`
+	// App is true inside the Mac app: the page offers the automatic ways of connecting an account next to the
+	// manual one (Deps.App).
+	App bool `json:"app"`
 }
 
 func (s *Server) accountViews(cfg config.File, plan license.Plan, scans []*model.Scan) []accountView {
@@ -201,7 +208,7 @@ func (s *Server) accountViews(cfg config.File, plan license.Plan, scans []*model
 	failed := s.lastFailures()
 	out := make([]accountView, 0, len(cfg.Accounts))
 	for _, a := range cfg.Accounts {
-		v := accountView{ID: a.ID, Name: a.Name, Provider: a.Provider, AWSProfile: a.AWSProfile, GCPProject: a.GCPProject, GCPQuotaProject: a.GCPQuotaProject,
+		v := accountView{ID: a.ID, Name: a.Name, Provider: a.Provider, AWSProfile: a.AWSProfile, AWSKey: maskedKey(a.AWSAccessKeyID), GCPProject: a.GCPProject, GCPQuotaProject: a.GCPQuotaProject,
 			CostExplorer: a.CostExplorer, GCPBillingTable: a.GCPBillingTable, Scanning: scanning[a.ID], Locked: locked[a.ID], LastError: failed[a.ID]}
 		if sc := latest[a.ID]; sc != nil {
 			t := sc.Finished
@@ -256,6 +263,7 @@ func (s *Server) getState(w http.ResponseWriter, r *http.Request) {
 		SecretBackend: secrets.Backend(),
 		Advisor:       s.advisorState(plan),
 		DemoProvider:  s.d.Providers[demoProvider] != nil,
+		App:           s.d.App,
 	}
 	real := 0
 	for id, p := range s.d.Providers {
@@ -278,7 +286,12 @@ type accountRequest struct {
 	Provider   string `json:"provider"`
 	Name       string `json:"name"`
 	AWSProfile string `json:"aws_profile"`
-	Token      string `json:"token"`
+	// The manual way: an UpCloud API token, or an AWS secret access key with AWSAccessKeyID, in Token; the JSON of a
+	// Google service-account key in GCPKey (validation moves it to Token). Stored in the OS keychain once the account
+	// is added, never in the config.
+	AWSAccessKeyID string `json:"aws_access_key_id"`
+	Token          string `json:"token"`
+	GCPKey         string `json:"gcp_key"`
 	// Google Cloud: the project id, the path of a service-account key file (empty: Application Default
 	// Credentials) and the quota project for user credentials (empty: the default, see config.Account).
 	GCPProject      string `json:"gcp_project"`
@@ -303,13 +316,31 @@ func (s *Server) validAccountRequest(w http.ResponseWriter, req *accountRequest)
 	req.Token = strings.TrimSpace(req.Token)
 	switch req.Provider {
 	case awsProvider:
+		if req.AWSAccessKeyID != "" {
+			// The manual way: an access key. The id is not secret; the secret access key goes to the keychain.
+			req.AWSAccessKeyID = strings.TrimSpace(req.AWSAccessKeyID)
+			if strings.HasPrefix(req.AWSAccessKeyID, "ASIA") {
+				fail(w, http.StatusBadRequest, "bad_request", "This is a temporary access key (it starts with ASIA) and stops working within hours. Create an access key for an IAM user: its id starts with AKIA.")
+				return false
+			}
+			if !awsKeyIDRE.MatchString(req.AWSAccessKeyID) {
+				fail(w, http.StatusBadRequest, "bad_request", "Enter the access key ID: 20 letters and digits, starting with AKIA.")
+				return false
+			}
+			if len(req.Token) < 30 || len(req.Token) > 128 || strings.ContainsFunc(req.Token, func(r rune) bool { return unicode.IsControl(r) || unicode.IsSpace(r) }) {
+				fail(w, http.StatusBadRequest, "bad_request", "Enter the secret access key: 40 characters, shown once when the key is created.")
+				return false
+			}
+			req.AWSProfile = ""
+			break
+		}
 		profile, ok := cleanText(req.AWSProfile, 128)
 		if !ok {
-			fail(w, http.StatusBadRequest, "bad_request", "Choose an AWS profile.")
+			fail(w, http.StatusBadRequest, "bad_request", "Choose an AWS profile, or enter an access key.")
 			return false
 		}
 		req.AWSProfile = profile
-		req.Token = "" // AWS accounts never take a token; CostMap stores the profile name only
+		req.Token = "" // a profile account takes no secret; CostMap stores the profile name only
 	case upcloudProvider:
 		if req.Token == "" || len(req.Token) > 4096 || strings.ContainsFunc(req.Token, unicode.IsControl) {
 			fail(w, http.StatusBadRequest, "bad_request", "Enter an UpCloud API token.")
@@ -317,7 +348,26 @@ func (s *Server) validAccountRequest(w http.ResponseWriter, req *accountRequest)
 		}
 		req.AWSProfile = ""
 	case gcpProvider:
-		req.AWSProfile, req.Token = "", "" // Google Cloud accounts never take a pasted secret
+		req.AWSProfile, req.Token = "", "" // a pasted token is never taken; the manual way sends the key file as gcp_key
+		if req.GCPKey != "" {
+			// The manual way: the JSON of a service-account key, stored compact in the keychain.
+			req.Token, req.GCPKey = strings.TrimSpace(req.GCPKey), ""
+			if len(req.Token) > maxGCPKey {
+				fail(w, http.StatusBadRequest, "bad_request", "This file is too large to be a service-account key.")
+				return false
+			}
+			if _, err := gcp.CheckServiceAccountKey([]byte(req.Token)); err != nil {
+				fail(w, http.StatusBadRequest, "bad_request", "Choose the JSON key file of a service account (Google Cloud console, IAM, Service accounts, Keys, Add key, JSON).")
+				return false
+			}
+			var b bytes.Buffer
+			if err := json.Compact(&b, []byte(req.Token)); err != nil {
+				fail(w, http.StatusBadRequest, "bad_request", "The key file is not valid JSON.")
+				return false
+			}
+			req.Token = b.String()
+			req.GCPCredentials = ""
+		}
 		req.GCPProject = strings.TrimSpace(req.GCPProject)
 		if !gcpProjectRE.MatchString(req.GCPProject) {
 			fail(w, http.StatusBadRequest, "bad_request", "Enter a Google Cloud project id (6 to 30 lowercase letters, digits and hyphens).")
@@ -333,15 +383,20 @@ func (s *Server) validAccountRequest(w http.ResponseWriter, req *accountRequest)
 			fail(w, http.StatusBadRequest, "bad_request", "Enter the full path of the service-account key file, or leave it empty to use Application Default Credentials.")
 			return false
 		}
-		req.GCPCredentials = ""
-		if ok {
-			req.GCPCredentials = filepath.Clean(path)
+		if req.Token == "" {
+			req.GCPCredentials = ""
+			if ok {
+				req.GCPCredentials = filepath.Clean(path)
+			}
 		}
 	default:
 		req.AWSProfile, req.Token = "", ""
 	}
 	if req.Provider != gcpProvider {
 		req.GCPProject, req.GCPCredentials, req.GCPQuotaProject = "", "", ""
+	}
+	if req.Provider != awsProvider {
+		req.AWSAccessKeyID = ""
 	}
 	return true
 }
@@ -362,7 +417,7 @@ func (s *Server) checkAccount(w http.ResponseWriter, r *http.Request) {
 	if !decode(w, r, &req) || !s.validAccountRequest(w, &req) {
 		return
 	}
-	acct := config.Account{ID: "check", Name: "check", Provider: req.Provider, AWSProfile: req.AWSProfile}
+	acct := config.Account{ID: "check", Name: "check", Provider: req.Provider, AWSProfile: req.AWSProfile, AWSAccessKeyID: req.AWSAccessKeyID}
 	req.gcpFields(&acct)
 	if req.Token != "" {
 		// Providers read tokens only through a reference. A token under check is not an account yet, so it must not
@@ -412,14 +467,16 @@ func (s *Server) createAccount(w http.ResponseWriter, r *http.Request) {
 	defer s.cfgMu.Unlock()
 	cfg := s.d.Store.Config()
 	for _, a := range cfg.Accounts {
-		if a.Provider == req.Provider && (req.Provider == demoProvider || (req.Provider == awsProvider && a.AWSProfile == req.AWSProfile) ||
+		sameAWS := req.Provider == awsProvider && ((req.AWSProfile != "" && a.AWSProfile == req.AWSProfile) ||
+			(req.AWSAccessKeyID != "" && a.AWSAccessKeyID == req.AWSAccessKeyID))
+		if a.Provider == req.Provider && (req.Provider == demoProvider || sameAWS ||
 			(req.Provider == gcpProvider && a.GCPProject == req.GCPProject)) {
 			fail(w, http.StatusBadRequest, "bad_request", "This account is already connected.")
 			return
 		}
 	}
 
-	acct := config.Account{Name: name, Provider: req.Provider, AWSProfile: req.AWSProfile}
+	acct := config.Account{Name: name, Provider: req.Provider, AWSProfile: req.AWSProfile, AWSAccessKeyID: req.AWSAccessKeyID}
 	req.gcpFields(&acct)
 	for {
 		acct.ID = req.Provider + "-" + randomHex(4)
@@ -464,7 +521,7 @@ func (s *Server) createAccount(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]accountView{
-		"account": {ID: acct.ID, Name: acct.Name, Provider: acct.Provider, AWSProfile: acct.AWSProfile, GCPProject: acct.GCPProject},
+		"account": {ID: acct.ID, Name: acct.Name, Provider: acct.Provider, AWSProfile: acct.AWSProfile, AWSKey: maskedKey(acct.AWSAccessKeyID), GCPProject: acct.GCPProject},
 	})
 }
 
@@ -1189,4 +1246,18 @@ func (s *Server) runOf(w http.ResponseWriter, r *http.Request, one bool) {
 		return
 	}
 	writeJSON(w, http.StatusOK, answer)
+}
+
+// awsKeyIDRE is the id of a long-term AWS access key (an IAM user's).
+var awsKeyIDRE = regexp.MustCompile(`^AKIA[A-Z0-9]{16}$`)
+
+// maxGCPKey bounds the service-account key JSON the page may send; a key is about 2.3 KB.
+const maxGCPKey = 16 << 10
+
+// maskedKey shows an access key id as "AKIA…WXYZ", or nothing for an account without one.
+func maskedKey(id string) string {
+	if id == "" {
+		return ""
+	}
+	return awsp.MaskKeyID(id)
 }

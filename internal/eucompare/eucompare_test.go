@@ -24,14 +24,14 @@ func TestSnapshotLoads(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if ix.Generated != "2026-11-21" || ix.Currency != "EUR" || ix.URL != "https://moveinfra.eu/eu-cloud-prices/" {
+	if ix.Generated != "2026-12-01" || ix.Currency != "EUR" || ix.URL != "https://moveinfra.eu/eu-cloud-prices/" {
 		t.Errorf("snapshot: date %q, currency %q, url %q", ix.Generated, ix.Currency, ix.URL)
 	}
 	var ids []string
 	for _, p := range ix.Providers {
 		ids = append(ids, p.ID)
 	}
-	if strings.Join(ids, ",") != "upcloud,hetzner,scaleway,ovhcloud" {
+	if strings.Join(ids, ",") != "upcloud,hetzner,scaleway,ovhcloud,exoscale" {
 		t.Errorf("providers %v", ids)
 	}
 	if len(ix.Servers["aws"]) < 500 || len(ix.Servers["hetzner"]) == 0 {
@@ -39,12 +39,12 @@ func TestSnapshotLoads(t *testing.T) {
 	}
 	// The date and the licence are shown wherever the prices are: the page (Info) and the command line.
 	a := Snapshot().Attribution()
-	for _, want := range []string{"EU Cloud Price Index by MoveInfra", "prices of 2026-11-21", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/", ix.URL} {
+	for _, want := range []string{"EU Cloud Price Index by MoveInfra", "prices of 2026-12-01", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/", ix.URL} {
 		if !strings.Contains(a, want) {
 			t.Errorf("attribution %q lacks %q", a, want)
 		}
 	}
-	if in := Snapshot().info(); in.Date != "2026-11-21" || in.License != "CC BY 4.0" || in.LicenseURL == "" || in.Changes == "" {
+	if in := Snapshot().info(); in.Date != "2026-12-01" || in.License != "CC BY 4.0" || in.LicenseURL == "" || in.Changes == "" {
 		t.Errorf("info %+v", in)
 	}
 	if _, err := parse([]byte(`{"currency":"USD"}`)); err == nil {
@@ -121,17 +121,17 @@ func TestMatchingRules(t *testing.T) {
 		{name: "Multi-AZ PostgreSQL: managed, scaled, twice; Hetzner self-managed", r: model.Resource{ID: "db", Provider: "aws", Kind: "aws.rds.instance", Name: "db", Type: "db.m5.large",
 			Attrs: map[string]string{"engine": "postgres", "multi_az": "yes"},
 			Lines: []model.CostLine{line("Instance hours (Multi-AZ)", 1, "instance", 254.04), line("Storage (gp3)", 200, "GB-month", 54.8)}},
-			low:   map[string]float64{"upcloud": 60*2 + 200*0.22, "hetzner": 2*42.99 + 200*0.044, "scaleway": 80.3*2 + 200*0.0949, "ovhcloud": 143.15*2 + 200*0.086},
+			low:   map[string]float64{"upcloud": 60*2 + 200*0.22, "hetzner": 2*42.99 + 200*0.044, "scaleway": 80.3*2 + 200*0.0949, "ovhcloud": 143.15*2 + 200*0.086, "exoscale": 196.08*2 + 200*0.1022},
 			match: map[string]string{"upcloud": "rdb.standard.2CPU-8GB", "hetzner": "self-managed on 2 × CCX13"}},
 		{name: "SQL Server is not compared", r: model.Resource{ID: "ms", Provider: "aws", Kind: "aws.rds.instance", Name: "ms", Type: "db.m5.large",
 			Attrs: map[string]string{"engine": "sqlserver-se"}, Lines: []model.CostLine{line("Instance hours (Single-AZ)", 1, "instance", 500)}}, reason: ReasonLicensedDB},
 		{name: "S3 Standard only", r: model.Resource{ID: "b", Provider: "aws", Kind: "aws.s3.bucket", Name: "b",
 			Lines: []model.CostLine{line("Standard storage", 1000, "GB-month", 23), line("Standard-IA storage", 500, "GB-month", 6.25)}},
-			low: map[string]float64{"upcloud": 20, "hetzner": 6.4, "scaleway": 16.1, "ovhcloud": 14}},
+			low: map[string]float64{"upcloud": 20, "hetzner": 6.4, "scaleway": 16.1, "ovhcloud": 14, "exoscale": 20.1}},
 		{name: "load balancer", r: model.Resource{ID: "lb", Provider: "aws", Kind: "aws.elb.alb", Name: "lb", Lines: []model.CostLine{line("Load balancer hours", 1, "load balancer", 16.43)}},
-			low: map[string]float64{"upcloud": 30, "hetzner": 7.49, "scaleway": 16.79, "ovhcloud": 6}},
+			low: map[string]float64{"upcloud": 30, "hetzner": 7.49, "scaleway": 16.79, "ovhcloud": 6, "exoscale": 25.35}},
 		{name: "EKS control plane; Hetzner runs three small servers", r: model.Resource{ID: "eks", Provider: "aws", Kind: "aws.eks.cluster", Name: "eks", Lines: []model.CostLine{line("Cluster fee", 1, "cluster", 73)}},
-			low: map[string]float64{"upcloud": 60, "hetzner": 3 * 5.49, "scaleway": 80.3, "ovhcloud": 65.7}, match: map[string]string{"hetzner": "3 × CX23"}},
+			low: map[string]float64{"upcloud": 60, "hetzner": 3 * 5.49, "scaleway": 80.3, "ovhcloud": 65.7, "exoscale": 40.15}, match: map[string]string{"hetzner": "3 × CX23"}},
 		{name: "NAT gateway", r: model.Resource{ID: "nat", Provider: "aws", Kind: "aws.vpc.nat-gateway", Name: "nat", Lines: []model.CostLine{line("NAT gateway hours", 1, "gateway", 37.96)}}, reason: ReasonNAT},
 		{name: "public IPv4", r: model.Resource{ID: "ip", Provider: "aws", Kind: "aws.vpc.public-ipv4", Name: "ip", Lines: []model.CostLine{line("Public IPv4 address (in use)", 1, "address", 3.65)}}, reason: ReasonIPv4},
 		{name: "archived snapshot", r: model.Resource{ID: "s", Provider: "aws", Kind: "aws.ebs.snapshot", Name: "s", Lines: []model.CostLine{line("Archive storage", 96.5, "GB-month", 1.21)}}, reason: ReasonSnapshot},
@@ -149,7 +149,7 @@ func TestMatchingRules(t *testing.T) {
 				}
 				return
 			}
-			if row.Reason != "" || row.Compared == nil || len(row.Cells) != 4 {
+			if row.Reason != "" || row.Compared == nil || len(row.Cells) != 5 {
 				t.Fatalf("not compared: %q", row.Reason)
 			}
 			for p, want := range tc.low {
@@ -227,7 +227,8 @@ func TestTotalsAndCoverage(t *testing.T) {
 		if p.Low.Micro != lo || p.High.Micro != hi || !p.Low.Converted || p.Low.Currency != "USD" {
 			t.Errorf("%s: %v..%v, cells %d..%d", p.ID, p.Low, p.High, lo, hi)
 		}
-		if p.DiffPctLow == nil || *p.DiffPctLow >= 0 {
+		// Exoscale's servers cost about what AWS's do, so only the other providers must come out cheaper here.
+		if p.DiffPctLow == nil || (p.ID != "exoscale" && *p.DiffPctLow >= 0) {
 			t.Errorf("%s: difference %v", p.ID, p.DiffPctLow)
 		}
 	}
@@ -247,7 +248,7 @@ func TestTotalsAndCoverage(t *testing.T) {
 	if len(c.EUAccounts) != 1 || c.EUAccounts[0].Name != "EU" || c.EUAccounts[0].Monthly.Micro != model.FromFloat(15) || c.FXRate != 1.25 {
 		t.Errorf("EU accounts %+v, fx %v", c.EUAccounts, c.FXRate)
 	}
-	if c.Call.URL != "https://moveinfra.eu/?ref=costmap#call" || c.Index.Date != "2026-11-21" || len(c.Notes) == 0 {
+	if c.Call.URL != "https://moveinfra.eu/?ref=costmap#call" || c.Index.Date != "2026-12-01" || len(c.Notes) == 0 {
 		t.Errorf("call %+v, index %+v", c.Call, c.Index)
 	}
 
@@ -277,7 +278,7 @@ func TestRowFor(t *testing.T) {
 		}
 	}
 	row := RowFor(scans, awsID, "EUR", rates)
-	if row == nil || row.Compared == nil || len(row.Cells) != 4 || row.Compared.Currency != "EUR" {
+	if row == nil || row.Compared == nil || len(row.Cells) != 5 || row.Compared.Currency != "EUR" {
 		t.Fatalf("web-1: %+v", row)
 	}
 	if RowFor(scans, upID, "EUR", rates) != nil || RowFor(scans, "nope", "EUR", rates) != nil {
@@ -347,7 +348,7 @@ func TestOthersForUpCloud(t *testing.T) {
 	}
 	server := find(func(r model.Resource) bool { return r.Kind == "upcloud.server" })
 	o := OthersFor(scans, server, "EUR", rates)
-	if o == nil || len(o.Cells) != 3 || o.Compared == nil || o.Cheapest != -1 {
+	if o == nil || len(o.Cells) != 4 || o.Compared == nil || o.Cheapest != -1 {
 		t.Fatalf("server: %+v", o)
 	}
 	for _, c := range o.Cells {
@@ -361,7 +362,7 @@ func TestOthersForUpCloud(t *testing.T) {
 	}
 	maxiops := find(func(r model.Resource) bool { return r.Kind == "upcloud.storage" && r.Name == "web-1-data" })
 	o = OthersFor(scans, maxiops, "EUR", rates)
-	if o == nil || len(o.Cells) != 3 || o.Reference == nil {
+	if o == nil || len(o.Cells) != 4 || o.Reference == nil {
 		t.Fatalf("maxiops storage: %+v", o)
 	}
 	gb := 100 * gbPerGiB

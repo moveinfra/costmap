@@ -28,6 +28,13 @@
    "name": "OVHcloud",
    "location": "Europe",
    "region": "DE"
+  },
+  {
+   "id": "exoscale",
+   "name": "Exoscale",
+   "location": "Frankfurt",
+   "region": "de-fra-1",
+   "priced": "2026-12-01"
   }
  ],
  "baskets": [
@@ -51,6 +58,10 @@
     "ovhcloud": {
      "plan": "b3-8",
      "monthly": 37.38
+    },
+    "exoscale": {
+     "plan": "standard.large",
+     "monthly": 68.13
     }
    }
   },
@@ -74,6 +85,10 @@
     "ovhcloud": {
      "plan": "b3-16",
      "monthly": 74.68
+    },
+    "exoscale": {
+     "plan": "standard.extra-large",
+     "monthly": 136.27
     }
    }
   },
@@ -97,6 +112,10 @@
     "ovhcloud": {
      "plan": "b3-32",
      "monthly": 149.36
+    },
+    "exoscale": {
+     "plan": "standard.huge",
+     "monthly": 272.54
     }
    }
   },
@@ -120,6 +139,10 @@
     "ovhcloud": {
      "plan": "b3-64",
      "monthly": 298.72
+    },
+    "exoscale": {
+     "plan": "cpu.mega",
+     "monthly": 681.33
     }
    }
   }

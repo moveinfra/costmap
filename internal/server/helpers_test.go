@@ -359,6 +359,7 @@ func withoutCheckSecrets() option {
 	return func(e *env, d *Deps) {
 		d.CheckSecrets = nil
 		e.upcloud.secret = nil
+		e.aws.secret = nil
 	}
 }
 
@@ -382,6 +383,7 @@ func newEnv(t *testing.T, opts ...option) *env {
 	e.ed = &fakeEdition{e: e, adv: e.adv}
 	e.checks = NewCheckSecrets()
 	e.upcloud.secret = e.checks.Get
+	e.aws.secret = e.checks.Get
 	d := Deps{
 		Store:        st,
 		CheckSecrets: e.checks,

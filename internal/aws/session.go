@@ -17,12 +17,14 @@ import (
 	awssdk "github.com/aws/aws-sdk-go-v2/aws"
 	v4 "github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	"github.com/aws/aws-sdk-go-v2/config"
+	"github.com/aws/aws-sdk-go-v2/credentials"
 	"github.com/aws/aws-sdk-go-v2/service/ec2"
 	ec2types "github.com/aws/aws-sdk-go-v2/service/ec2/types"
 	tagging "github.com/aws/aws-sdk-go-v2/service/resourcegroupstaggingapi"
 	"github.com/aws/aws-sdk-go-v2/service/sts"
 
 	"github.com/moveinfra/costmap/internal/aws/collect"
+	config2 "github.com/moveinfra/costmap/internal/config"
 )
 
 const (
@@ -59,6 +61,27 @@ func loadConfig(ctx context.Context, profile string) (awssdk.Config, error) {
 		return awssdk.Config{}, err
 	}
 	return cfg, nil
+}
+
+// loadKeys builds the SDK configuration for an access key added the manual way (the secret access key comes from the
+// OS keychain). The shared config and credentials files are not read at all, so no profile, region or other key
+// of this computer mixes in.
+func loadKeys(ctx context.Context, keyID, secretKey string) (awssdk.Config, error) {
+	return config.LoadDefaultConfig(ctx,
+		config.WithSharedConfigFiles([]string{}),
+		config.WithSharedCredentialsFiles([]string{}),
+		config.WithCredentialsProvider(credentials.NewStaticCredentialsProvider(keyID, secretKey, "")),
+		config.WithRetryMaxAttempts(retryAttempts),
+		config.WithRetryMode(awssdk.RetryModeAdaptive),
+	)
+}
+
+// MaskKeyID shows an access key id as its first four and last four characters, e.g. "AKIA…WXYZ".
+func MaskKeyID(id string) string {
+	if len(id) < 12 {
+		return "…"
+	}
+	return id[:4] + "…" + id[len(id)-4:]
 }
 
 // inRegion returns a copy of cfg for one region.
@@ -380,8 +403,34 @@ func validOrgID(s string) bool {
 	return true
 }
 
-// LoadConfig is the SDK configuration of a named profile, as a scan uses it: for CostMap Pro, which reads the billed
-// amounts of an account (Cost Explorer) with the same profile when the account allows it.
-func LoadConfig(ctx context.Context, profile string) (awssdk.Config, error) {
-	return loadConfig(ctx, profile)
+// ConfigFor is the SDK configuration of an account, as a scan uses it: its access key from the keychain (secret
+// resolves acct.SecretRef) or its named profile. For CostMap Pro, which reads the billed amounts of an account (Cost
+// Explorer) with the same credentials when the account allows it.
+func ConfigFor(ctx context.Context, acct config2.Account, secret SecretFunc) (awssdk.Config, error) {
+	if acct.SecretRef != "" {
+		key, err := accountKey(acct, secret)
+		if err != nil {
+			return awssdk.Config{}, err
+		}
+		return loadKeys(ctx, acct.AWSAccessKeyID, key)
+	}
+	return loadConfig(ctx, acct.AWSProfile)
+}
+
+// SecretFunc resolves config.Account.SecretRef: the secret access key of an account added the manual way.
+type SecretFunc func(ref string) (string, error)
+
+// accountKey reads the secret access key of an account added the manual way. Errors never contain the key.
+func accountKey(acct config2.Account, secret SecretFunc) (string, error) {
+	if strings.TrimSpace(acct.AWSAccessKeyID) == "" {
+		return "", errors.New("the account has a stored secret but no access key id; add it again")
+	}
+	if secret == nil {
+		return "", errors.New("the stored access key cannot be read here")
+	}
+	key, err := secret(acct.SecretRef)
+	if err != nil || key == "" {
+		return "", fmt.Errorf("the secret of access key %s could not be read from the keychain; add the account again", MaskKeyID(acct.AWSAccessKeyID))
+	}
+	return key, nil
 }

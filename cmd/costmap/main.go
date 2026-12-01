@@ -113,6 +113,7 @@ type app struct {
 	provs    map[string]provider.Provider
 	ed       edition.Edition // the open edition, or CostMap Pro in the official build (edition_*.go)
 	demo     bool
+	inApp    bool                               // "costmap ui --app": the page of the Mac app (see deps)
 	check    *server.CheckSecrets               // holds a token in memory while the page checks it; nil in the demo
 	in       io.Reader                          // where prompts read their answer; os.Stdin outside tests
 	rates    func(ctx context.Context) fx.Rates // the EUR/USD rate; tests replace it
@@ -219,13 +220,14 @@ func open(dir string, demo bool) (*app, error) {
 		_ = secrets.EnableFile()
 		return a, nil
 	}
-	// One holder on both sides: the page parks a token that is being checked in memory, and the UpCloud provider
-	// resolves it there. Every other reference goes to the secret store as before.
+	// One holder on both sides: the page parks a secret that is being checked in memory (an UpCloud token, an AWS
+	// secret access key, a Google service-account key), and the providers resolve it there. Every other reference
+	// goes to the secret store as before.
 	a.check = server.NewCheckSecrets()
 	a.provs = map[string]provider.Provider{
-		"aws":     awsp.New(cache),
+		"aws":     awsp.New(cache, a.check.Get),
 		"upcloud": upcloud.New(a.check.Get),
-		"gcp":     gcp.New(cache),
+		"gcp":     gcp.New(cache, a.check.Get),
 		fake.ID:   fake.New(),
 	}
 	return a, nil
@@ -291,8 +293,17 @@ func (a *app) deps() server.Deps {
 	}
 	if !a.demo {
 		d.AWSProfiles = awsp.ListProfiles
-		d.AWSSetup = awssetup.New()
-		d.GCPLogin = gcp.NewLogin()
+		// The automatic ways run this computer's AWS and Google Cloud tools for the page (the AWS stack set-up, the
+		// gcloud sign-in). Only the Mac app offers them; in a browser the page connects accounts the manual way,
+		// with a key the user pastes, and those routes answer 404.
+		if a.inApp {
+			d.App = true
+			d.AWSSetup = awssetup.New()
+			d.GCPLogin = gcp.NewLogin()
+			if gp, ok := a.provs["gcp"].(*gcp.Provider); ok {
+				d.GCPProjects = gp.Projects
+			}
+		}
 	}
 	return d
 }
@@ -306,12 +317,14 @@ func (a *app) cmdUI(args []string, out, errw io.Writer) int {
 	fs.SetOutput(errw)
 	port := fs.Int("port", 8585, "port on 127.0.0.1 (0 picks a free one)")
 	noOpen := fs.Bool("no-open", false, "do not open the browser")
+	inApp := fs.Bool("app", false, "run as the page of the Mac app (set by CostMap.app)")
 	if err := fs.Parse(args); err != nil {
 		return exitUsage
 	}
 	if fs.NArg() > 0 {
 		return unexpected(errw, "ui", fs.Arg(0))
 	}
+	a.inApp = *inApp
 	srv := server.New(a.deps())
 	url, err := srv.Listen(fmt.Sprintf("127.0.0.1:%d", *port))
 	if err != nil {
@@ -495,6 +508,9 @@ func (a *app) cmdAccounts(args []string, out, errw io.Writer) int {
 		}
 		for _, ac := range cfg.Accounts {
 			src := ac.AWSProfile
+			if ac.AWSAccessKeyID != "" {
+				src = "access key " + awsp.MaskKeyID(ac.AWSAccessKeyID)
+			}
 			switch ac.Provider {
 			case "upcloud":
 				src = strings.SplitN(ac.SecretRef, ":", 2)[0]

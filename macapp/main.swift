@@ -1,6 +1,6 @@
 // CostMap.app: a native window around the local CostMap page.
 //
-// The app starts the bundled `costmap` program ("costmap ui --port 0 --no-open"), waits for the one-time sign-in link
+// The app starts the bundled `costmap` program ("costmap ui --port 0 --no-open --app"), waits for the one-time sign-in link
 // it prints, and shows that page in a WKWebView. Links to other sites open in the default browser. Downloads (CSV and
 // JSON exports) go to the Downloads folder. Quitting the app stops the program.
 import Cocoa
@@ -57,7 +57,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         }
         let p = Process()
         p.executableURL = exe
-        p.arguments = ["ui", "--port", "0", "--no-open"]
+        p.arguments = ["ui", "--port", "0", "--no-open", "--app"]
         var env = ProcessInfo.processInfo.environment
         env["NO_COLOR"] = "1"
         // Apps started from the Finder get a short PATH. Add the usual places of command-line tools, so the AI

@@ -14,8 +14,8 @@ func TestEmbeddedIndexParses(t *testing.T) {
 	if d.Date != IndexDate || d.Generated != PriceDate || d.Source != URL || d.Currency != "EUR" {
 		t.Fatalf("facts of the copy: %+v", d)
 	}
-	if len(d.Baskets) != 4 || len(d.Providers) != 4 {
-		t.Fatalf("%d baskets, %d providers; want 4 and 4", len(d.Baskets), len(d.Providers))
+	if len(d.Baskets) != 4 || len(d.Providers) != 5 {
+		t.Fatalf("%d baskets, %d providers; want 4 and 5", len(d.Baskets), len(d.Providers))
 	}
 	for _, b := range d.Baskets {
 		for _, p := range d.Providers {
@@ -43,8 +43,8 @@ func TestNearest(t *testing.T) {
 			}
 			continue
 		}
-		if len(rows) != 4 {
-			t.Fatalf("Nearest(%v, %v) = %d rows, want 4", tc.vcpu, tc.mem, len(rows))
+		if len(rows) != 5 {
+			t.Fatalf("Nearest(%v, %v) = %d rows, want 5", tc.vcpu, tc.mem, len(rows))
 		}
 		var b Basket
 		for _, x := range data.Baskets {
@@ -70,17 +70,22 @@ func TestNearestRows(t *testing.T) {
 		"hetzner":  {"Hetzner CCX13", 42_990_000},
 		"scaleway": {"Scaleway PRO2-XXS", 40_950_000},
 		"ovhcloud": {"OVHcloud b3-8", 37_380_000},
+		"exoscale": {"Exoscale standard.large", 68_130_000},
 	}
 	for _, r := range rows {
 		w := want[r.Provider]
+		date := PriceDate
+		if r.Provider == "exoscale" {
+			date = "2026-12-01" // added to the index after the other providers' prices were read
+		}
 		if r.Label != w.label || r.Monthly != w.monthly || r.Currency != "EUR" || r.Group != model.AltEUCloud ||
-			r.Source != Source || r.PriceDate != PriceDate || r.Note != Note || r.Current || r.Region == "" {
+			r.Source != Source || r.PriceDate != date || r.Note != Note || r.Current || r.Region == "" {
 			t.Errorf("row %+v, want %+v", r, w)
 		}
 	}
 	skipped := Nearest(2, 8, "upcloud")
-	if len(skipped) != 3 {
-		t.Fatalf("skip upcloud: %d rows, want 3", len(skipped))
+	if len(skipped) != 4 {
+		t.Fatalf("skip upcloud: %d rows, want 4", len(skipped))
 	}
 	for _, r := range skipped {
 		if r.Provider == "upcloud" {

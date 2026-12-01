@@ -48,7 +48,7 @@ const DETAIL_READY = "#tab-panel .tab-body";
 const pages = [
   ["home", "#/", ".summary"], ["account", ACCT, ".summary"], ["kind", KIND, ".table.list"], ["detail", ATTACHED, DETAIL_READY],
   ["finding", IDLE + "?tab=findings", ".fcard"], ["prices", ATTACHED + "?tab=prices", "#prices-table"], ["findings", "#/findings", ".table"], ["notpriced", ACCT + "/notpriced", ".table"], ["notscanned", ACCT + "/notscanned", ".table"],
-  ["compare", "#/compare", "#eu-summary"], ["add-aws", "#/add/aws", "#aws-setup"], ["add-upcloud", "#/add/upcloud", "#up-token"], ["advisor", "#/advisor", ".page"], ["settings", "#/settings", "#lic-key"],
+  ["compare", "#/compare", "#eu-summary"], ["add-aws", "#/add/aws", "#aws-manual"], ["add-upcloud", "#/add/upcloud", "#up-token"], ["advisor", "#/advisor", ".page"], ["settings", "#/settings", "#lic-key"],
 ];
 const shots = [];
 for (const [name, route, ready] of pages) {
@@ -145,26 +145,38 @@ shots.push(
   // Creating the read-only access of an AWS account: the base profile, the stack while it is polled (the link that
   // opens the AWS console is never clicked here: no host but 127.0.0.1 is contacted), the lines of the profile,
   // the account added; an MFA profile; a stack that rolls back. The manual way stays, folded.
-  ...[["desktop", DESKTOP], ["phone", PHONE]].flatMap(([size, view]) => [false, true].map((dark) => ({ name: `add-aws-setup-${size}${dark ? "-dark" : ""}`, scenario: "empty", route: "#/add/aws", ready: "#setup-base", view, dark,
+  ...[["desktop", DESKTOP], ["phone", PHONE]].flatMap(([size, view]) => [false, true].map((dark) => ({ name: `add-aws-setup-${size}${dark ? "-dark" : ""}`, scenario: "empty,app", route: "#/add/aws", ready: "#setup-base", view, dark,
     steps: [["select", "#setup-base", "default"], ["click", "#setup-start"], ["waitText", "#aws-setup", "Signed in as"], ["wait", "#setup-open"], ["absent", "#setup-lines"]] }))),
-  { name: "add-aws-polling-desktop", scenario: "empty", route: "#/add/aws", ready: "#setup-base", steps: [["select", "#setup-base", "default"], ["click", "#setup-start"], ["wait", "#setup-poll"], ["click", "#setup-poll"], ["waitText", "#setup-status", "Creating the stack"], ["wait", "#setup-status .events li"]] },
-  ...[["desktop", DESKTOP], ["phone", PHONE]].flatMap(([size, view]) => [false, true].map((dark) => ({ name: `add-aws-lines-${size}${dark ? "-dark" : ""}`, scenario: "empty", route: "#/add/aws", ready: "#setup-base", view, dark,
+  { name: "add-aws-polling-desktop", scenario: "empty,app", route: "#/add/aws", ready: "#setup-base", steps: [["select", "#setup-base", "default"], ["click", "#setup-start"], ["wait", "#setup-poll"], ["click", "#setup-poll"], ["waitText", "#setup-status", "Creating the stack"], ["wait", "#setup-status .events li"]] },
+  ...[["desktop", DESKTOP], ["phone", PHONE]].flatMap(([size, view]) => [false, true].map((dark) => ({ name: `add-aws-lines-${size}${dark ? "-dark" : ""}`, scenario: "empty,app", route: "#/add/aws", ready: "#setup-base", view, dark,
     steps: [["select", "#setup-base", "default"], ["click", "#setup-start"], ["wait", "#setup-poll"], ["click", "#setup-poll"], ["wait", "#setup-lines", 30000], ["waitText", "#setup-lines", "source_profile = default"], ["scrollTo", "#setup-write"]] }))),
-  { name: "add-aws-added-desktop", scenario: "empty", route: "#/add/aws", ready: "#setup-base", steps: [["select", "#setup-base", "default"], ["click", "#setup-start"], ["wait", "#setup-poll"], ["click", "#setup-poll"], ["wait", "#setup-write", 30000], ["click", "#setup-write"], ["wait", ".scan-acct", 30000]] },
-  { name: "add-aws-mfa-desktop", scenario: "empty,mfa", route: "#/add/aws", ready: "#setup-base", steps: [["select", "#setup-base", "staging"], ["click", "#setup-start"], ["waitText", "#setup-stop", "MFA code"], ["absent", "#setup-open"]] },
-  { name: "add-aws-stackfail-desktop", scenario: "empty,stackfail", route: "#/add/aws", ready: "#setup-base", steps: [["select", "#setup-base", "default"], ["click", "#setup-start"], ["wait", "#setup-poll"], ["click", "#setup-poll"], ["waitText", "#setup-status", "ROLLBACK_COMPLETE", 30000], ["waitText", "#setup-status", "Invalid principal"], ["absent", "#setup-write"]] },
-  { name: "add-aws-manual-desktop", scenario: "empty", route: "#/add/aws", ready: "#aws-manual", full: true, steps: [["click", "#aws-manual > summary"], ["wait", "#policy-text"]] },
+  { name: "add-aws-added-desktop", scenario: "empty,app", route: "#/add/aws", ready: "#setup-base", steps: [["select", "#setup-base", "default"], ["click", "#setup-start"], ["wait", "#setup-poll"], ["click", "#setup-poll"], ["wait", "#setup-write", 30000], ["click", "#setup-write"], ["wait", ".scan-acct", 30000]] },
+  { name: "add-aws-mfa-desktop", scenario: "empty,mfa,app", route: "#/add/aws", ready: "#setup-base", steps: [["select", "#setup-base", "staging"], ["click", "#setup-start"], ["waitText", "#setup-stop", "MFA code"], ["absent", "#setup-open"]] },
+  { name: "add-aws-stackfail-desktop", scenario: "empty,stackfail,app", route: "#/add/aws", ready: "#setup-base", steps: [["select", "#setup-base", "default"], ["click", "#setup-start"], ["wait", "#setup-poll"], ["click", "#setup-poll"], ["waitText", "#setup-status", "ROLLBACK_COMPLETE", 30000], ["waitText", "#setup-status", "Invalid principal"], ["absent", "#setup-write"]] },
+  { name: "add-aws-profile-by-hand-desktop", scenario: "empty,app", route: "#/add/aws", ready: "#aws-mode-manual", full: true, steps: [["click", "#aws-mode-auto"], ["click", "#aws-profile-by-hand > summary"], ["wait", "#policy-text"]] },
+  // The manual way: the only one in a browser; in the Mac app the default while no AWS profile exists.
+  ...[["desktop", DESKTOP], ["phone", PHONE]].flatMap(([size, view]) => [false, true].map((dark) => ({ name: `add-aws-manual-${size}${dark ? "-dark" : ""}`, scenario: "empty", route: "#/add/aws", ready: "#aws-manual", view, dark, full: true,
+    steps: [["absent", "#aws-mode-auto"], ["absent", "#setup-base"], ["wait", "#aws-open-iam[href='https://console.aws.amazon.com/iam/home#/users/create']"], ["wait", "#aws-auto-note"]] }))),
+  { name: "add-aws-manual-check-desktop", scenario: "empty", route: "#/add/aws", ready: "#aws-key-id", steps: [["type", "#aws-key-id", "AKIAIOSFODNN7EXAMPLE"], ["type", "#aws-secret", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"], ["click", "#aws-key-check"], ["waitText", "#aws-manual", "Access works"], ["wait", "#aws-key-add:not([disabled])"], ["click", "#aws-key-add"], ["wait", ".scan-acct", 30000]] },
+  { name: "add-aws-manual-temporary-desktop", scenario: "empty", route: "#/add/aws", ready: "#aws-key-id", errorsExpected: true, steps: [["type", "#aws-key-id", "ASIAIOSFODNN7EXAMPLE"], ["type", "#aws-secret", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"], ["click", "#aws-key-check"], ["waitText", "#aws-manual", "temporary key"]] },
+  { name: "add-aws-modes-app-desktop", scenario: "empty,app", route: "#/add/aws", ready: "#aws-mode-manual", steps: [["wait", "#aws-mode-auto[aria-selected=true]"], ["wait", "#setup-base"], ["click", "#aws-mode-manual"], ["wait", "#aws-mode-manual[aria-selected=true]"], ["wait", "#aws-key-id"], ["absent", "#aws-auto-note"]] },
+  ...[["desktop", DESKTOP], ["phone", PHONE]].map(([size, view]) => ({ name: `add-gcp-manual-${size}`, scenario: "empty", route: "#/add/gcp", ready: "#gcp-manual", view, full: true,
+    steps: [["absent", "#gcp-signin"], ["wait", "#gcpm-file"], ["type", "#gcpm-project", "example-project-123456"], ["wait", "#gcpm-open[href='https://console.cloud.google.com/iam-admin/serviceaccounts?project=example-project-123456']"]] })),
   // Google Cloud: the command to sign in with its copy button, the project, Check access with the identity it
   // found (and a project it may not read), the role folded with its link.
-  ...[["desktop", DESKTOP], ["phone", PHONE]].flatMap(([size, view]) => [false, true].map((dark) => ({ name: `add-gcp-${size}${dark ? "-dark" : ""}`, scenario: "empty", route: "#/add/gcp", ready: "#gcp-project", view, dark,
-    steps: [["waitText", "#gcp-cmd", "gcloud auth application-default login"], ["wait", "#gcp-copy"], ["wait", "#gcp-key"], ["wait", "#gcp-quota"], ["wait", "#gcp-perms"]] }))),
-  { name: "add-gcp-check-desktop", scenario: "empty", route: "#/add/gcp", ready: "#gcp-project", steps: [["type", "#gcp-project", "example-project-123456"], ["click", "#gcp-check"], ["waitText", "#gcp-identity", "jane@example.com"], ["waitText", "#gcp-identity", "Example Shop"], ["wait", "#gcp-add:not([disabled])"]] },
-  { name: "add-gcp-error-desktop", scenario: "empty", route: "#/add/gcp", ready: "#gcp-project", errorsExpected: true, steps: [["type", "#gcp-project", "broken-project"], ["click", "#gcp-check"], ["waitText", "#gcp-identity", "resourcemanager.projects.get"], ["wait", "#gcp-add[disabled]"]] },
-  { name: "add-gcp-perms-desktop", scenario: "empty", route: "#/add/gcp", ready: "#gcp-perms", full: true, steps: [["click", "#gcp-perms > summary"], ["wait", "#gcp-perms-text"], ["waitText", "#gcp-perms", "roles/cloudsql.viewer"], ["wait", "#gcp-perms-link[href='https://github.com/moveinfra/costmap/blob/main/docs/gcp-permissions.json']"]] },
+  ...[["desktop", DESKTOP], ["phone", PHONE]].flatMap(([size, view]) => [false, true].map((dark) => ({ name: `add-gcp-${size}${dark ? "-dark" : ""}`, scenario: "empty,app", route: "#/add/gcp", ready: "#gcp-mode-auto", view, dark,
+    steps: [["click", "#gcp-mode-auto"], ["click", "#gcp-other-ways > summary"], ["click", "#gcp-advanced > summary"], ["waitText", "#gcp-cmd", "gcloud auth application-default login"], ["wait", "#gcp-copy"], ["wait", "#gcp-key"], ["wait", "#gcp-quota"], ["wait", "#gcp-perms"]] }))),
+  { name: "add-gcp-pick-desktop", scenario: "empty,app", route: "#/add/gcp", ready: "#gcp-mode-auto", steps: [["click", "#gcp-mode-auto"], ["wait", "#gcp-project-pick"], ["select", "#gcp-project-pick", "example-project-123456"], ["waitText", "#gcp-identity", "jane@example.com"], ["wait", "#gcp-add:not([disabled])"], ["wait", "#help-call[href='https://moveinfra.eu/?ref=costmap#call']"]] },
+  { name: "add-aws-guide-desktop", scenario: "empty", route: "#/add/aws", ready: "#add-guide", steps: [["waitText", "#add-guide", "Create a read-only user"], ["wait", "#add-guide .info-link[href='https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html']"], ["wait", "#help-box #help-call"], ["click", "#aws-policy-fold > summary"], ["wait", "#policy-text"]] },
+  { name: "add-aws-guide-phone", scenario: "empty", route: "#/add/aws", ready: "#add-guide", view: PHONE, full: true, steps: [["wait", "#add-help-link"]] },
+  { name: "add-gcp-browser-nopick-desktop", scenario: "empty", route: "#/add/gcp", ready: "#gcp-manual", steps: [["absent", "#gcp-mode-auto"], ["absent", "#gcp-project-pick"], ["wait", "#help-email"]] },
+  { name: "add-gcp-check-desktop", scenario: "empty,app", route: "#/add/gcp", ready: "#gcp-mode-auto", steps: [["click", "#gcp-mode-auto"], ["type", "#gcp-project", "example-project-123456"], ["click", "#gcp-check"], ["waitText", "#gcp-identity", "jane@example.com"], ["waitText", "#gcp-identity", "Example Shop"], ["wait", "#gcp-add:not([disabled])"]] },
+  { name: "add-gcp-error-desktop", scenario: "empty,app", route: "#/add/gcp", ready: "#gcp-mode-auto", errorsExpected: true, steps: [["click", "#gcp-mode-auto"], ["type", "#gcp-project", "broken-project"], ["click", "#gcp-check"], ["waitText", "#gcp-identity", "resourcemanager.projects.get"]] },
+  { name: "add-gcp-perms-desktop", scenario: "empty,app", route: "#/add/gcp", ready: "#gcp-mode-auto", full: true, steps: [["click", "#gcp-mode-auto"], ["click", "#gcp-perms > summary"], ["wait", "#gcp-perms-text"], ["waitText", "#gcp-perms", "roles/cloudsql.viewer"], ["wait", "#gcp-perms-link[href='https://github.com/moveinfra/costmap/blob/main/docs/gcp-permissions.json']"]] },
   // Google Cloud: "Sign in with Google" runs gcloud (faked by the dev server for 3 seconds), then checks the access
   // again; without gcloud the install link. The quota project of a connected project in Settings.
-  { name: "add-gcp-signin-desktop", scenario: "empty", route: "#/add/gcp", ready: "#gcp-signin", steps: [["type", "#gcp-project", "example-project-123456"], ["click", "#gcp-signin"], ["waitText", "#gcp-signin-status", "A browser window opened"], ["waitText", "#gcp-identity", "jane@example.com", 15000]] },
-  { name: "add-gcp-nogcloud-desktop", scenario: "empty,nogcloud", route: "#/add/gcp", ready: "#gcp-signin", steps: [["click", "#gcp-signin"], ["wait", "#gcp-install[href='https://cloud.google.com/sdk/docs/install']"], ["wait", "#gcp-cmd"]] },
+  { name: "add-gcp-signin-desktop", scenario: "empty,app", route: "#/add/gcp", ready: "#gcp-mode-auto", steps: [["click", "#gcp-mode-auto"], ["type", "#gcp-project", "example-project-123456"], ["click", "#gcp-signin"], ["waitText", "#gcp-signin-status", "A browser window opened"], ["waitText", "#gcp-identity", "jane@example.com", 15000]] },
+  { name: "add-gcp-nogcloud-desktop", scenario: "empty,nogcloud,app", route: "#/add/gcp", ready: "#gcp-mode-auto", steps: [["click", "#gcp-mode-auto"], ["click", "#gcp-signin"], ["wait", "#gcp-install[href='https://cloud.google.com/sdk/docs/install']"], ["wait", "#gcp-cmd"]] },
   { name: "settings-gcp-desktop", scenario: "gcp", route: "#/settings", ready: "#gcp-settings", steps: [["type", "#gcp-quota-gcp-5e6f7a", "example-quota-654321"], ["click", "#gcp-quota-save-gcp-5e6f7a"], ["waitText", "#gcp-settings", "Saved. The next scan reads the prices again"]] },
   { name: "add-upcloud-empty-phone", scenario: "empty", route: "#/add/upcloud", ready: "#up-open", view: PHONE, steps: [["waitText", "#up-advice", "allowed IP range"]] },
   // The AI review of one resource: the button, what would be sent, the answer.
@@ -287,7 +299,7 @@ class Page {
       if (await this.eval(`!!document.querySelector(${JSON.stringify(selector)})`)) return;
       await sleep(50);
     }
-    throw new Error("timed out waiting for " + selector);
+    throw new Error("timed out waiting for " + selector + (this.problems.length ? " (page problems: " + this.problems.join("; ") + ")" : ""));
   }
   async waitText(selector, text, timeout = 15000) {
     const end = Date.now() + timeout;
@@ -376,7 +388,8 @@ class Page {
         if (d > 0) out.push((el.matches(".nm, .crumbs li") ? "a name" : "an amount") + " is cut by " + px(d) + " px: " + label(el) + " (" + (el.getAttribute("class") || "") + ")");
       }
       for (const el of document.querySelectorAll("*")) {
-        if (getComputedStyle(el).textOverflow === "ellipsis" && seen(el)) out.push("text-overflow: ellipsis on " + el.tagName + "." + el.className);
+        // A file input's file name is cut by the browser itself; that is not a name of ours.
+        if (getComputedStyle(el).textOverflow === "ellipsis" && seen(el) && !el.matches("input[type=file]")) out.push("text-overflow: ellipsis on " + el.tagName + "." + el.className);
       }
       // Rows of a list do not overlap: each starts at or after the end of the one before it.
       for (const list of document.querySelectorAll(".nav-list, .rail-list, .bars, .meters, .refs, .steps-list, .chips, tbody, .kv, .donut-legend")) {

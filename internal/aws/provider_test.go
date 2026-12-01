@@ -65,7 +65,7 @@ var fixedNow = time.Date(2026, 11, 29, 10, 0, 0, 0, time.UTC)
 // fakeProvider returns a provider whose AWS seams are all local.
 func fakeProvider(t *testing.T, s *seen) *Provider {
 	t.Helper()
-	p := New(t.TempDir()).(*Provider)
+	p := New(t.TempDir(), nil).(*Provider)
 	p.org = nil // no request to AWS Organizations; TestCheckOrganization sets its own fake
 	p.load = func(_ context.Context, profile string) (awssdk.Config, error) {
 		if profile != "sandbox" {
@@ -731,5 +731,41 @@ func TestParseDescribeOrganization(t *testing.T) {
 		case tc.wantErr == nil && tc.wantID == "" && (err == nil || errors.Is(err, errNotInOrg) || errors.Is(err, errOrgDenied)):
 			t.Errorf("%s: err %v, want another error", name, err)
 		}
+	}
+}
+
+// An account added the manual way signs in with its access key from the secret store, never with a profile, and no
+// error text carries the secret.
+func TestCheckWithStoredAccessKey(t *testing.T) {
+	p := fakeProvider(t, &seen{})
+	const keyID, secretKey = "AKIAIOSFODNN7EXAMPLE", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+	var gotID, gotSecret, asked string
+	p.secret = func(ref string) (string, error) { asked = ref; return secretKey, nil }
+	p.load = func(context.Context, string) (awssdk.Config, error) {
+		t.Error("a profile was loaded for an account with a stored key")
+		return awssdk.Config{}, errors.New("no")
+	}
+	p.keys = func(_ context.Context, id, secret string) (awssdk.Config, error) {
+		gotID, gotSecret = id, secret
+		return awssdk.Config{Region: "eu-north-1"}, nil
+	}
+	acct := config.Account{ID: "aws-1", Provider: "aws", AWSAccessKeyID: keyID, SecretRef: "keyring:aws:aws-1"}
+	id, err := p.Check(context.Background(), acct)
+	if err != nil || id.CloudID != "123456789012" {
+		t.Fatalf("Check = %+v, %v", id, err)
+	}
+	if gotID != keyID || gotSecret != secretKey || asked != "keyring:aws:aws-1" {
+		t.Errorf("keys %q/%q, asked %q", gotID, gotSecret, asked)
+	}
+	p.secret = func(string) (string, error) { return "", errors.New("secret not found in keyring") }
+	if _, err := p.Check(context.Background(), acct); err == nil || !strings.Contains(err.Error(), "AKIA…MPLE") || strings.Contains(err.Error(), keyID) {
+		t.Errorf("missing secret: %v", err)
+	}
+	p.secret = nil
+	if _, err := p.Check(context.Background(), acct); err == nil {
+		t.Error("a stored key without a secret resolver was accepted")
+	}
+	if got := MaskKeyID(keyID); got != "AKIA…MPLE" {
+		t.Errorf("MaskKeyID = %q", got)
 	}
 }

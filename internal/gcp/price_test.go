@@ -7,6 +7,8 @@ import (
 	"crypto/x509"
 	"encoding/json"
 	"encoding/pem"
+	"errors"
+	"golang.org/x/oauth2"
 	"os"
 	"path/filepath"
 	"strings"
@@ -263,7 +265,7 @@ func writeKey(t *testing.T, typ string) string {
 func TestServiceAccountKey(t *testing.T) {
 	path := writeKey(t, "service_account")
 	acct := config.Account{GCPProject: testProject, GCPCredentials: path, GCPQuotaProject: "example-quota-654321"}
-	c, err := defaultCreds(context.Background(), acct)
+	c, err := defaultCreds(context.Background(), acct, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -279,15 +281,15 @@ func TestServiceAccountKey(t *testing.T) {
 		} else if err := os.WriteFile(p, []byte(content), 0o600); err != nil {
 			t.Fatal(err)
 		}
-		_, err := defaultCreds(context.Background(), config.Account{GCPProject: testProject, GCPCredentials: p})
+		_, err := defaultCreds(context.Background(), config.Account{GCPProject: testProject, GCPCredentials: p}, nil)
 		if err == nil || strings.Contains(err.Error(), "refresh_token") || strings.Contains(err.Error(), "PRIVATE KEY") {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
-	if _, err := defaultCreds(context.Background(), config.Account{GCPProject: testProject, GCPCredentials: filepath.Join(t.TempDir(), "missing.json")}); err == nil || !strings.Contains(err.Error(), "does not exist") {
+	if _, err := defaultCreds(context.Background(), config.Account{GCPProject: testProject, GCPCredentials: filepath.Join(t.TempDir(), "missing.json")}, nil); err == nil || !strings.Contains(err.Error(), "does not exist") {
 		t.Errorf("missing file: %v", err)
 	}
-	if _, err := defaultCreds(context.Background(), config.Account{GCPProject: testProject, GCPCredentials: t.TempDir()}); err == nil {
+	if _, err := defaultCreds(context.Background(), config.Account{GCPProject: testProject, GCPCredentials: t.TempDir()}, nil); err == nil {
 		t.Error("a directory was accepted")
 	}
 }
@@ -303,7 +305,7 @@ func TestQuotaProject(t *testing.T) {
 		cr   *creds
 		want string
 	}{
-		{acct, user, testProject}, {acct, adc, "example-adc-111111"}, {withQuota, adc, "example-quota-654321"}, {withQuota, sa, ""},
+		{acct, user, testProject}, {acct, adc, testProject}, {withQuota, adc, "example-quota-654321"}, {withQuota, sa, ""},
 	} {
 		if got := quotaProject(c.acct, c.cr); got != c.want {
 			t.Errorf("quota %q, want %q", got, c.want)
@@ -354,5 +356,77 @@ func TestStorageAndClusterChoice(t *testing.T) {
 	if classGroup("REGIONAL", "region") != "RegionalStorage" || classGroup("MULTI_REGIONAL", "multi-region") != "MultiRegionalStorage" ||
 		className("MULTI_REGIONAL") != "Standard storage" || className("NEARLINE") != "Nearline storage" {
 		t.Error("legacy classes")
+	}
+}
+
+// A key added the manual way is read from the secret store, never from a file, and wins over a key file path.
+func TestStoredServiceAccountKey(t *testing.T) {
+	data, err := os.ReadFile(writeKey(t, "service_account"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	asked := ""
+	secret := func(ref string) (string, error) { asked = ref; return string(data), nil }
+	acct := config.Account{GCPProject: testProject, SecretRef: "keyring:gcp:acct-1", GCPCredentials: filepath.Join(t.TempDir(), "missing.json")}
+	c, err := defaultCreds(context.Background(), acct, secret)
+	if err != nil || asked != "keyring:gcp:acct-1" || c.user || c.kind != "service-account key" {
+		t.Fatalf("creds %+v, err %v, asked %q", c, err, asked)
+	}
+	if _, err := defaultCreds(context.Background(), acct, nil); err == nil {
+		t.Error("a stored key without a secret resolver was accepted")
+	}
+	fail := func(string) (string, error) { return "", errors.New("not found") }
+	if _, err := defaultCreds(context.Background(), acct, fail); err == nil || !strings.Contains(err.Error(), "keychain") {
+		t.Errorf("missing stored key: %v", err)
+	}
+	notSA := func(string) (string, error) { return `{"type":"authorized_user","refresh_token":"x"}`, nil }
+	if _, err := defaultCreds(context.Background(), acct, notSA); err == nil || strings.Contains(err.Error(), "refresh_token") {
+		t.Errorf("stored user credentials: %v", err)
+	}
+	if email, err := CheckServiceAccountKey(data); err != nil || !strings.HasSuffix(email, ".iam.gserviceaccount.com") {
+		t.Errorf("CheckServiceAccountKey = %q, %v", email, err)
+	}
+}
+
+// The scanned project is the quota project by default; when Google refuses it as one, the client switches to the
+// quota project of the gcloud sign-in once and keeps it for every later request.
+func TestQuotaFallback(t *testing.T) {
+	adc := &creds{user: true, adcQuota: "example-adc-111111"}
+	acct := config.Account{GCPProject: testProject}
+	if got := fallbackQuota(acct, adc); got != "example-adc-111111" {
+		t.Errorf("fallback %q", got)
+	}
+	if got := fallbackQuota(config.Account{GCPProject: testProject, GCPQuotaProject: "example-quota-654321"}, adc); got != "" {
+		t.Errorf("fallback with an own quota project %q", got)
+	}
+	if got := fallbackQuota(acct, &creds{}); got != "" {
+		t.Errorf("fallback for a service account %q", got)
+	}
+	f := newFakeGoogle(t)
+	f.denyQuota = testProject
+	p, _ := testProvider(t, f, true)
+	p.creds = func(context.Context, config.Account) (*creds, error) {
+		return &creds{ts: oauth2.StaticTokenSource(&oauth2.Token{AccessToken: "test-token"}), user: true, adcQuota: "example-adc-111111", kind: "test"}, nil
+	}
+	s, err := p.Scan(context.Background(), acct, provider.Options{Metrics: "off"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(s.Resources) == 0 {
+		t.Fatalf("no resources after the fallback; gaps %+v", s.Gaps)
+	}
+	denied, after := 0, 0
+	for i, q := range f.quota {
+		if f.paths[i] == "/userinfo" {
+			continue
+		}
+		if q == testProject {
+			denied++
+		} else if q == "example-adc-111111" {
+			after++
+		}
+	}
+	if denied == 0 || after == 0 || denied > 4 {
+		t.Errorf("requests with the scanned project %d, with the fallback %d", denied, after)
 	}
 }

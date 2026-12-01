@@ -367,9 +367,9 @@ func (cat *catalog) problem() string {
 	}
 	what := "The list prices of " + strings.Join(names, ", ") + " could not be read, so those resources are listed without a price."
 	if isDisabled(err) {
-		if cat.c != nil && cat.c.quota != "" {
-			return what + " The price catalog needs only the Cloud Billing API, enabled in the quota project " + cat.c.quota +
-				": " + EnableURL("cloudbilling.googleapis.com", cat.c.quota) + " To leave the scanned project unchanged, use a project " +
+		if cat.c != nil && cat.c.quotaNow() != "" {
+			return what + " The price catalog needs only the Cloud Billing API, enabled in the quota project " + cat.c.quotaNow() +
+				": " + EnableURL("cloudbilling.googleapis.com", cat.c.quotaNow()) + " To leave the scanned project unchanged, use a project " +
 				"of your own as the quota project (Settings → Google Cloud → quota project, or costmap accounts set ACCOUNT_ID " +
 				"--quota-project PROJECT_ID), where you can enable the Cloud Billing API. The next scan reads the prices again."
 		}

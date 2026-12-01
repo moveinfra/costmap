@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -139,9 +140,13 @@ const maxBody = 64 << 20
 
 // client sends the read requests of one check or scan.
 type client struct {
-	http      *http.Client // its transport adds the bearer token and sits on readOnly
-	ep        endpoints
-	quota     string // x-goog-user-project for user credentials; empty for service accounts
+	http *http.Client // its transport adds the bearer token and sits on readOnly
+	ep   endpoints
+	// quota is the x-goog-user-project of user credentials (empty for service accounts). When Google refuses it as a
+	// quota project (USER_PROJECT_DENIED) and fallback is set, the client switches to fallback once, for all requests.
+	mu        sync.Mutex
+	quota     string
+	fallback  string
 	retryWait time.Duration
 	// seen, when set, is told about every request before it is sent (tests).
 	seen func(c call, u string)
@@ -290,8 +295,8 @@ func (c *client) get(ctx context.Context, cl call, out any) error {
 		}
 		req.Header.Set("Accept", "application/json")
 		req.Header.Set("User-Agent", "costmap")
-		if c.quota != "" && cl.api != apiUserinfo {
-			req.Header.Set("X-Goog-User-Project", c.quota)
+		if q := c.quotaNow(); q != "" && cl.api != apiUserinfo {
+			req.Header.Set("X-Goog-User-Project", q)
 		}
 		resp, err := c.http.Do(req)
 		if err != nil {
@@ -318,7 +323,12 @@ func (c *client) get(ctx context.Context, cl call, out any) error {
 			continue
 		}
 		if resp.StatusCode < 200 || resp.StatusCode > 299 {
-			return parseError(cl.api, resp.StatusCode, body)
+			perr := parseError(cl.api, resp.StatusCode, body)
+			if ae := asAPIError(perr); ae != nil && ae.Reason == "USER_PROJECT_DENIED" && c.useFallback() {
+				attempt-- // the same request again, with the other quota project; not a retry of a failure
+				continue
+			}
+			return perr
 		}
 		if out == nil {
 			return nil
@@ -427,4 +437,22 @@ func parseTime(s string) *time.Time {
 	}
 	t = t.UTC()
 	return &t
+}
+
+// quotaNow is the quota project requests carry now.
+func (c *client) quotaNow() string {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.quota
+}
+
+// useFallback switches to the fallback quota project, once. It reports whether it switched.
+func (c *client) useFallback() bool {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.fallback == "" || c.quota == c.fallback {
+		return false
+	}
+	c.quota, c.fallback = c.fallback, ""
+	return true
 }
