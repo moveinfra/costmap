@@ -3,6 +3,7 @@ package gcp
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/url"
 	"os"
 	"testing"
@@ -78,6 +79,15 @@ func TestLiveGCP(t *testing.T) {
 		t.Fatalf("scan: %v", err)
 	}
 	t.Logf("scan: %d resources, %d gaps", len(s.Resources), len(s.Gaps))
+	for _, r := range s.Resources {
+		var sum float64
+		var lines []string
+		for _, l := range r.Lines {
+			sum += l.Amount.Float()
+			lines = append(lines, fmt.Sprintf("%s %.4g %s = %.4f %s", l.Component, l.Quantity, l.Unit, l.Amount.Float(), l.Currency))
+		}
+		t.Logf("  %s %s: %.4f; not priced: %q; %v", r.Kind, r.Name, sum, r.NotPricedReason, lines)
+	}
 	for _, g := range s.Gaps {
 		t.Logf("  gap %s: %s", g.Scope, g.Message)
 	}

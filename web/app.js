@@ -1843,8 +1843,9 @@
 
   // sidePill is the one number at the head of the navigation: the estimate per month in whole units, "≥" when it is
   // a lower bound, "≈" when it was converted. The whole statement (cents, each currency, upper bounds) is its title.
-  function sidePill(parts, eur, upTo, atLeast) {
+  function sidePill(parts, eur, upTo, atLeast, notPriced) {
     var m = summaryTotal(parts, eur);
+    if (costUnknown(m, notPriced)) return h("span", { class: "pill est", title: plural(notPriced, "resource has", "resources have") + " no price" }, h("span", { class: "nb", text: "cost not known yet" }));
     var detail = "Estimate: " + summaryDetail(parts, upTo, atLeast);
     // "≥" says both that the amount is a lower bound and that it is not exact; a converted lower bound does not
     // carry "≈" as well (the title says it was converted).
@@ -1869,7 +1870,7 @@
       return (p.kind || "") === (params.kind || "") && !p.cat && (!!p.kind || !p.zone);
     };
     if (scope && a) {
-      var pill = node ? sidePill(node.monthly ? [node.monthly] : [], null, node.up_to ? [node.up_to] : [], !!node.at_least) : null;
+      var pill = node ? sidePill(node.monthly ? [node.monthly] : [], null, node.up_to ? [node.up_to] : [], !!node.at_least, node.not_priced || 0) : null;
       append(side, h("div", { class: "side-head" },
         h("span", { class: "acct-badge static h-" + accountHealth(a, node, S.lastStatus[a.id]) }, h("span", { class: "letters", text: initials(a.name || a.id) }), h("span", { class: "health", "aria-hidden": "true" })),
         h("div", { class: "side-title" }, h("strong", { class: "nm", text: a.name || a.id }), h("span", { class: "hint", text: providerLabel(a.provider) + (a.cloud_id ? " · " + a.cloud_id : "") }),
@@ -2456,8 +2457,21 @@
   // bound), "per month", and one short line. With accounts in different currencies that one number is their total
   // in EUR (eur), marked "≈"; the amounts per currency, with cents, and the upper bounds are under "How this is
   // calculated" (howCalculated) and in the title.
-  function headline(months, upTo, atLeast, eur) {
+  // costUnknown tells that a summary has no usable number: nothing priced, or less than one unit while resources are
+  // not priced (the price list could not be read, for example). "<€1" would then read as a real, tiny bill.
+  function costUnknown(m, notPriced) {
+    if (!(notPriced > 0)) return false;
+    return !m || typeof m.micro !== "number" || Math.abs(m.micro) < 1e6;
+  }
+
+  function headline(months, upTo, atLeast, eur, notPriced, notPricedHref) {
     var m = summaryTotal(months, eur);
+    if (costUnknown(m, notPriced)) {
+      return h("div", { class: "tile hero", id: "cost-unknown" }, h("span", { class: "tile-label", text: "Estimated run rate" }),
+        h("p", { class: "total" }, h("span", { class: "num", text: "Not known yet" })),
+        h("p", { class: "tile-sub" }, plural(notPriced, "resource has", "resources have") + " no price. ",
+          notPricedHref ? h("a", { href: notPricedHref, text: "See why" }) : null));
+    }
     var total = h("p", { class: "total", title: summaryDetail(months, upTo, atLeast) });
     if (atLeast) append(total, h("small", { text: "at least " }));
     append(total, h("span", { class: "nb" }, h("span", { class: "num", text: m ? fmtWhole(m) : upTo.length ? "up to " + fmtWhole(upTo[0]) : "—" })));
@@ -2780,12 +2794,14 @@
     }
     // One number, and at most one more: the possible saving, else the billed amount. The rest is folded.
     var eur = !a && S.eurTotals ? S.eurTotals : null;
-    var tiles = h("div", { class: "tiles summary", role: "group", "aria-label": "Summary" }, headline(months, upTo, atLeast, eur && eur.monthly));
+    var unknown = costUnknown(summaryTotal(months, eur && eur.monthly), notPriced);
+    var tiles = h("div", { class: "tiles summary", role: "group", "aria-label": "Summary" },
+      headline(months, upTo, atLeast, eur && eur.monthly, notPriced, a ? "#/a/" + encodeURIComponent(a.id) + "/notpriced" : "#/notpriced"));
     // The lowest total on EU clouds for what was compared, with its coverage: of all accounts, or of this account.
     var cmpData = null;
     if (!a) cmpData = S.compare.data;
     else if (a.provider !== "upcloud") { loadCompareAccount(a.id); cmpData = (S.compareAcct[a.id] || {}).data || null; }
-    var fromEl = euFrom(euFromOf(cmpData), a ? "eu-from-acct" : "eu-from-all");
+    var fromEl = unknown ? null : euFrom(euFromOf(cmpData), a ? "eu-from-acct" : "eu-from-all");
     if (fromEl) append(tiles.firstChild, fromEl);
     var saving = a ? [] : totalParts(t, "saving");
     var billedText = billed.length ? fmtMoneyList(billed) + " (" + [t.billed_period ? periodName(t.billed_period, now()) : "", billedNote, "from the provider"].filter(Boolean).join(", ") + ")" : "";
@@ -4480,7 +4496,10 @@
         "You need an AWS login that may create users (an administrator, or someone with IAM rights). If you do not have one, ask your AWS admin to do steps 1 and 2 and to send you the two values in a safe way."),
       gsec(1, "Create a read-only user", "An IAM user is a separate identity inside your AWS account, used only by CostMap. Calling it costmap-readonly makes it easy to recognise and remove later. It needs no password and no access to the AWS console.",
         howList(["On the page that opens, enter the user name costmap-readonly.", "Leave “Provide user access to the AWS Management Console” unticked and click Next.",
-          "Choose “Attach policies directly”. In the search box type ReadOnlyAccess and tick the policy with exactly that name.", "Click Next, check the summary and click Create user."]),
+          "Choose “Attach policies directly”.",
+          "The search finds about 200 policies with ReadOnlyAccess in their name. To find the right one, set “Filter by Type” to “AWS managed - job function”, then type ReadOnlyAccess in the search box.",
+          "Tick the policy named exactly ReadOnlyAccess (its description: “Provides read-only access to AWS services and resources”). Not AmazonS3ReadOnlyAccess or any other.",
+          "Click Next, check the summary and click Create user."]),
         "ReadOnlyAccess is a policy made by AWS. It allows listing and describing everything, and nothing that changes your account. It also allows reading the files in S3 buckets and the items in DynamoDB tables: CostMap never reads them, it only counts and sizes them.",
         info("AWS: creating an IAM user", DOCS.awsUser), info("AWS: the ReadOnlyAccess policy", DOCS.awsReadOnly),
         h("details", { class: "fold-inline", id: "aws-policy-fold" }, h("summary", { text: "Tighter access: the CostMap policy" }),
@@ -4604,7 +4623,7 @@
       step(1, "Create a read-only user in AWS", split(
         [h("p", { text: "Open the AWS console (sign in as usual) on the page for a new user." }), h("div", { class: "btnrow" }, openCreate)],
         [howList(["User name: costmap-readonly. Leave “Provide user access to the AWS Management Console” unticked. Click Next.",
-          "Choose “Attach policies directly”, search for ReadOnlyAccess and tick it. Click Next, then Create user."])])),
+          "Choose “Attach policies directly”, set “Filter by Type” to “AWS managed - job function” and tick ReadOnlyAccess. Click Next, then Create user."])])),
       step(2, "Create an access key", split(
         [h("p", { text: "Open the list of users and create a key for costmap-readonly." }), openUsers ? h("div", { class: "btnrow" }, openUsers) : null],
         howList(["Click the user costmap-readonly, then the tab Security credentials.",
