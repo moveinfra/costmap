@@ -130,3 +130,14 @@ func quotaProject(acct config.Account, c *creds) string {
 	}
 	return acct.GCPProject
 }
+
+// Credentials returns the token source of an account and the quota project its requests carry (empty for a service
+// account), as a scan signs in: for CostMap Pro, which reads the Cloud Billing export of a project in BigQuery when
+// the account names its table. The token source never leaves the caller; it is not stored.
+func Credentials(ctx context.Context, acct config.Account) (oauth2.TokenSource, string, error) {
+	c, err := defaultCreds(ctx, acct)
+	if err != nil {
+		return nil, "", err
+	}
+	return oauth2.ReuseTokenSource(nil, c.ts), quotaProject(acct, c), nil
+}

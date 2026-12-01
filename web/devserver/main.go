@@ -9,7 +9,8 @@
 // Scenarios (comma-separated): default, empty (no accounts), pro (paid plan with the advisor), open (the open
 // edition: one connected account, no advisor, no licence keys), scanning (a slow
 // scan is running from the start), error (the view fails), big (5,000 extra rows), nodemo (no demo provider),
-// demo (as "costmap demo": no real account can be connected), stackfail (the stack of the AWS setup rolls back), mfa (the base profile of the AWS setup asks for an MFA code), stale (old exchange rate), nofindings, slow (every
+// demo (as "costmap demo": no real account can be connected), billedoff (Cost Explorer is not read for the AWS account),
+// billedfail (the UpCloud token has no billing access), stackfail (the stack of the AWS setup rolls back), mfa (the base profile of the AWS setup asks for an MFA code), stale (old exchange rate), nofindings, slow (every
 // answer but the state takes 30 seconds), advisorfail, onescan (the history holds one scan only), scanfail (the last scan of the UpCloud account failed).
 //
 // "make screens" (web/devserver/screens.mjs) retakes the screenshots in screens/ from these scenarios.
@@ -56,6 +57,9 @@ type account struct {
 	Scanning        bool   `json:"scanning"`
 	Locked          bool   `json:"locked"`               // beyond the plan's account limit: kept, not scanned
 	LastError       string `json:"last_error,omitempty"` // the message of its last scan when that scan failed
+	// CostExplorer and GCPBillingTable are the switches of "Billed vs estimate" (CostMap Pro).
+	CostExplorer    bool   `json:"cost_explorer,omitempty"`
+	GCPBillingTable string `json:"gcp_billing_table,omitempty"`
 }
 
 type plan struct {
@@ -166,6 +170,14 @@ func (s *server) applyScenarios() {
 		s.st.Accounts = append(s.st.Accounts, account{ID: "gcp-5e6f7a", Name: "shop-gcp", Provider: "gcp",
 			GCPProject: "example-project-123456", CloudID: "example-project-123456"})
 	}
+	if !s.scen["billedoff"] {
+		// CostMap Pro with the Cost Explorer read switched on for the AWS account.
+		for i := range s.st.Accounts {
+			if s.st.Accounts[i].Provider == "aws" {
+				s.st.Accounts[i].CostExplorer = true
+			}
+		}
+	}
 	if s.scen["nodemo"] {
 		s.st.DemoProvider = false
 	}
@@ -233,6 +245,8 @@ func (s *server) routes(web string) http.Handler {
 	mux.HandleFunc("POST /api/advisor/resource", s.handleRun)
 	mux.HandleFunc("POST /api/data/delete", s.handleDataDelete)
 	mux.HandleFunc("PUT /api/accounts/{id}", s.handleUpdateAccount)
+	mux.HandleFunc("GET /api/billed", s.handleBilled)
+	mux.HandleFunc("GET /api/report", s.handleReport)
 	mux.HandleFunc("GET /api/gcp/login", s.handleGCPLogin)
 	mux.HandleFunc("POST /api/gcp/login", s.handleGCPLogin)
 	mux.HandleFunc("POST /api/aws/setup/start", s.handleSetupStart)
@@ -1291,6 +1305,8 @@ func (s *server) handleGCPLogin(w http.ResponseWriter, r *http.Request) {
 func (s *server) handleUpdateAccount(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		GCPQuotaProject *string `json:"gcp_quota_project"`
+		CostExplorer    *bool   `json:"cost_explorer"`
+		GCPBillingTable *string `json:"gcp_billing_table"`
 	}
 	if !decode(w, r, &req) {
 		return
@@ -1302,6 +1318,20 @@ func (s *server) handleUpdateAccount(w http.ResponseWriter, r *http.Request) {
 		if a.ID != r.PathValue("id") {
 			continue
 		}
+		if (req.CostExplorer != nil || req.GCPBillingTable != nil) && s.open() {
+			sendError(w, http.StatusPaymentRequired, "license_required", notInOpen("Billed vs estimate is"))
+			return
+		}
+		if req.CostExplorer != nil && a.Provider == "aws" {
+			a.CostExplorer = *req.CostExplorer
+			sendJSON(w, http.StatusOK, map[string]any{"account": a})
+			return
+		}
+		if req.GCPBillingTable != nil && a.Provider == "gcp" {
+			a.GCPBillingTable = strings.TrimSpace(*req.GCPBillingTable)
+			sendJSON(w, http.StatusOK, map[string]any{"account": a})
+			return
+		}
 		if a.Provider != "gcp" || req.GCPQuotaProject == nil {
 			sendError(w, http.StatusBadRequest, "bad_request", "Only the quota project of a Google Cloud account can be changed.")
 			return
@@ -1311,4 +1341,67 @@ func (s *server) handleUpdateAccount(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	sendError(w, http.StatusNotFound, "not_found", "No such account.")
+}
+
+// handleBilled answers "Billed vs estimate" of an account (CostMap Pro) from the fixtures billed_<cur>_<id>.json, in
+// USD or EUR (native: the account's own currency). The open edition answers 402; with the scenario "billedoff" the
+// AWS account has the Cost Explorer read switched off, and the UpCloud account's token has no billing access with
+// "billedfail".
+func (s *server) handleBilled(w http.ResponseWriter, r *http.Request) {
+	if s.open() {
+		sendError(w, http.StatusPaymentRequired, "license_required", notInOpen("Billed vs estimate is"))
+		return
+	}
+	id := r.URL.Query().Get("account")
+	s.mu.Lock()
+	var acct *account
+	for i := range s.st.Accounts {
+		if s.st.Accounts[i].ID == id {
+			a := s.st.Accounts[i]
+			acct = &a
+		}
+	}
+	s.mu.Unlock()
+	if acct == nil {
+		sendError(w, http.StatusNotFound, "not_found", "No such account.")
+		return
+	}
+	base := map[string]any{"account_id": acct.ID, "account_name": acct.Name, "provider": acct.Provider}
+	switch {
+	case acct.Provider == "demo":
+		base["state"], base["message"], base["headline"] = "none", "This account has no bill CostMap can read.", "No billed amounts."
+		sendJSON(w, http.StatusOK, base)
+		return
+	case acct.Provider == "aws" && s.scen["billedoff"] && !acct.CostExplorer:
+		base["state"], base["link"], base["headline"] = "off", "#/settings", "Billed amounts are not read for this account."
+		base["message"] = "Switch on “Read billed amounts from Cost Explorer (about $0.02 per scan, billed by AWS)” for this account in Settings, then scan. It needs ce:GetCostAndUsage (costmap policy billed)."
+		sendJSON(w, http.StatusOK, base)
+		return
+	case acct.Provider == "gcp" && acct.GCPBillingTable == "":
+		base["state"], base["link"], base["headline"] = "off", "#/settings", "Billed amounts are not read for this account."
+		base["message"] = "Google Cloud states its costs only in the Cloud Billing export to BigQuery. Enter the export table in Settings, then scan: CostMap runs one read-only query per scan."
+		sendJSON(w, http.StatusOK, base)
+		return
+	case acct.Provider == "upcloud" && s.scen["billedfail"]:
+		base["state"], base["link"], base["headline"] = "failed", "https://hub.upcloud.com/account/api-tokens", "Billed amounts were not read."
+		base["message"] = "The UpCloud token may not read the billing summary (GET /1.3/account/billing/summary/2026-10: HTTP 403). Give the account of the token billing access, or use a token of the main account."
+		sendJSON(w, http.StatusOK, base)
+		return
+	}
+	cur := currencyOf(r, s.st.Currency)
+	if cur == "native" {
+		cur = ownCurrency(id)
+	}
+	s.sendFixture(w, "billed_"+cur+"_"+id+".json")
+}
+
+// handleReport answers "Generate report" (CostMap Pro) with a small HTML file to download; the open edition answers 402.
+func (s *server) handleReport(w http.ResponseWriter, r *http.Request) {
+	if s.open() {
+		sendError(w, http.StatusPaymentRequired, "license_required", notInOpen("The report for all accounts is"))
+		return
+	}
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("Content-Disposition", `attachment; filename="costmap-report-2026-11-30.html"`)
+	_, _ = w.Write([]byte("<!doctype html><meta charset=\"utf-8\"><title>CostMap report: all accounts</title><h1>CostMap report: all accounts</h1><p>The dev server's stand-in for the report of CostMap Pro.</p>\n"))
 }

@@ -1,0 +1,44 @@
+name: Bug report
+description: A wrong number, a crash, or something that does not work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not paste account ids, tokens, resource names or addresses you would not
+        share publicly: CostMap's export can be edited before you attach it. Security issues: see SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `costmap version`.
+      placeholder: costmap 0.3.0
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Cloud
+      options: [AWS, Google Cloud, UpCloud, Not provider-specific]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: For a wrong price, give the resource type and size, the region, CostMap's amount and the price you expected (with its source, e.g. the provider's pricing page or bill).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+      placeholder: |
+        1. costmap accounts add …
+        2. costmap scan
+        3. …
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: macOS 26 (Apple silicon) / Ubuntu 24.04 / Windows 11

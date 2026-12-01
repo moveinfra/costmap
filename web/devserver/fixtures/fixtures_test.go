@@ -6,10 +6,12 @@ import (
 	"bytes"
 	"encoding/json"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/moveinfra/costmap/internal/advice"
+	"github.com/moveinfra/costmap/internal/billed"
 	"github.com/moveinfra/costmap/internal/config"
 	"github.com/moveinfra/costmap/internal/license"
 	"github.com/moveinfra/costmap/internal/model"
@@ -420,6 +422,25 @@ func TestFixturesUseTheWordsOfTheProduct(t *testing.T) {
 		}
 		if attached < 4 || bounds < 2 {
 			t.Errorf("resources_%s.json: %d names in attached_to and %d upper bounds; the detail screenshots need both", cur, attached, bounds)
+		}
+	}
+}
+
+// The fixtures of "Billed vs estimate" follow billed.Comparison, and their one line is what the server would make of
+// their numbers.
+func TestBilledFixtures(t *testing.T) {
+	names, _ := filepath.Glob("billed_*.json")
+	if len(names) < 4 {
+		t.Fatalf("billed fixtures: %v", names)
+	}
+	for _, name := range names {
+		var c billed.Comparison
+		strict(t, name, &c)
+		if c.State != billed.StateOK || c.LastMonth == nil || c.Estimate == nil || c.Pct == nil || !strings.Contains(c.Headline, "Billed last month") {
+			t.Errorf("%s: %+v", name, c)
+		}
+		if c.LastMonth.Billed.Currency != c.Currency || c.Estimate.Currency != c.Currency {
+			t.Errorf("%s: amounts in another currency than %s", name, c.Currency)
 		}
 	}
 }

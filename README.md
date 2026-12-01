@@ -7,7 +7,7 @@ only. It only reads: it never creates, changes or deletes anything in a cloud ac
 The amounts are estimates, not an invoice. CostMap does not find everything in an account and does not price
 everything it finds; the sections "What is scanned" and "What no estimate covers" say where the limits are.
 
-- **Read-only.** List, Describe and Get calls on AWS, GET requests on Google Cloud and UpCloud. No Cost Explorer, nothing that writes.
+- **Read-only.** List, Describe and Get calls on AWS, GET requests on Google Cloud and UpCloud. The open edition never calls Cost Explorer; nothing writes.
 - **Local.** Scans stay on this computer. No telemetry, no account, no licence server.
 - **Honest numbers.** What cannot be read is "not scanned", what cannot be priced is "not priced"; neither is ever a
   silent zero.
@@ -197,17 +197,18 @@ refreshes the copy of the index from a local checkout.
 | `costmap accounts add aws --profile NAME [--name LABEL]` | Connect the AWS account behind a named profile. |
 | `costmap accounts add upcloud [--name LABEL] [--token-env VAR]` | Connect an UpCloud account. |
 | `costmap accounts add gcp --project PROJECT_ID [--credentials KEY_FILE] [--quota-project PROJECT_ID] [--name LABEL]` | Connect a Google Cloud project, with Application Default Credentials or a service-account key file (see "Connecting accounts"). |
-| `costmap accounts set ID --quota-project PROJECT_ID` | Change the quota project of a Google Cloud account. |
+| `costmap accounts set ID [--quota-project PROJECT_ID] [--cost-explorer on\|off] [--billing-table TABLE]` | Change the quota project of a Google Cloud account. `--cost-explorer` and `--billing-table` set up "Billed vs estimate" of CostMap Pro; the open edition refuses them with exit code 4. |
 | `costmap accounts remove ID` | Remove an account, its stored scans and its stored token. |
 | `costmap scan [--account ID] [--metrics all\|cost\|off] [--regions a,b] [--refresh-prices]` | Read the connected accounts and store the result. |
 | `costmap tree [--currency EUR\|USD\|native] [--account ID] [--depth N] [--show-free] [--no-color]` | Print the latest scans as a tree. |
 | `costmap findings [--currency EUR\|USD\|native]` | Print the findings of the latest scans. |
 | `costmap json` | Export the latest scans as one JSON document: `schema_version`, `tree` (what `costmap tree` shows) and `scans`. "Export JSON" of the page downloads the same document. |
 | `costmap compare [--currency EUR\|USD\|native] [--format text\|json\|csv]` | The AWS resources of the latest scans next to their nearest equivalents on UpCloud, Hetzner, Scaleway and OVHcloud, at the list prices of the EU Cloud Price Index built into CostMap (see "On EU clouds"). |
+| `costmap billed [--account ID]` | Billed vs estimate, a part of CostMap Pro. The open edition has none: it says so, reads nothing and ends with exit code 4. |
 | `costmap csv`, `costmap lines` | Export one row per cost line, as CSV or as JSON (`schema_version` and `lines`). |
 | `costmap advise [--no-redact] [--model ID] [--yes]` | The AI advisor of the official build. The open edition has none: it says so, sends nothing and ends with exit code 4. |
 | `costmap license show`, `costmap license install KEY`, `costmap license remove` | `show` prints the edition and its plan. The open edition has no licence keys: `install` and `remove` end with exit code 4. |
-| `costmap policy`, `costmap policy gcp` | Print the read-only AWS policy, or the read-only Google Cloud role (`docs/gcp-permissions.json`). |
+| `costmap policy`, `costmap policy gcp`, `costmap policy billed` | Print the read-only AWS policy, the read-only Google Cloud role (`docs/gcp-permissions.json`), or the optional AWS statement for the billed amounts of CostMap Pro (`docs/iam-policy-billed.json`). |
 | `costmap version` | Print the version. |
 
 Exit codes: 0 success, 1 failure, 2 wrong usage, 3 the scan finished but parts could not be read, 4 beyond the plan
@@ -398,8 +399,8 @@ Every cost line says what it is based on, with its formula and its price source.
 - **Billed so far.** UpCloud only: the amounts of the running month from UpCloud's billing summary, shown next to the
   estimate. The amount is stated once, in the header; it is the sum of what the summary gives per resource, resources
   deleted this month included. When that sum is not the total of the account, a note states the total and the
-  difference. The token needs billing access for this. CostMap never calls AWS Cost Explorer, so AWS resources have
-  no billed amount.
+  difference. The token needs billing access for this. The open edition never calls AWS Cost Explorer, so AWS
+  resources have no billed amount.
 - **Not priced.** Shown with a reason and without an amount, never as zero, and kept out of every total.
 
 **Prices.** AWS prices come from the AWS Price List Query API (`pricing:GetProducts`) and are cached on this
@@ -529,6 +530,11 @@ CostMap connects to:
   `cloudresourcemanager.googleapis.com`; with user credentials also `openidconnect.googleapis.com` to show which
   Google account signs in. The Google sign-in library exchanges the credentials for a token at
   `oauth2.googleapis.com` and, without other credentials, may ask the metadata server of a Google Cloud VM.
+- **Only in CostMap Pro, only for an account where you switch it on** ("Billed vs estimate"): AWS Cost Explorer
+  (`ce.us-east-1.amazonaws.com`, `GetCostAndUsage`, two requests per scan, which AWS bills at USD 0.01 each) with the
+  profile of the account, and BigQuery (`bigquery.googleapis.com`, one read-only query of your Cloud Billing export
+  per scan, after a dry run) with the Google credentials of the account. The UpCloud billing summary of the month
+  before is one more GET to `api.upcloud.com`. The open edition never makes these requests.
 - **The European Central Bank**, `www.ecb.europa.eu`, to download the daily reference rate file. No account data is
   sent.
 - **AWS, with the profile you pick to create the access from the page**: `sts:GetCallerIdentity`, `iam:GetRole` and
@@ -545,6 +551,14 @@ single-use code that signs one browser in; after that the session is held in a c
 another program or page: CostMap answers with a short page that continues by itself and has a "Continue to CostMap"
 link. Requests that another site starts are refused; a link from another site to the page itself leads to a
 "Continue" page, never to the data.
+
+## CostMap Pro
+
+The official build adds, besides more accounts and the AI advisor, "Billed vs estimate" (what each provider billed
+this month and last month next to the estimate, by service; for AWS from Cost Explorer and for Google Cloud from the
+Cloud Billing export in BigQuery, both switched on per account) and a report for all accounts as one HTML file. The
+open edition shows them as "Available in CostMap Pro" and makes none of their requests. The optional AWS statement
+they need is in `docs/iam-policy-billed.json` (`costmap policy billed`).
 
 ## Plan
 

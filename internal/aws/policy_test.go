@@ -20,7 +20,20 @@ type policyDoc struct {
 
 func loadPolicy(t *testing.T) (policyDoc, map[string]bool, []byte) {
 	t.Helper()
-	raw, err := os.ReadFile("../../docs/iam-policy.json")
+	return loadPolicyFile(t, "iam-policy.json")
+}
+
+// loadOptionalPolicy reads docs/iam-policy-billed.json: the optional statement for the billed amounts of CostMap
+// Pro (Cost Explorer), which an account needs only when "Read billed amounts from Cost Explorer" is switched on. It
+// is not part of the default policy nor of the CloudFormation template.
+func loadOptionalPolicy(t *testing.T) (policyDoc, map[string]bool, []byte) {
+	t.Helper()
+	return loadPolicyFile(t, "iam-policy-billed.json")
+}
+
+func loadPolicyFile(t *testing.T, name string) (policyDoc, map[string]bool, []byte) {
+	t.Helper()
+	raw, err := os.ReadFile("../../docs/" + name)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -28,7 +41,7 @@ func loadPolicy(t *testing.T) (policyDoc, map[string]bool, []byte) {
 	dec := json.NewDecoder(bytes.NewReader(raw))
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(&doc); err != nil {
-		t.Fatalf("docs/iam-policy.json: %v", err)
+		t.Fatalf("docs/%s: %v", name, err)
 	}
 	actions := map[string]bool{}
 	for _, s := range doc.Statement {
@@ -44,6 +57,21 @@ func loadPolicy(t *testing.T) (policyDoc, map[string]bool, []byte) {
 
 func TestPolicyIsReadOnly(t *testing.T) {
 	doc, actions, raw := loadPolicy(t)
+	checkReadOnly(t, doc, actions, raw, false)
+}
+
+func TestOptionalPolicyIsReadOnly(t *testing.T) {
+	doc, actions, raw := loadOptionalPolicy(t)
+	checkReadOnly(t, doc, actions, raw, true)
+	if len(doc.Statement) != 1 || doc.Statement[0].Sid != "CostMapBilledAmounts" || len(actions) != 1 || !actions["ce:GetCostAndUsage"] {
+		t.Errorf("docs/iam-policy-billed.json is the one optional statement CostMapBilledAmounts with ce:GetCostAndUsage: %+v", doc)
+	}
+}
+
+// checkReadOnly checks a policy document: exact read actions only, nothing paid or with side effects, within the
+// size of a managed policy. billed allows the one paid read of the optional statement, ce:GetCostAndUsage.
+func checkReadOnly(t *testing.T, doc policyDoc, actions map[string]bool, raw []byte, billed bool) {
+	t.Helper()
 	if doc.Version != "2012-10-17" || len(doc.Statement) == 0 {
 		t.Fatalf("unexpected policy header")
 	}
@@ -78,12 +106,12 @@ func TestPolicyIsReadOnly(t *testing.T) {
 		"secretsmanager:GetSecretValue", "ssm:GetParameter", "lambda:GetFunction", "ecs:DescribeTaskDefinition",
 		"ec2:DescribeInstanceAttribute", "kms:Decrypt", "sqs:ReceiveMessage",
 	} {
-		if actions[a] {
+		if actions[a] && !(billed && a == "ce:GetCostAndUsage") {
 			t.Errorf("the policy must not allow %s", a)
 		}
 	}
 	for a := range actions {
-		if strings.HasPrefix(a, "ce:") {
+		if strings.HasPrefix(a, "ce:") && !(billed && a == "ce:GetCostAndUsage") {
 			t.Errorf("Cost Explorer action %s is in the policy", a)
 		}
 	}

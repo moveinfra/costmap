@@ -1486,6 +1486,7 @@
     gaps: { data: null, err: null, loading: false },
     compare: { data: null, err: null, loading: false, seq: 0 }, // GET /api/compare: the AWS resources on EU clouds
     compareAcct: {},   // account id -> {data, err, loading} of GET /api/compare?account=
+    billed: {},        // account id -> {data, err, loading} of GET /api/billed?account= (CostMap Pro)
     eurTotals: null,   // totals of the view in EUR, for the one number of a summary when the accounts do not share a currency
     detail: { id: "", data: null, err: null, hist: null, histErr: null, seq: 0 },
     ai: { id: "" },    // the AI review of the open resource: preview, answer, stored example
@@ -1666,6 +1667,18 @@
     });
   }
 
+  // loadBilled reads "Billed vs estimate" of one account (CostMap Pro), for the card of its overview.
+  function loadBilled(id) {
+    var e = S.billed[id] = S.billed[id] || {};
+    if (e.loading || e.data || e.err) return;
+    e.loading = true;
+    var cur = S.currency;
+    api("GET", "/api/billed?account=" + encodeURIComponent(id) + "&currency=" + encodeURIComponent(currencyParam(cur))).then(function (d) { e.data = d; }, function (err) { e.err = err; }).then(function () {
+      e.loading = false;
+      if (cur === S.currency && S.route.page === "overview" && scopeAccount() === id) renderPage();
+    });
+  }
+
   // loadEurTotals reads the totals of the view in EUR when the accounts are shown in their own currencies and do
   // not share one: the one number of a summary is then that total, converted by the server and marked "≈". The
   // amounts per currency stay where they were, under "How this is calculated".
@@ -1714,7 +1727,7 @@
 
   function refreshAll() {
     return loadState().then(function () {
-      S.findings.data = null; S.gaps.data = null; S.hist = {}; S.compare.data = null; S.compareAcct = {};
+      S.findings.data = null; S.gaps.data = null; S.hist = {}; S.compare.data = null; S.compareAcct = {}; S.billed = {};
       var jobs = [loadTree()];
       if (S.route.page === "compare" || (S.route.page === "overview" && !scopeAccount())) jobs.push(loadCompare());
       if (S.route.page === "findings") jobs.push(loadFindings());
@@ -1971,7 +1984,7 @@
       S.state.currency = c;
       S.currency = c;
       showBanner("");
-      S.findings.data = null; S.hist = {}; S.compare.data = null; S.compareAcct = {};
+      S.findings.data = null; S.hist = {}; S.compare.data = null; S.compareAcct = {}; S.billed = {};
       renderHeader();
       loadTree();
       if (S.route.page === "compare" || (S.route.page === "overview" && !scopeAccount())) loadCompare();
@@ -2671,6 +2684,62 @@
     replace($("main"), screen);
   };
 
+  // billedCard is "Billed vs estimate" of one account (CostMap Pro): one line, and the services behind "Details".
+  // The billed amounts are the provider's; the page only shows what GET /api/billed computed. The open edition shows
+  // where to get it; the static demo and the made-up accounts show nothing.
+  function billedCard(a) {
+    if (STATIC || a.provider === "demo") return null;
+    var card = h("section", { class: "card billed-card", id: "billed-card", "aria-labelledby": "billed-title" },
+      h("div", { class: "card-head" }, h("h2", { id: "billed-title", text: "Billed vs estimate" }), h("span", { class: "pro-tag", text: "Pro" })));
+    if (isOpen()) {
+      append(card, h("p", { class: "hint", text: "What the provider billed this month and last month, next to CostMap's estimate, by service." }),
+        h("p", { id: "billed-pro" }, proLink("billed-pro-link")));
+      return card;
+    }
+    loadBilled(a.id);
+    var e = S.billed[a.id] || {};
+    if (e.err) { append(card, h("p", { class: "notice err", role: "alert", text: "Could not load the billed amounts: " + e.err.message })); return card; }
+    var c = e.data;
+    if (!c) { append(card, h("p", { class: "muted", role: "status", text: "Loading…" })); return card; }
+    if (c.state === "none") return null;
+    append(card, h("p", { class: "billed-headline", id: "billed-headline", text: c.headline || "" }));
+    if (c.state !== "ok") {
+      append(card, h("p", { class: "hint", id: "billed-msg", text: c.message || "" }));
+      if (c.link === "#/settings") append(card, h("p", null, h("a", { class: "btn small", href: "#/settings", id: "billed-settings", text: "Open Settings" })));
+      else if (c.link) append(card, h("p", null, h("a", { class: "btn small", id: "billed-link", href: c.link, target: "_blank", rel: "noopener noreferrer", text: "Open the console page" })));
+      return card;
+    }
+    var sub = [c.source, c.credits].filter(Boolean).join(", ");
+    if (c.this_month) sub += " · this month so far " + fmtMoney(c.this_month.billed);
+    append(card, h("p", { class: "hint", text: sub }));
+    var rows = (c.rows || []).map(function (r) {
+      var cell = function (m, label) { return h("td", { class: "r", "data-label": label }, h("span", { class: "num amt", text: m ? fmtMoney(m) : "—" })); };
+      return h("tr", null,
+        h("td", { class: "col-name", "data-label": "Service" }, h("span", { class: "nm", text: r.service }), r.note ? h("span", { class: "sub", text: r.note }) : null),
+        cell(r.last_month, "Last month"), cell(r.this_month, "This month so far"),
+        r.not_read ? h("td", { class: "r notread", "data-label": "Estimate", text: "not read by CostMap" }) : cell(r.estimate, "Estimate"));
+    });
+    var details = h("details", { class: "billed-details", id: "billed-details" }, h("summary", { text: "Details" }),
+      simpleTable("Billed vs estimate by service", [["Service"], ["Last month", "r"], ["This month so far", "r"], ["Estimate per month", "r"]], rows));
+    var notes = h("ul", { class: "stack hint" });
+    if (c.last_month && c.last_month.credits) notes.appendChild(h("li", { text: "Credits and refunds of " + c.last_month.period + ": " + fmtMoney(c.last_month.credits) + "." }));
+    if (c.last_month && c.last_month.native && c.last_month.billed && c.last_month.native.currency !== c.last_month.billed.currency) notes.appendChild(h("li", { text: "Billed " + c.last_month.period + " as the provider states it: " + fmtMoney(c.last_month.native) + "." }));
+    (c.notes || []).forEach(function (n) { notes.appendChild(h("li", { text: n })); });
+    if (c.read && fmtDateTime(c.read)) notes.appendChild(h("li", { text: "Read " + fmtDateTime(c.read) + "." }));
+    append(details, notes);
+    append(card, details);
+    return card;
+  }
+
+  // reportAction is "Generate report" of the overview of all accounts (CostMap Pro): a download of one HTML file
+  // through the export of the page. The open edition shows where to get it; the static demo has none.
+  function reportAction() {
+    if (STATIC || !hasScan()) return null;
+    if (isOpen()) return h("p", { class: "hint report-pro", id: "report-pro" }, "Report for all accounts: ", proLink("report-pro-link"));
+    return h("a", { class: "btn small", id: "report-all", href: "/api/report?currency=" + encodeURIComponent(currencyParam(S.currency)), download: "costmap-report.html",
+      title: "One HTML file with every account, to print or save as PDF", text: "Generate report" });
+  }
+
   PAGES.overview = function () {
     var scope = scopeAccount();
     var a = scope ? accountById(scope) : null;
@@ -2684,7 +2753,7 @@
     }
     var title = a ? a.name || a.id : "All accounts";
     var sub = a ? [providerLabel(a.provider), a.cloud_id, a.aws_profile ? "profile " + a.aws_profile : "", a.gcp_project && a.gcp_project !== a.cloud_id ? "project " + a.gcp_project : ""].filter(Boolean).join(" · ") : plural(accountsOf().length, "account", "accounts");
-    append(screen, pageHead(title, sub));
+    append(screen, pageHead(title, sub, a ? null : reportAction()));
     if (a && a.locked) append(screen, h("p", { class: "notice warn", text: "Over the plan limit: not scanned. " + limitLine() }));
     if (a && a.last_error && accountHealth(a, null, S.lastStatus[a.id]) === "failed") append(screen, h("p", { class: "notice err", role: "alert", text: "The last scan of this account failed: " + a.last_error + (validTime(a.last_scan) !== null ? " Showing the scan before it." : "") }));
     var wait = loadingOrError();
@@ -2789,7 +2858,7 @@
     if (!mixed) facts.push(h("p", { text: "Charts show the estimate; upper bounds are given in words, never drawn into a total or a slice." }));
     if (saving.length) facts.push(h("p", { text: "Possible saving: " + SAVING_TOTAL_NOTE + "." }));
     if (demo) facts.push(h("p", { text: DEMO_HISTORY }));
-    append(screen, tiles, how, chips.firstChild ? chips : null, grid, time, overviewNotes(tree.notes, a ? a.name : "", facts));
+    append(screen, tiles, how, chips.firstChild ? chips : null, a ? billedCard(a) : null, grid, time, overviewNotes(tree.notes, a ? a.name : "", facts));
     replace($("main"), screen);
     requestAnimationFrame(drawOverTime);
   };
@@ -4569,6 +4638,48 @@
     return card;
   }
 
+  // billedSettingsCard holds the switches of "Billed vs estimate" (CostMap Pro): for each AWS account whether Cost
+  // Explorer is read on a scan, and for each Google Cloud account its Cloud Billing export table. UpCloud's billing
+  // summary is read without a switch. Null without AWS or Google Cloud accounts and in the static demo.
+  function billedSettingsCard(st) {
+    var accts = (st.accounts || []).filter(function (a) { return a.provider === "aws" || a.provider === "gcp"; });
+    if (!accts.length || STATIC) return null;
+    var card = h("div", { class: "card", id: "billed-settings" }, h("div", { class: "card-head" }, h("h2", { text: "Billed vs estimate" }), h("span", { class: "pro-tag", text: "Pro" })),
+      h("p", { class: "hint", text: "What the provider billed, next to CostMap's estimate. UpCloud's billing summary is read on every scan; AWS and Google Cloud only where you switch it on here." }));
+    if (isOpen()) { append(card, h("p", null, proLink("billed-settings-pro"))); return card; }
+    accts.forEach(function (a) {
+      var id = controlName(a.id);
+      var note = h("div");
+      var fail = function (err) { replace(note, h("p", { class: "notice err", role: "alert", text: "Could not save: " + err.message })); };
+      if (a.provider === "aws") {
+        var box = h("input", { type: "checkbox", id: "ce-" + id, name: "cost-explorer-" + id, checked: !!a.cost_explorer, on: { change: function () {
+          var on = box.checked;
+          api("PUT", "/api/accounts/" + encodeURIComponent(a.id), { cost_explorer: on }).then(function () {
+            a.cost_explorer = on; S.billed = {};
+            replace(note, h("p", { class: "notice ok", role: "status", text: on ? "Saved. The next scan asks Cost Explorer twice (about $0.02, billed by AWS). The profile needs ce:GetCostAndUsage." : "Saved. Cost Explorer is not asked." }));
+          }, function (err) { box.checked = !on; fail(err); });
+        } } });
+        append(card, h("div", { class: "stack" }, h("label", { class: "check" }, box, h("span", null, (a.name || a.id) + ": Read billed amounts from Cost Explorer (about $0.02 per scan, billed by AWS)")),
+          h("p", { class: "hint", text: "Needs the optional statement CostMapBilledAmounts (ce:GetCostAndUsage): costmap policy billed." }), note));
+        return;
+      }
+      var input = h("input", { class: "input", type: "text", id: "bq-table-" + id, name: "bq-table-" + id, autocomplete: "off", spellcheck: "false", maxlength: "400",
+        placeholder: "project.dataset.gcp_billing_export_v1_XXXX", value: a.gcp_billing_table || "" });
+      append(card, h("form", { class: "stack", novalidate: true, on: { submit: function (e) {
+        e.preventDefault();
+        var t = input.value.trim();
+        if (t && !/^([a-z0-9][a-z0-9.-]*[a-z0-9]:)?[a-z][a-z0-9-]{4,28}[a-z0-9]\.[A-Za-z0-9_]+\.[A-Za-z0-9_]+$/.test(t)) { replace(note, h("p", { class: "notice err", role: "alert", text: "Enter the table as project.dataset.table." })); return; }
+        api("PUT", "/api/accounts/" + encodeURIComponent(a.id), { gcp_billing_table: t }).then(function () {
+          a.gcp_billing_table = t; S.billed = {};
+          replace(note, h("p", { class: "notice ok", role: "status", text: t ? "Saved. Each scan runs one read-only query of this table (a dry run first)." : "Saved. The billing export is not read." }));
+        }, fail);
+      } } }, h("label", { class: "field" }, h("span", { text: (a.name || a.id) + " (project " + (a.gcp_project || a.cloud_id || "") + "): Cloud Billing export table in BigQuery" }), input),
+        h("p", { class: "hint", text: "Needs bigquery.jobs.create in the quota project (else the scanned project) and bigquery.tables.getData on the table. BigQuery bills the bytes read beyond the free TiB a month; CostMap refuses a query above 10 GiB." }),
+        h("div", null, h("button", { type: "submit", class: "btn", id: "bq-table-save-" + id, text: "Save export table" })), note));
+    });
+    return card;
+  }
+
   function renderSettings() {
     var st = S.state || {};
     var settings = st.settings || {};
@@ -4604,7 +4715,7 @@
         radio("met", "all", "All", "Needed for idle and oversized findings.", settings.metrics, function (v) { save({ metrics: v }, "Saved. Applies from the next scan."); }),
         radio("met", "cost", "Only what prices need", "No utilisation.", settings.metrics, function (v) { save({ metrics: v }, "Saved. Applies from the next scan."); }),
         radio("met", "off", "Off", "Usage-based lines are not priced.", settings.metrics, function (v) { save({ metrics: v }, "Saved. Applies from the next scan."); }),
-        h("p", { class: "hint", text: "Never GetMetricData or Cost Explorer." })),
+        h("p", { class: "hint", text: "Never GetMetricData. Cost Explorer only where you switch it on (CostMap Pro, Billed vs estimate)." })),
       h("form", { class: "stack", novalidate: true, on: { submit: function (e) {
         e.preventDefault();
         var list = regions.value.split(/[\s,]+/).map(function (x) { return x.trim(); }).filter(Boolean);
@@ -4656,7 +4767,7 @@
         }, function (err) { replace(dataNote, h("p", { class: "notice err", role: "alert", text: "Could not delete: " + err.message })); });
       }), dataNote);
 
-    replace($("main"), h("div", { class: "page narrow" }, pageHead("Settings", ""), STATIC ? demoNotice("static-settings-note") : null, accountsCard(blocked("accounts")), gcpCard, general, isOpen() ? edition : lic, data, exportCard(),
+    replace($("main"), h("div", { class: "page narrow" }, pageHead("Settings", ""), STATIC ? demoNotice("static-settings-note") : null, accountsCard(blocked("accounts")), gcpCard, billedSettingsCard(st), general, isOpen() ? edition : lic, data, exportCard(),
       h("p", { class: "hint", text: "CostMap " + (st.version || "") + ". Read-only. Estimates at list prices; not an invoice." })));
   }
 

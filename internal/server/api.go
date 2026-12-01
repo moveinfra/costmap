@@ -119,6 +119,12 @@ func RedactScan(scan *model.Scan, secret string) {
 	for i := range scan.Notes {
 		scan.Notes[i] = redact(scan.Notes[i], secret)
 	}
+	if b := scan.BilledReport; b != nil {
+		b.Problem = redact(b.Problem, secret)
+		for i := range b.Notes {
+			b.Notes[i] = redact(b.Notes[i], secret)
+		}
+	}
 }
 
 // cleanText trims s and reports whether it is non-empty, at most max characters and free of control characters.
@@ -151,6 +157,10 @@ type accountView struct {
 	Gaps            int        `json:"gaps"`
 	Scanning        bool       `json:"scanning"`
 	Locked          bool       `json:"locked"` // beyond the plan's account limit: kept, not scanned
+	// CostExplorer says whether CostMap Pro reads what AWS billed an AWS account (opt-in); GCPBillingTable is the
+	// Cloud Billing export table of a Google Cloud account (empty: off).
+	CostExplorer    bool   `json:"cost_explorer,omitempty"`
+	GCPBillingTable string `json:"gcp_billing_table,omitempty"`
 	// LastError is the message of the last scan of the account when that scan failed since CostMap was started;
 	// empty otherwise. The stored scan, if any, is then an older one.
 	LastError string `json:"last_error,omitempty"`
@@ -192,7 +202,7 @@ func (s *Server) accountViews(cfg config.File, plan license.Plan, scans []*model
 	out := make([]accountView, 0, len(cfg.Accounts))
 	for _, a := range cfg.Accounts {
 		v := accountView{ID: a.ID, Name: a.Name, Provider: a.Provider, AWSProfile: a.AWSProfile, GCPProject: a.GCPProject, GCPQuotaProject: a.GCPQuotaProject,
-			Scanning: scanning[a.ID], Locked: locked[a.ID], LastError: failed[a.ID]}
+			CostExplorer: a.CostExplorer, GCPBillingTable: a.GCPBillingTable, Scanning: scanning[a.ID], Locked: locked[a.ID], LastError: failed[a.ID]}
 		if sc := latest[a.ID]; sc != nil {
 			t := sc.Finished
 			v.LastScan = &t
@@ -766,7 +776,21 @@ func (s *Server) getFindings(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	tree := view.Build(scans, opt)
+	writeJSON(w, http.StatusOK, s.findingsOf(scans, opt, view.Build(scans, opt)))
+}
+
+// findingsView is the answer of GET /api/findings.
+type findingsView struct {
+	Findings     []findingRow `json:"findings"`
+	SavingTotal  *view.Money  `json:"saving_total"`
+	SavingTotals []view.Money `json:"saving_totals,omitempty"`
+	Checked      []string     `json:"checked"`
+	NotChecked   []string     `json:"not_checked"`
+}
+
+// findingsOf builds the findings of the latest scans with the amounts of tree (the tree of the same scans in the
+// currency of opt): the answer of GET /api/findings, and the findings of the report for all accounts.
+func (s *Server) findingsOf(scans []*model.Scan, opt view.Options, tree *view.Tree) findingsView {
 	treeRows := tree.ResourceRows()
 	rows := []findingRow{}
 	for _, sc := range scans {
@@ -830,13 +854,7 @@ func (s *Server) getFindings(w http.ResponseWriter, r *http.Request) {
 	if len(tree.Totals.ByCurrency) > 0 {
 		savingTotals = tree.Totals.SavingParts()
 	}
-	writeJSON(w, http.StatusOK, struct {
-		Findings     []findingRow `json:"findings"`
-		SavingTotal  *view.Money  `json:"saving_total"`
-		SavingTotals []view.Money `json:"saving_totals,omitempty"`
-		Checked      []string     `json:"checked"`
-		NotChecked   []string     `json:"not_checked"`
-	}{rows, tree.Totals.Saving, savingTotals, checked, notChecked})
+	return findingsView{rows, tree.Totals.Saving, savingTotals, checked, notChecked}
 }
 
 type gapRow struct {

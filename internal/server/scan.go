@@ -261,6 +261,11 @@ func (s *Server) scanAccount(ctx context.Context, a config.Account, opt provider
 	if scan.Finished.IsZero() {
 		scan.Finished = s.d.Now()
 	}
+	// Billed vs estimate (CostMap Pro): what the provider billed, where the account allows the read.
+	s.readBilled(ctx, a, scan, secret)
+	if ctx.Err() != nil {
+		return cancelledEvent(a.ID)
+	}
 	RedactScan(scan, secret)
 	if s.d.OnScan != nil {
 		s.d.OnScan(scan)

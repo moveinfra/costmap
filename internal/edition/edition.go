@@ -13,9 +13,11 @@ import (
 	"fmt"
 
 	"github.com/moveinfra/costmap/internal/advice"
+	"github.com/moveinfra/costmap/internal/billed"
 	"github.com/moveinfra/costmap/internal/config"
 	"github.com/moveinfra/costmap/internal/license"
 	"github.com/moveinfra/costmap/internal/provider"
+	"github.com/moveinfra/costmap/internal/report"
 )
 
 // Names of the editions, as GET /api/state reports them in "edition".
@@ -45,6 +47,11 @@ type Edition interface {
 	CheckScan(ctx context.Context, acct config.Account, id provider.Identity) error
 	// Advisor is the AI advisor, or nil when this edition has none.
 	Advisor() advice.API
+	// Billed reads billed amounts on a scan and compares them with the estimate ("Billed vs estimate"), or is nil
+	// when this edition has none.
+	Billed() billed.API
+	// Report writes the report for all accounts, or is nil when this edition has none.
+	Report() report.API
 	// Install stores a licence key and returns the plan it grants. The open edition refuses with a *Refusal.
 	Install(ctx context.Context, key string) (license.Plan, error)
 	// Remove deletes the stored licence key. The open edition refuses with a *Refusal.
@@ -60,6 +67,9 @@ type Options struct {
 	// Identify checks an account's credentials with its provider (provider.Provider.Check). The open edition does
 	// not use it.
 	Identify func(ctx context.Context, acct config.Account) (provider.Identity, error)
+	// Secret resolves config.Account.SecretRef to the token of a token provider (UpCloud), as the providers do, for
+	// an edition that reads billed amounts. The open edition does not use it.
+	Secret func(ref string) (string, error)
 }
 
 // Refusal is the error of an edition that does not allow something: the account limit of the plan, or a part of
@@ -130,6 +140,8 @@ func (e openEdition) CheckAdd(ctx context.Context, acct config.Account, _ provid
 
 func (openEdition) CheckScan(context.Context, config.Account, provider.Identity) error { return nil }
 func (openEdition) Advisor() advice.API                                                { return nil }
+func (openEdition) Billed() billed.API                                                 { return nil }
+func (openEdition) Report() report.API                                                 { return nil }
 
 func (openEdition) Install(context.Context, string) (license.Plan, error) {
 	return license.Plan{}, NotInOpen("Licence keys are")

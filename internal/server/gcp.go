@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"strings"
 
+	"github.com/moveinfra/costmap/internal/billed"
 	"github.com/moveinfra/costmap/internal/gcp"
 )
 
@@ -32,14 +33,26 @@ func (s *Server) gcpLoginStart(w http.ResponseWriter, r *http.Request) {
 }
 
 // accountUpdate is the body of PUT /api/accounts/{id}: the settings of an account that can change after it was
-// added. Only the quota project of a Google Cloud account for now.
+// added. The quota project of a Google Cloud account; and, in CostMap Pro, whether the billed amounts of an AWS account
+// are read from Cost Explorer and the Cloud Billing export table of a Google Cloud account. A field that is left out
+// keeps its value.
 type accountUpdate struct {
 	GCPQuotaProject *string `json:"gcp_quota_project"`
+	CostExplorer    *bool   `json:"cost_explorer"`
+	GCPBillingTable *string `json:"gcp_billing_table"`
 }
 
 func (s *Server) updateAccount(w http.ResponseWriter, r *http.Request) {
 	var req accountUpdate
 	if !decode(w, r, &req) {
+		return
+	}
+	if req.GCPQuotaProject == nil && req.CostExplorer == nil && req.GCPBillingTable == nil {
+		fail(w, http.StatusBadRequest, "bad_request", "Nothing to change.")
+		return
+	}
+	if (req.CostExplorer != nil || req.GCPBillingTable != nil) && s.d.Edition.Billed() == nil {
+		fail(w, http.StatusPaymentRequired, "license_required", billedNotInOpen)
 		return
 	}
 	id := r.PathValue("id")
@@ -57,20 +70,37 @@ func (s *Server) updateAccount(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	acct := &cfg.Accounts[idx]
-	if req.GCPQuotaProject == nil || acct.Provider != gcpProvider {
-		fail(w, http.StatusBadRequest, "bad_request", "Only the quota project of a Google Cloud account can be changed.")
+	if (req.GCPQuotaProject != nil || req.GCPBillingTable != nil) && acct.Provider != gcpProvider {
+		fail(w, http.StatusBadRequest, "bad_request", "The quota project and the billing export table belong to Google Cloud accounts.")
 		return
 	}
-	q := strings.TrimSpace(*req.GCPQuotaProject)
-	if q != "" && !gcpProjectRE.MatchString(q) {
-		fail(w, http.StatusBadRequest, "bad_request", "Enter the quota project as a Google Cloud project id, or leave it empty.")
+	if req.CostExplorer != nil && acct.Provider != awsProvider {
+		fail(w, http.StatusBadRequest, "bad_request", "Cost Explorer belongs to AWS accounts.")
 		return
 	}
-	acct.GCPQuotaProject = q
+	if req.GCPQuotaProject != nil {
+		q := strings.TrimSpace(*req.GCPQuotaProject)
+		if q != "" && !gcpProjectRE.MatchString(q) {
+			fail(w, http.StatusBadRequest, "bad_request", "Enter the quota project as a Google Cloud project id, or leave it empty.")
+			return
+		}
+		acct.GCPQuotaProject = q
+	}
+	if req.GCPBillingTable != nil {
+		t := strings.TrimSpace(*req.GCPBillingTable)
+		if t != "" && !billed.ValidTable(t) {
+			fail(w, http.StatusBadRequest, "bad_request", "Enter the export table as project.dataset.table (for example my-project.billing.gcp_billing_export_v1_0123AB_4567CD_89EF01), or leave it empty.")
+			return
+		}
+		acct.GCPBillingTable = t
+	}
+	if req.CostExplorer != nil {
+		acct.CostExplorer = *req.CostExplorer
+	}
 	if err := s.d.Store.SaveConfig(cfg); err != nil {
 		fail(w, http.StatusInternalServerError, "failed", "The account could not be saved: "+err.Error())
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]accountView{"account": {ID: acct.ID, Name: acct.Name, Provider: acct.Provider,
-		GCPProject: acct.GCPProject, GCPQuotaProject: acct.GCPQuotaProject}})
+		GCPProject: acct.GCPProject, GCPQuotaProject: acct.GCPQuotaProject, CostExplorer: acct.CostExplorer, GCPBillingTable: acct.GCPBillingTable}})
 }

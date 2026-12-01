@@ -543,6 +543,8 @@ func (s *Server) newRoutes() http.Handler {
 	mux.HandleFunc("POST /api/advisor/resource", s.advisorResourceRun)
 	mux.HandleFunc("POST /api/data/delete", s.deleteData)
 	mux.HandleFunc("PUT /api/accounts/{id}", s.updateAccount)
+	mux.HandleFunc("GET /api/billed", s.getBilled)
+	mux.HandleFunc("GET /api/report", s.getReport)
 	mux.HandleFunc("GET /api/gcp/login", s.gcpLoginStatus)
 	mux.HandleFunc("POST /api/gcp/login", s.gcpLoginStart)
 	s.awsSetupRoutes(mux)

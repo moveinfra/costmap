@@ -243,4 +243,59 @@ type Scan struct {
 	// in the inventory that was read ("billed this month, not in the scanned inventory"). The view shows the two in
 	// separate groups; both add to the billed amount only.
 	Unseen []Resource `json:"unseen,omitempty"`
+	// BilledReport is what the provider says it billed the account per service, for the running month so far and
+	// the month before, read by CostMap Pro on a scan where the account allows it. These are the provider's numbers,
+	// never estimates: no total of CostMap includes them. Nil when nothing was read.
+	BilledReport *BilledReport `json:"billed_report,omitempty"`
+}
+
+// BilledReport is the provider's own account of what it billed, per service and month (Scan.BilledReport).
+type BilledReport struct {
+	// Source names where the numbers come from: "AWS Cost Explorer, UnblendedCost", "UpCloud billing summary",
+	// "Cloud Billing export in BigQuery".
+	Source string `json:"source"`
+	// Currency is the currency the provider reported, as it reported it. Amounts are never converted here.
+	Currency string `json:"currency"`
+	// Credits says how credits are treated in Services and Total: CreditsExcluded (amounts before credits; the
+	// credits are in Month.Credits), CreditsIncluded (after credits) or CreditsNone (the source has no credits).
+	Credits string `json:"credits"`
+	// Months holds the running month (Partial) and the month before, oldest first.
+	Months []BilledMonth `json:"months,omitempty"`
+	// Read is when the numbers were read.
+	Read time.Time `json:"read"`
+	// BytesScanned is what the BigQuery query read (Google Cloud), as its dry run reported it; 0 elsewhere.
+	BytesScanned int64 `json:"bytes_scanned,omitempty"`
+	// Problem says why nothing (or not everything) could be read, with what to do; Link is the console page that
+	// fixes it, where there is one. A report with a Problem and no Months read nothing.
+	Problem string `json:"problem,omitempty"`
+	Link    string `json:"link,omitempty"`
+	// Notes are facts about the numbers that the comparison shows.
+	Notes []string `json:"notes,omitempty"`
+}
+
+// How a BilledReport treats credits.
+const (
+	CreditsExcluded = "excluded" // amounts before credits; credits are reported separately
+	CreditsIncluded = "included" // amounts after credits
+	CreditsNone     = "none"     // the source reports no credits
+)
+
+// BilledMonth is the billed amount of one month, per service, as the provider reported it.
+type BilledMonth struct {
+	Period  string `json:"period"`            // "2026-11"
+	Partial bool   `json:"partial,omitempty"` // the running month: billed so far
+	// Total is the sum of Services (before or after credits, as BilledReport.Credits says).
+	Total Micros `json:"total_micro"`
+	// Credits is the sum of the credits of the month, a negative amount or zero; only with CreditsExcluded.
+	Credits  Micros          `json:"credits_micro,omitempty"`
+	Services []BilledService `json:"services,omitempty"`
+}
+
+// BilledService is the billed amount of one service (AWS SERVICE dimension, Google Cloud service.description,
+// UpCloud billing category) in one month.
+type BilledService struct {
+	Name   string `json:"name"`
+	Amount Micros `json:"amount_micro"`
+	// Credits is the credits of the service in that month (negative or zero), where the source names them per service.
+	Credits Micros `json:"credits_micro,omitempty"`
 }

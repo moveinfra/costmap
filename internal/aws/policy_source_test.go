@@ -5,6 +5,7 @@ import (
 	"go/parser"
 	"go/token"
 	"io/fs"
+	"os"
 	"path/filepath"
 	"regexp"
 	"sort"
@@ -221,9 +222,30 @@ func actionsInFile(fset *token.FileSet, path string, src any, actions map[string
 
 // docs/iam-policy.json is the minimal policy: it allows the actions the code can call, and nothing else. An action
 // that no code path calls must leave the policy, and an operation the code starts to call must be added to it.
+//
+// The one exception is docs/iam-policy-billed.json, the optional statement that the billed amounts of CostMap Pro
+// need (Cost Explorer, switched on per account). Its actions are called only by the code of CostMap Pro in pro/, are
+// never in the default policy, and are not called anywhere else. The public tree has no pro/, so there the optional
+// actions are called by nothing.
 func TestPolicyMatchesTheCallsInTheSource(t *testing.T) {
 	_, policy, _ := loadPolicy(t)
+	_, optional, _ := loadOptionalPolicy(t)
 	used := sourceActions(t)
+	_, err := os.Stat(filepath.Join("..", "..", "pro"))
+	hasPro := err == nil
+	for a := range optional {
+		if policy[a] {
+			t.Errorf("%s is in docs/iam-policy.json and in the optional docs/iam-policy-billed.json", a)
+		}
+		where, ok := used[a]
+		switch {
+		case !ok && hasPro:
+			t.Errorf("docs/iam-policy-billed.json allows %s, which no code path calls", a)
+		case ok && !strings.HasPrefix(filepath.ToSlash(where), "../../pro/"):
+			t.Errorf("%s of the optional statement is called outside pro/ (%s)", a, where)
+		}
+		delete(used, a)
+	}
 
 	// The derivation finds what it is known to find: an SDK call, a paginator, both load balancer generations
 	// under one prefix, a renamed action, and the request signed by hand.

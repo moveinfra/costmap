@@ -379,3 +379,9 @@ func validOrgID(s string) bool {
 	}
 	return true
 }
+
+// LoadConfig is the SDK configuration of a named profile, as a scan uses it: for CostMap Pro, which reads the billed
+// amounts of an account (Cost Explorer) with the same profile when the account allows it.
+func LoadConfig(ctx context.Context, profile string) (awssdk.Config, error) {
+	return loadConfig(ctx, profile)
+}

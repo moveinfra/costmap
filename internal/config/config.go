@@ -21,6 +21,12 @@ type Account struct {
 	// x-goog-user-project header). Empty: the quota project of the Application Default Credentials, else GCPProject.
 	// Requests made with a service-account key never carry it.
 	GCPQuotaProject string `json:"gcp_quota_project,omitempty"`
+	// CostExplorer lets CostMap Pro read what AWS billed the account (Cost Explorer GetCostAndUsage) on a scan: two
+	// requests, which AWS bills at USD 0.01 each. Off by default; the open edition never reads it.
+	CostExplorer bool `json:"cost_explorer,omitempty"`
+	// GCPBillingTable is the Cloud Billing export table in BigQuery ("project.dataset.gcp_billing_export_v1_XXXX")
+	// from which CostMap Pro reads what Google billed the project, with one read-only query per scan. Empty: off.
+	GCPBillingTable string `json:"gcp_billing_table,omitempty"`
 }
 
 // Settings are user preferences.

@@ -24,6 +24,9 @@ func TestOpenEdition(t *testing.T) {
 	if e.Advisor() != nil {
 		t.Error("the open edition has an advisor")
 	}
+	if e.Billed() != nil || e.Report() != nil {
+		t.Error("the open edition has billed vs estimate or the report for all accounts")
+	}
 	aws := config.Account{ID: "aws-1", Provider: "aws"}
 	demo := config.Account{ID: "demo-1", Provider: license.DemoProvider}
 	if err := e.CheckAdd(ctx, aws, provider.Identity{}, nil); err != nil {

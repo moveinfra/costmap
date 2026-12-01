@@ -1,0 +1,264 @@
+{
+ "account_id": "aws-1a2b3c",
+ "account_name": "prod-aws",
+ "provider": "aws",
+ "state": "ok",
+ "source": "AWS Cost Explorer, UnblendedCost",
+ "credits": "before credits",
+ "billed_currency": "USD",
+ "currency": "EUR",
+ "this_month": {
+  "period": "2026-11",
+  "partial": true,
+  "billed": {
+   "micro": 1006248848,
+   "currency": "EUR",
+   "converted": true
+  },
+  "native": {
+   "micro": 1091780000,
+   "currency": "USD"
+  }
+ },
+ "last_month": {
+  "period": "2026-10",
+  "billed": {
+   "micro": 1374460829,
+   "currency": "EUR",
+   "converted": true
+  },
+  "native": {
+   "micro": 1491290000,
+   "currency": "USD"
+  },
+  "credits": {
+   "micro": -46082949,
+   "currency": "EUR",
+   "converted": true
+  }
+ },
+ "read": "2026-11-30T09:12:00Z",
+ "estimate": {
+  "micro": 991435321,
+  "currency": "EUR",
+  "converted": true
+ },
+ "estimate_at_least": true,
+ "pct": 72,
+ "headline": "Billed last month ≈ €1,374 · CostMap estimate at least ≈ €991 (72%)",
+ "rows": [
+  {
+   "service": "Amazon Elastic Compute Cloud - Compute",
+   "last_month": {
+    "micro": 370672811,
+    "currency": "EUR",
+    "converted": true
+   },
+   "this_month": {
+    "micro": 347502304,
+    "currency": "EUR",
+    "converted": true
+   },
+   "estimate": {
+    "micro": 340173272,
+    "currency": "EUR",
+    "converted": true
+   }
+  },
+  {
+   "service": "Amazon Relational Database Service",
+   "last_month": {
+    "micro": 323870968,
+    "currency": "EUR",
+    "converted": true
+   },
+   "this_month": {
+    "micro": 304239631,
+    "currency": "EUR",
+    "converted": true
+   },
+   "estimate": {
+    "micro": 312903226,
+    "currency": "EUR",
+    "converted": true
+   }
+  },
+  {
+   "service": "EC2 - Other",
+   "last_month": {
+    "micro": 222829493,
+    "currency": "EUR",
+    "converted": true
+   },
+   "this_month": {
+    "micro": 207926267,
+    "currency": "EUR",
+    "converted": true
+   },
+   "estimate": {
+    "micro": 198304147,
+    "currency": "EUR",
+    "converted": true
+   }
+  },
+  {
+   "service": "Tax",
+   "last_month": {
+    "micro": 210423963,
+    "currency": "EUR",
+    "converted": true
+   },
+   "not_read": true
+  },
+  {
+   "service": "AWS Support (Business)",
+   "last_month": {
+    "micro": 92165899,
+    "currency": "EUR",
+    "converted": true
+   },
+   "not_read": true
+  },
+  {
+   "service": "Amazon Elastic Container Service for Kubernetes",
+   "last_month": {
+    "micro": 67281106,
+    "currency": "EUR",
+    "converted": true
+   },
+   "this_month": {
+    "micro": 64589862,
+    "currency": "EUR",
+    "converted": true
+   },
+   "estimate": {
+    "micro": 67281106,
+    "currency": "EUR",
+    "converted": true
+   }
+  },
+  {
+   "service": "Amazon Simple Storage Service",
+   "last_month": {
+    "micro": 47852535,
+    "currency": "EUR",
+    "converted": true
+   },
+   "this_month": {
+    "micro": 44516129,
+    "currency": "EUR",
+    "converted": true
+   },
+   "estimate": {
+    "micro": 41562387,
+    "currency": "EUR",
+    "converted": true
+   }
+  },
+  {
+   "service": "Amazon Elastic Load Balancing",
+   "last_month": {
+    "micro": 19631336,
+    "currency": "EUR",
+    "converted": true
+   },
+   "this_month": {
+    "micro": 18838710,
+    "currency": "EUR",
+    "converted": true
+   },
+   "estimate": {
+    "micro": 18165899,
+    "currency": "EUR",
+    "converted": true
+   }
+  },
+  {
+   "service": "AmazonCloudWatch",
+   "last_month": {
+    "micro": 9078341,
+    "currency": "EUR",
+    "converted": true
+   },
+   "this_month": {
+    "micro": 8387097,
+    "currency": "EUR",
+    "converted": true
+   },
+   "estimate": {
+    "micro": 1140719,
+    "currency": "EUR",
+    "converted": true
+   }
+  },
+  {
+   "service": "Amazon Virtual Private Cloud",
+   "last_month": {
+    "micro": 6857143,
+    "currency": "EUR",
+    "converted": true
+   },
+   "this_month": {
+    "micro": 6635945,
+    "currency": "EUR",
+    "converted": true
+   },
+   "estimate": {
+    "micro": 6728111,
+    "currency": "EUR",
+    "converted": true
+   }
+  },
+  {
+   "service": "AWS Lambda",
+   "last_month": {
+    "micro": 2875576,
+    "currency": "EUR",
+    "converted": true
+   },
+   "this_month": {
+    "micro": 2718894,
+    "currency": "EUR",
+    "converted": true
+   },
+   "estimate": {
+    "micro": 4251939,
+    "currency": "EUR",
+    "converted": true
+   }
+  },
+  {
+   "service": "AWS Key Management Service",
+   "last_month": {
+    "micro": 921659,
+    "currency": "EUR",
+    "converted": true
+   },
+   "this_month": {
+    "micro": 894009,
+    "currency": "EUR",
+    "converted": true
+   },
+   "estimate": {
+    "micro": 921659,
+    "currency": "EUR",
+    "converted": true
+   }
+  },
+  {
+   "service": "Amazon EC2 Container Registry (ECR)",
+   "estimate": {
+    "micro": 2857,
+    "currency": "EUR",
+    "converted": true
+   }
+  }
+ ],
+ "notes": [
+  "Billed amounts come from AWS Cost Explorer, UnblendedCost, in USD, before credits. They are the provider's numbers, not estimates, and are never added to CostMap's totals.",
+  "The estimate is a monthly run rate at list prices of what the scan found now. A bill also holds what CostMap does not read (data transfer, requests, support, tax), resources that ran part of the month, and discounts.",
+  "Credits and refunds are shown on their own line of each month and are not taken off the services.",
+  "The billed amounts are converted from USD to EUR for display only (≈), at 1 EUR = 1.0850 USD, ECB reference rate of 2026-11-27.",
+  "AWS states the running month as an estimate until the month is closed."
+ ]
+}

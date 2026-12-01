@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security issue
+    url: https://github.com/moveinfra/costmap/security/advisories/new
+    about: Report vulnerabilities privately, not in a public issue.
+  - name: Question or idea
+    url: https://github.com/moveinfra/costmap/discussions
+    about: Ask in Discussions.
+  - name: Moving to an EU cloud?
+    url: https://moveinfra.eu/?ref=github#call
+    about: Book a free call with MoveInfra.

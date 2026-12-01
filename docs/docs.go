@@ -13,3 +13,9 @@ var IAMPolicy string
 //
 //go:embed gcp-permissions.json
 var GCPPermissions string
+
+// IAMPolicyBilled is the optional statement for the billed amounts of CostMap Pro: ce:GetCostAndUsage, needed only
+// when an AWS account has "Read billed amounts from Cost Explorer" switched on. It is not part of IAMPolicy.
+//
+//go:embed iam-policy-billed.json
+var IAMPolicyBilled string

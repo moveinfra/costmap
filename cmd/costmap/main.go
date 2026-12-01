@@ -26,6 +26,7 @@ import (
 	"github.com/moveinfra/costmap/internal/advice"
 	awsp "github.com/moveinfra/costmap/internal/aws"
 	"github.com/moveinfra/costmap/internal/awssetup"
+	"github.com/moveinfra/costmap/internal/billed"
 	"github.com/moveinfra/costmap/internal/config"
 	"github.com/moveinfra/costmap/internal/edition"
 	"github.com/moveinfra/costmap/internal/eucompare"
@@ -74,8 +75,11 @@ Usage:
   costmap accounts add gcp --project PROJECT_ID [--credentials KEY_FILE] [--quota-project PROJECT_ID] [--name LABEL]
                                   Google Cloud: Application Default Credentials (gcloud auth
                                   application-default login), or a service-account key file
-  costmap accounts set ID --quota-project PROJECT_ID
-                                  Google Cloud: change the quota project of an account ("" for the default)
+  costmap accounts set ID [--quota-project PROJECT_ID] [--cost-explorer on|off] [--billing-table TABLE]
+                                  Google Cloud: change the quota project of an account ("" for the default).
+                                  CostMap Pro: read what AWS billed from Cost Explorer on each scan (off by
+                                  default; about $0.02 per scan, billed by AWS), or what Google billed from
+                                  the Cloud Billing export table PROJECT.DATASET.TABLE in BigQuery ("" for off)
   costmap accounts remove ID
   costmap scan [--account ID] [--metrics all|cost|off] [--regions a,b] [--refresh-prices]
   costmap tree [--currency EUR|USD|native] [--account ID] [--depth N] [--show-free] [--no-color]
@@ -89,10 +93,13 @@ Usage:
                                   Price Index built into CostMap (nothing is fetched)
   costmap json                    export the latest scans: the tree and the scans, as "Export JSON" of the page
   costmap csv | lines             export one row per cost line, as CSV or as JSON
+  costmap billed [--account ID]   CostMap Pro: what the providers billed this month so far and last month,
+                                  next to CostMap's estimate, by service
   costmap advise [--no-redact] [--model ID] [--yes]     CostMap Pro: ask the AI advisor about the latest scans
   costmap license show | install KEY | remove     show the edition and plan; keys are for CostMap Pro
-  costmap policy [gcp]            print the read-only AWS policy CostMap needs, or with "gcp" the read-only
-                                  Google Cloud role, for "gcloud iam roles create"
+  costmap policy [gcp|billed]     print the read-only AWS policy CostMap needs, with "gcp" the read-only
+                                  Google Cloud role, for "gcloud iam roles create", or with "billed" the
+                                  optional AWS statement for the billed amounts of CostMap Pro
   costmap version
 
 All amounts are estimates at public list prices unless marked "billed". Scans stay on this computer. The only
@@ -133,6 +140,10 @@ func run(args []string, out, errw io.Writer) int {
 			fmt.Fprint(out, docs.GCPPermissions)
 			return exitOK
 		}
+		if len(args) > 0 && args[0] == "billed" {
+			fmt.Fprint(out, docs.IAMPolicyBilled)
+			return exitOK
+		}
 		fmt.Fprint(out, docs.IAMPolicy)
 		return exitOK
 	case "demo":
@@ -160,6 +171,8 @@ func run(args []string, out, errw io.Writer) int {
 		return a.cmdExport(cmd, args, out, errw)
 	case "compare":
 		return a.cmdCompare(args, out, errw)
+	case "billed":
+		return a.cmdBilled(args, out, errw)
 	case "advise":
 		return a.cmdAdvise(args, out, errw)
 	case "license", "licence":
@@ -196,7 +209,7 @@ func open(dir string, demo bool) (*app, error) {
 		cache = filepath.Join(base, "costmap")
 	}
 	a := &app{st: st, cacheDir: cache, demo: demo, in: os.Stdin}
-	a.ed = newEdition(edition.Options{DataDir: st.Dir(), Demo: demo, Version: version, Identify: a.identify})
+	a.ed = newEdition(edition.Options{DataDir: st.Dir(), Demo: demo, Version: version, Identify: a.identify, Secret: a.secret})
 	a.rates = func(ctx context.Context) fx.Rates { return fx.Load(ctx, a.cacheDir) }
 	if demo {
 		a.cacheDir = filepath.Join(st.Dir(), "cache")
@@ -230,6 +243,15 @@ func (a *app) identify(ctx context.Context, acct config.Account) (provider.Ident
 	ctx, cancel := context.WithTimeout(ctx, time.Minute)
 	defer cancel()
 	return p.Check(ctx, acct)
+}
+
+// secret resolves the secret reference of a token provider as the providers do (upcloud.New(a.check.Get)), for an
+// edition that reads billed amounts.
+func (a *app) secret(ref string) (string, error) {
+	if a.check != nil {
+		return a.check.Get(ref)
+	}
+	return secrets.Get(ref)
 }
 
 // secretOf returns the stored secret of an account, to remove it from error texts. It is empty for an account
@@ -746,6 +768,17 @@ func (a *app) cmdScan(args []string, out, errw io.Writer) int {
 			fmt.Fprintf(errw, "%s: scan failed: %s\n", clean(acct.Name), clean(secrets.Redact(err.Error(), secret)))
 			failed++
 			continue
+		}
+		// Billed vs estimate (CostMap Pro): what the provider billed, where the account allows the read.
+		if b := a.ed.Billed(); b != nil {
+			b.Read(ctx, acct, scan, func(e provider.Event) {
+				if e.Status == "denied" || e.Status == "failed" {
+					fmt.Fprintf(errw, "  %s: %s %s\n", clean(e.Scope), e.Status, clean(secrets.Redact(e.Message, secret)))
+				}
+			})
+			if ctx.Err() != nil {
+				break
+			}
 		}
 		server.RedactScan(scan, secret)
 		findings.Annotate(scan, time.Now())
@@ -1340,9 +1373,11 @@ func (a *app) cmdLicense(args []string, out, errw io.Writer) int {
 	return exitUsage
 }
 
-// accountSet changes what can change after an account was added: the quota project of a Google Cloud account.
+// accountSet changes what can change after an account was added: the quota project of a Google Cloud account, and
+// in CostMap Pro whether the billed amounts of an AWS account are read from Cost Explorer and the Cloud Billing
+// export table of a Google Cloud account.
 func (a *app) accountSet(args []string, cfg config.File, out, errw io.Writer) int {
-	const use = "usage: costmap accounts set ID --quota-project PROJECT_ID"
+	const use = "usage: costmap accounts set ID [--quota-project PROJECT_ID] [--cost-explorer on|off] [--billing-table TABLE]"
 	if len(args) < 1 || strings.HasPrefix(args[0], "-") {
 		fmt.Fprintln(errw, use)
 		return exitUsage
@@ -1351,36 +1386,119 @@ func (a *app) accountSet(args []string, cfg config.File, out, errw io.Writer) in
 	fs := flag.NewFlagSet("accounts set", flag.ContinueOnError)
 	fs.SetOutput(errw)
 	quota := fs.String("quota-project", "", "Google Cloud: the project requests with user credentials are counted against (empty: the default)")
+	ce := fs.String("cost-explorer", "", "AWS, CostMap Pro: on or off. "+billed.CostExplorerSetting)
+	table := fs.String("billing-table", "", "Google Cloud, CostMap Pro: "+billed.BillingTableSetting+" (empty: off)")
 	if err := fs.Parse(args[1:]); err != nil {
 		return exitUsage
 	}
-	set := false
-	fs.Visit(func(f *flag.Flag) { set = set || f.Name == "quota-project" })
-	if !set || fs.NArg() > 0 || (*quota != "" && !gcpProjectRE.MatchString(*quota)) {
+	set := map[string]bool{}
+	fs.Visit(func(f *flag.Flag) { set[f.Name] = true })
+	*table = strings.TrimSpace(*table)
+	ceValue := strings.ToLower(strings.TrimSpace(*ce))
+	if len(set) == 0 || fs.NArg() > 0 || (*quota != "" && !gcpProjectRE.MatchString(*quota)) ||
+		(set["cost-explorer"] && ceValue != "on" && ceValue != "off") || (*table != "" && !billed.ValidTable(*table)) {
 		fmt.Fprintln(errw, use)
 		return exitUsage
+	}
+	if (set["cost-explorer"] || set["billing-table"]) && a.ed.Billed() == nil {
+		fmt.Fprintln(errw, "costmap:", edition.NotInOpen("Billed vs estimate is"))
+		return exitLicence
 	}
 	for i := range cfg.Accounts {
 		ac := &cfg.Accounts[i]
 		if ac.ID != id {
 			continue
 		}
-		if ac.Provider != "gcp" {
+		if (set["quota-project"] || set["billing-table"]) && ac.Provider != "gcp" {
 			fmt.Fprintf(errw, "costmap: %s is not a Google Cloud account\n", id)
 			return exitFail
 		}
-		ac.GCPQuotaProject = *quota
+		if set["cost-explorer"] && ac.Provider != "aws" {
+			fmt.Fprintf(errw, "costmap: %s is not an AWS account\n", id)
+			return exitFail
+		}
+		if set["quota-project"] {
+			ac.GCPQuotaProject = *quota
+		}
+		if set["billing-table"] {
+			ac.GCPBillingTable = *table
+		}
+		if set["cost-explorer"] {
+			ac.CostExplorer = ceValue == "on"
+		}
 		if err := a.st.SaveConfig(cfg); err != nil {
 			fmt.Fprintln(errw, "costmap:", err)
 			return exitFail
 		}
-		if *quota == "" {
+		switch {
+		case set["quota-project"] && *quota == "":
 			fmt.Fprintf(out, "%s: requests with user credentials are counted against the default quota project again.\n", id)
-		} else {
+		case set["quota-project"]:
 			fmt.Fprintf(out, "%s: requests with user credentials are counted against %s. The next scan reads the prices again.\n", id, *quota)
+		}
+		switch {
+		case set["cost-explorer"] && ac.CostExplorer:
+			fmt.Fprintf(out, "%s: each scan reads the billed amounts from Cost Explorer: two requests, about $0.02, billed by AWS. The profile needs ce:GetCostAndUsage (costmap policy billed).\n", id)
+		case set["cost-explorer"]:
+			fmt.Fprintf(out, "%s: Cost Explorer is not read.\n", id)
+		}
+		switch {
+		case set["billing-table"] && ac.GCPBillingTable != "":
+			fmt.Fprintf(out, "%s: each scan runs one read-only query of %s (a dry run first). It needs bigquery.jobs.create in the project the query runs in and bigquery.tables.getData on the table.\n", id, ac.GCPBillingTable)
+		case set["billing-table"]:
+			fmt.Fprintf(out, "%s: the billing export is not read.\n", id)
 		}
 		return exitOK
 	}
 	fmt.Fprintf(errw, "costmap: no account with id %q\n", id)
 	return exitFail
+}
+
+// cmdBilled prints "Billed vs estimate" of the accounts (CostMap Pro): what each provider billed this month so far
+// and last month, next to CostMap's estimate, by service, from the latest scans. The open edition says where to get it.
+func (a *app) cmdBilled(args []string, out, errw io.Writer) int {
+	fs := flag.NewFlagSet("billed", flag.ContinueOnError)
+	fs.SetOutput(errw)
+	only := fs.String("account", "", "only this account id")
+	if err := fs.Parse(args); err != nil {
+		return exitUsage
+	}
+	if fs.NArg() > 0 {
+		return unexpected(errw, "billed", fs.Arg(0))
+	}
+	b := a.ed.Billed()
+	if b == nil {
+		fmt.Fprintln(errw, "costmap:", edition.NotInOpen("Billed vs estimate is"))
+		return exitLicence
+	}
+	cfg := a.st.Config()
+	if *only != "" && !hasAccount(cfg.Accounts, *only) {
+		fmt.Fprintf(errw, "costmap: no account with id %q\n", *only)
+		return exitFail
+	}
+	scans := a.st.LatestScans()
+	opt := a.viewOptions(scans, "", "")
+	tree := view.Build(scans, opt)
+	shown := 0
+	for _, acct := range cfg.Accounts {
+		if *only != "" && acct.ID != *only {
+			continue
+		}
+		var latest *model.Scan
+		for _, sc := range scans {
+			if sc != nil && sc.AccountID == acct.ID {
+				latest = sc
+			}
+		}
+		if shown > 0 {
+			fmt.Fprintln(out)
+		}
+		render.BilledText(out, b.Compare(acct, latest, tree, opt))
+		shown++
+	}
+	if shown == 0 {
+		fmt.Fprintln(errw, "No account connected yet.")
+		return exitFail
+	}
+	return exitOK
 }

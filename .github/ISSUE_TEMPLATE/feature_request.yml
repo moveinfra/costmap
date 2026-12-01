@@ -1,0 +1,16 @@
+name: Feature request
+description: A resource type, a cloud or a view you need.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need, and why?
+      description: The problem first, then your idea. Example: "Our bill has Cloud Run, CostMap does not show it."
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Cloud
+      options: [AWS, Google Cloud, UpCloud, Azure, Hetzner, Scaleway, OVHcloud, DigitalOcean, Other, Not provider-specific]

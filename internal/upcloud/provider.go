@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"net/url"
 	"strings"
 	"time"
 
@@ -416,4 +417,34 @@ func (r *run) transfer() {
 		r.scan.Notes = append(r.scan.Notes, note)
 		return 0, nil
 	})
+}
+
+// NewAt returns the UpCloud provider for another address of the API (without "/1.3"): for tests of other packages
+// against an httptest server.
+func NewAt(secret func(ref string) (string, error), baseURL string) *Provider {
+	p := newProvider(secret)
+	p.baseURL = baseURL
+	p.retryWait = time.Millisecond
+	return p
+}
+
+// BillingSummary reads GET /1.3/account/billing/summary/{period} ("2026-11") of an account and returns the answer as
+// it came, for CostMap Pro, which compares the billed amounts per category with the estimate. It is a GET through
+// the same client as a scan: the token is read once and kept only for this call.
+func (p *Provider) BillingSummary(ctx context.Context, acct config.Account, period string) ([]byte, error) {
+	c, err := p.client(acct)
+	if err != nil {
+		return nil, err
+	}
+	var raw []byte
+	if err := c.get(ctx, "/1.3/account/billing/summary/"+url.PathEscape(period), nil, (*rawJSON)(&raw)); err != nil {
+		switch statusOf(err) {
+		case http.StatusUnauthorized:
+			return nil, errAuth
+		case http.StatusForbidden:
+			return nil, fmt.Errorf("upcloud: %w; the token has no billing access", err)
+		}
+		return nil, fmt.Errorf("upcloud: %w", err)
+	}
+	return raw, nil
 }

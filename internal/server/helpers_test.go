@@ -20,12 +20,14 @@ import (
 	"github.com/zalando/go-keyring"
 
 	"github.com/moveinfra/costmap/internal/advice"
+	"github.com/moveinfra/costmap/internal/billed"
 	"github.com/moveinfra/costmap/internal/config"
 	"github.com/moveinfra/costmap/internal/edition"
 	"github.com/moveinfra/costmap/internal/fx"
 	"github.com/moveinfra/costmap/internal/license"
 	"github.com/moveinfra/costmap/internal/model"
 	"github.com/moveinfra/costmap/internal/provider"
+	"github.com/moveinfra/costmap/internal/report"
 	"github.com/moveinfra/costmap/internal/secrets"
 	"github.com/moveinfra/costmap/internal/store"
 )
@@ -212,6 +214,9 @@ type fakeEdition struct {
 	scanErr error      // the answer of CheckScan; guarded by e.mu
 	// onAdd, when set, is asked by CheckAdd after the account limit, as the registration of the official build is.
 	onAdd func(acct config.Account) error
+	// billed and report are the parts of CostMap Pro the tests give the edition; nil: none.
+	billed *fakeBilled
+	report *fakeReport
 }
 
 func (f *fakeEdition) Name() string { return edition.Official }
@@ -239,6 +244,20 @@ func (f *fakeEdition) CheckScan(context.Context, config.Account, provider.Identi
 }
 
 func (f *fakeEdition) Advisor() advice.API { return f.adv }
+
+func (f *fakeEdition) Billed() billed.API {
+	if f.billed == nil {
+		return nil
+	}
+	return f.billed
+}
+
+func (f *fakeEdition) Report() report.API {
+	if f.report == nil {
+		return nil
+	}
+	return f.report
+}
 
 func (f *fakeEdition) Install(_ context.Context, key string) (license.Plan, error) {
 	if key != "CM1.good.key" {

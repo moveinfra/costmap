@@ -1,0 +1,106 @@
+{
+ "account_id": "upcloud-9f8e7d",
+ "account_name": "upcloud-main",
+ "provider": "upcloud",
+ "state": "ok",
+ "source": "UpCloud billing summary",
+ "credits": "the source lists no credits",
+ "billed_currency": "EUR",
+ "currency": "EUR",
+ "this_month": {
+  "period": "2026-11",
+  "partial": true,
+  "billed": {
+   "micro": 250810000,
+   "currency": "EUR"
+  },
+  "native": {
+   "micro": 250810000,
+   "currency": "EUR"
+  }
+ },
+ "last_month": {
+  "period": "2026-10",
+  "billed": {
+   "micro": 259460000,
+   "currency": "EUR"
+  },
+  "native": {
+   "micro": 259460000,
+   "currency": "EUR"
+  }
+ },
+ "read": "2026-11-30T09:12:00Z",
+ "estimate": {
+  "micro": 256845600,
+  "currency": "EUR"
+ },
+ "pct": 99,
+ "headline": "Billed last month €259 · CostMap estimate €257 (99%)",
+ "rows": [
+  {
+   "service": "Managed Databases",
+   "last_month": {
+    "micro": 120020000,
+    "currency": "EUR"
+   },
+   "this_month": {
+    "micro": 116020000,
+    "currency": "EUR"
+   },
+   "estimate": {
+    "micro": 120024000,
+    "currency": "EUR"
+   }
+  },
+  {
+   "service": "Servers",
+   "last_month": {
+    "micro": 80640000,
+    "currency": "EUR"
+   },
+   "this_month": {
+    "micro": 77950000,
+    "currency": "EUR"
+   },
+   "estimate": {
+    "micro": 78019200,
+    "currency": "EUR"
+   }
+  },
+  {
+   "service": "Storage",
+   "last_month": {
+    "micro": 55800000,
+    "currency": "EUR"
+   },
+   "this_month": {
+    "micro": 53940000,
+    "currency": "EUR"
+   },
+   "estimate": {
+    "micro": 55800000,
+    "currency": "EUR"
+   }
+  },
+  {
+   "service": "Networks",
+   "last_month": {
+    "micro": 3000000,
+    "currency": "EUR"
+   },
+   "this_month": {
+    "micro": 2900000,
+    "currency": "EUR"
+   },
+   "estimate": {
+    "micro": 3002400,
+    "currency": "EUR"
+   }
+  }
+ ],
+ "notes": [
+  "Billed amounts come from UpCloud billing summary, in EUR, the source lists no credits. They are the provider's numbers, not estimates, and are never added to CostMap's totals.",
+  "The estimate is a monthly run rate at list prices of what the scan found now. A bill also holds what CostMap does not read (data transfer, requests, support, tax), resources that ran part of the month, and discounts."
+ ]
+}

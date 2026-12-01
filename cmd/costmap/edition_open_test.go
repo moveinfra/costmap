@@ -108,3 +108,20 @@ func TestOpenEditionContactsNobody(t *testing.T) {
 		}
 	}
 }
+
+// Billed vs estimate is a part of CostMap Pro: the command and its switches say so with exit code 4 and store nothing.
+func TestOpenEditionBilled(t *testing.T) {
+	a, _ := testApp(t)
+	setAccounts(t, a, config.Account{ID: "aws-1", Name: "One", Provider: "aws", AWSProfile: "p"})
+	billedCmd := func(args []string, o, e *bytes.Buffer) int { return a.cmdBilled(args, o, e) }
+	if code, _, errw := runCmd(billedCmd); code != exitLicence || !strings.Contains(errw, "Billed vs estimate is not available in the open edition") || !strings.Contains(errw, edition.ProURL) {
+		t.Errorf("billed: %d %q", code, errw)
+	}
+	accts := func(args []string, o, e *bytes.Buffer) int { return a.cmdAccounts(args, o, e) }
+	if code, _, _ := runCmd(accts, "set", "aws-1", "--cost-explorer", "on"); code != exitLicence || a.st.Config().Accounts[0].CostExplorer {
+		t.Errorf("set --cost-explorer: %d", code)
+	}
+	if code, _, _ := runCmd(accts, "set", "aws-1", "--cost-explorer", "maybe"); code != exitUsage {
+		t.Errorf("set --cost-explorer maybe: %d", code)
+	}
+}

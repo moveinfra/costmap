@@ -1,0 +1,122 @@
+{
+ "account_id": "upcloud-9f8e7d",
+ "account_name": "upcloud-main",
+ "provider": "upcloud",
+ "state": "ok",
+ "source": "UpCloud billing summary",
+ "credits": "the source lists no credits",
+ "billed_currency": "EUR",
+ "currency": "USD",
+ "this_month": {
+  "period": "2026-11",
+  "partial": true,
+  "billed": {
+   "micro": 272128850,
+   "currency": "USD",
+   "converted": true
+  },
+  "native": {
+   "micro": 250810000,
+   "currency": "EUR"
+  }
+ },
+ "last_month": {
+  "period": "2026-10",
+  "billed": {
+   "micro": 281514100,
+   "currency": "USD",
+   "converted": true
+  },
+  "native": {
+   "micro": 259460000,
+   "currency": "EUR"
+  }
+ },
+ "read": "2026-11-30T09:12:00Z",
+ "estimate": {
+  "micro": 278677476,
+  "currency": "USD",
+  "converted": true
+ },
+ "pct": 99,
+ "headline": "Billed last month ≈ $282 · CostMap estimate ≈ $279 (99%)",
+ "rows": [
+  {
+   "service": "Managed Databases",
+   "last_month": {
+    "micro": 130221700,
+    "currency": "USD",
+    "converted": true
+   },
+   "this_month": {
+    "micro": 125881700,
+    "currency": "USD",
+    "converted": true
+   },
+   "estimate": {
+    "micro": 130226040,
+    "currency": "USD",
+    "converted": true
+   }
+  },
+  {
+   "service": "Servers",
+   "last_month": {
+    "micro": 87494400,
+    "currency": "USD",
+    "converted": true
+   },
+   "this_month": {
+    "micro": 84575750,
+    "currency": "USD",
+    "converted": true
+   },
+   "estimate": {
+    "micro": 84650832,
+    "currency": "USD",
+    "converted": true
+   }
+  },
+  {
+   "service": "Storage",
+   "last_month": {
+    "micro": 60543000,
+    "currency": "USD",
+    "converted": true
+   },
+   "this_month": {
+    "micro": 58524900,
+    "currency": "USD",
+    "converted": true
+   },
+   "estimate": {
+    "micro": 60543000,
+    "currency": "USD",
+    "converted": true
+   }
+  },
+  {
+   "service": "Networks",
+   "last_month": {
+    "micro": 3255000,
+    "currency": "USD",
+    "converted": true
+   },
+   "this_month": {
+    "micro": 3146500,
+    "currency": "USD",
+    "converted": true
+   },
+   "estimate": {
+    "micro": 3257604,
+    "currency": "USD",
+    "converted": true
+   }
+  }
+ ],
+ "notes": [
+  "Billed amounts come from UpCloud billing summary, in EUR, the source lists no credits. They are the provider's numbers, not estimates, and are never added to CostMap's totals.",
+  "The estimate is a monthly run rate at list prices of what the scan found now. A bill also holds what CostMap does not read (data transfer, requests, support, tax), resources that ran part of the month, and discounts.",
+  "The billed amounts are converted from EUR to USD for display only (≈), at 1 EUR = 1.0850 USD, ECB reference rate of 2026-11-27."
+ ]
+}

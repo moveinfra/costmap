@@ -633,3 +633,13 @@ details.card > summary h2 { display: inline; }
 .badge.eu { background: var(--teal-bg); border-color: var(--teal-border); color: var(--teal); }
 .pricebar .pb-range { fill: var(--s1); opacity: 0.35; }
 .notice .who { margin-top: 4px; font-weight: 600; overflow-wrap: anywhere; }
+
+/* Billed vs estimate (CostMap Pro): one line, the services behind "Details". */
+.pro-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: 1px 8px; }
+.billed-card { margin-top: 16px; }
+.billed-headline { font-size: 16px; font-weight: 600; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+.billed-details { margin-top: 8px; }
+.billed-details > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.billed-details .tablecard { margin: 8px 0; }
+.billed-details td.notread { color: var(--muted); font-style: italic; }
+.report-pro { margin: 0; }
