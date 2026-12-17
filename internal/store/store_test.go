@@ -436,3 +436,37 @@ func TestScanHistoryIsBounded(t *testing.T) {
 		t.Errorf("first scan is of %v, want the newest %v", got[0].Finished, want)
 	}
 }
+
+// The page stays open while the command line adds an account: a later save by the page must keep it and its scans.
+func TestTwoStoresOnOneDirectory(t *testing.T) {
+	page := open(t)
+	withAccounts(t, page, "one")
+	cli, err := Open(page.Dir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	withAccounts(t, cli, "one", "two")
+	if err := cli.SaveScan(scan("two", t0, 1)); err != nil {
+		t.Fatal(err)
+	}
+	if got := len(page.LatestScans()); got != 1 {
+		t.Errorf("the page sees %d scans, want 1", got)
+	}
+
+	cfg := page.Config()
+	cfg.Settings.Currency = "USD"
+	if err := page.SaveConfig(cfg); err != nil {
+		t.Fatal(err)
+	}
+	if got := len(cli.Config().Accounts); got != 2 {
+		t.Errorf("%d accounts after the page saved, want 2", got)
+	}
+	if got := len(cli.ScanHistory("two", 0)); got != 1 {
+		t.Errorf("%d scans of the new account, want 1", got)
+	}
+
+	withAccounts(t, cli, "two")
+	if _, err := os.Stat(filepath.Join(page.Dir(), scansName, "two")); err != nil {
+		t.Errorf("removing another account deleted the scans of this one: %v", err)
+	}
+}

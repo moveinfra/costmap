@@ -41,7 +41,8 @@ var accountIDRE = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$`)
 // ValidAccountID reports whether id can be used as an account id (it becomes a directory name).
 func ValidAccountID(id string) bool { return accountIDRE.MatchString(id) }
 
-// Store is the data directory. It is safe for concurrent use within one process.
+// Store is the data directory. It is safe for concurrent use within one process. The command line and the page can have
+// it open at the same time, so the config is read again before use: each sees what the other saved.
 type Store struct {
 	dir string
 
@@ -65,29 +66,46 @@ func Open(dir string) (*Store, error) {
 			return nil, err
 		}
 	}
-	b, err := os.ReadFile(s.configPath())
+	cfg, err := s.readConfig()
 	switch {
 	case errors.Is(err, fs.ErrNotExist):
 		s.cfg = config.File{Version: ConfigVersion, Accounts: []config.Account{}, Settings: config.Settings{Metrics: DefaultMetrics}}
 		return s, nil
 	case err != nil:
-		return nil, fmt.Errorf("store: read config: %w", err)
-	}
-	var cfg config.File
-	if err := json.Unmarshal(b, &cfg); err != nil {
-		return nil, fmt.Errorf("store: %s is not a valid config file: %w", s.configPath(), err)
-	}
-	if cfg.Version > ConfigVersion {
-		return nil, fmt.Errorf("store: %s was written by a newer CostMap (config version %d)", s.configPath(), cfg.Version)
-	}
-	if err := validate(cfg); err != nil {
-		return nil, fmt.Errorf("store: %s: %w", s.configPath(), err)
+		return nil, err
 	}
 	if err := os.Chmod(s.configPath(), 0o600); err != nil {
 		return nil, fmt.Errorf("store: set config permissions: %w", err)
 	}
-	s.cfg = normalise(cfg)
+	s.cfg = cfg
 	return s, nil
+}
+
+// readConfig reads and checks config.json.
+func (s *Store) readConfig() (config.File, error) {
+	b, err := os.ReadFile(s.configPath())
+	if err != nil {
+		return config.File{}, fmt.Errorf("store: read config: %w", err)
+	}
+	var cfg config.File
+	if err := json.Unmarshal(b, &cfg); err != nil {
+		return config.File{}, fmt.Errorf("store: %s is not a valid config file: %w", s.configPath(), err)
+	}
+	if cfg.Version > ConfigVersion {
+		return config.File{}, fmt.Errorf("store: %s was written by a newer CostMap (config version %d)", s.configPath(), cfg.Version)
+	}
+	if err := validate(cfg); err != nil {
+		return config.File{}, fmt.Errorf("store: %s: %w", s.configPath(), err)
+	}
+	return normalise(cfg), nil
+}
+
+// refresh picks up what another process saved. When the file cannot be read, the last good config stays in use.
+// s.mu must be held.
+func (s *Store) refresh() {
+	if cfg, err := s.readConfig(); err == nil {
+		s.cfg = cfg
+	}
 }
 
 // Dir returns the absolute path of the data directory.
@@ -100,10 +118,11 @@ func (s *Store) scansDir() string   { return filepath.Join(s.dir, scansName) }
 func (s *Store) Config() config.File {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	s.refresh()
 	return clone(s.cfg)
 }
 
-// SaveConfig validates and writes the config. Scans of accounts that are no longer in it are deleted.
+// SaveConfig validates and writes the config. The scans of the accounts it removes are deleted.
 func (s *Store) SaveConfig(cfg config.File) error {
 	if err := validate(cfg); err != nil {
 		return fmt.Errorf("store: %w", err)
@@ -118,29 +137,24 @@ func (s *Store) SaveConfig(cfg config.File) error {
 	if err := writeAtomic(s.configPath(), append(b, '\n')); err != nil {
 		return fmt.Errorf("store: write config: %w", err)
 	}
+	before := s.cfg.Accounts
 	s.cfg = cfg
-	return s.dropOrphans()
+	return s.dropRemoved(before)
 }
 
-// dropOrphans removes the scan directories of accounts that are not in the config. s.mu must be held.
-func (s *Store) dropOrphans() error {
-	entries, err := os.ReadDir(s.scansDir())
-	if errors.Is(err, fs.ErrNotExist) {
-		return nil
-	}
-	if err != nil {
-		return fmt.Errorf("store: list scans: %w", err)
-	}
+// dropRemoved deletes the scans of the accounts in before that are no longer in the config. Any other directory stays:
+// it can belong to an account that another process has just added. s.mu must be held.
+func (s *Store) dropRemoved(before []config.Account) error {
 	keep := map[string]bool{}
 	for _, a := range s.cfg.Accounts {
 		keep[a.ID] = true
 	}
 	var first error
-	for _, e := range entries {
-		if keep[e.Name()] {
+	for _, a := range before {
+		if keep[a.ID] {
 			continue
 		}
-		if err := os.RemoveAll(filepath.Join(s.scansDir(), e.Name())); err != nil && first == nil {
+		if err := os.RemoveAll(filepath.Join(s.scansDir(), a.ID)); err != nil && first == nil {
 			first = fmt.Errorf("store: delete scans of a removed account: %w", err)
 		}
 	}
@@ -168,6 +182,7 @@ func (s *Store) SaveScan(scan *model.Scan) error {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	s.refresh()
 	known := false
 	for _, a := range s.cfg.Accounts {
 		known = known || a.ID == scan.AccountID
@@ -198,6 +213,7 @@ func (s *Store) SaveScan(scan *model.Scan) error {
 func (s *Store) LatestScans() []*model.Scan {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	s.refresh()
 	out := []*model.Scan{}
 	for _, a := range s.cfg.Accounts {
 		dir := filepath.Join(s.scansDir(), a.ID)
@@ -225,6 +241,7 @@ func (s *Store) ScanHistory(accountID string, limit int) []*model.Scan {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	s.refresh()
 	known := false
 	for _, a := range s.cfg.Accounts {
 		known = known || a.ID == accountID
