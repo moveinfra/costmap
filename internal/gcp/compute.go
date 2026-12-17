@@ -123,7 +123,7 @@ type instance struct {
 
 func (r *run) readInstances() (int, error) {
 	var all []instance
-	err := r.c.pages(r.ctx, call{api: apiCompute, perm: "compute.instances.list", path: r.projectPath() + "/aggregated/instances", query: listQuery()},
+	err := r.pages(call{api: apiCompute, perm: "compute.instances.list", path: r.projectPath() + "/aggregated/instances", query: listQuery()},
 		func(raw json.RawMessage) (string, error) { return aggregated(raw, "instances", &all) })
 	if err != nil {
 		return 0, err
@@ -223,7 +223,7 @@ type disk struct {
 
 func (r *run) readDisks() (int, error) {
 	var all []disk
-	err := r.c.pages(r.ctx, call{api: apiCompute, perm: "compute.disks.list", path: r.projectPath() + "/aggregated/disks", query: listQuery()},
+	err := r.pages(call{api: apiCompute, perm: "compute.disks.list", path: r.projectPath() + "/aggregated/disks", query: listQuery()},
 		func(raw json.RawMessage) (string, error) { return aggregated(raw, "disks", &all) })
 	if err != nil {
 		return 0, err
@@ -260,12 +260,12 @@ type address struct {
 // readAddresses lists the regional and the global static addresses. Internal addresses are free and left out.
 func (r *run) readAddresses() (int, error) {
 	var all []address
-	err := r.c.pages(r.ctx, call{api: apiCompute, perm: "compute.addresses.list", path: r.projectPath() + "/aggregated/addresses", query: listQuery()},
+	err := r.pages(call{api: apiCompute, perm: "compute.addresses.list", path: r.projectPath() + "/aggregated/addresses", query: listQuery()},
 		func(raw json.RawMessage) (string, error) { return aggregated(raw, "addresses", &all) })
 	if err != nil {
 		return 0, err
 	}
-	err = r.c.pages(r.ctx, call{api: apiCompute, perm: "compute.globalAddresses.list", path: r.projectPath() + "/global/addresses", query: url.Values{"maxResults": {"500"}}},
+	err = r.pages(call{api: apiCompute, perm: "compute.globalAddresses.list", path: r.projectPath() + "/global/addresses", query: url.Values{"maxResults": {"500"}}},
 		func(raw json.RawMessage) (string, error) { return listed(raw, &all) })
 	if err != nil {
 		return 0, err
@@ -299,7 +299,7 @@ type snapshot struct {
 
 func (r *run) readSnapshots() (int, error) {
 	var all []snapshot
-	err := r.c.pages(r.ctx, call{api: apiCompute, perm: "compute.snapshots.list", path: r.projectPath() + "/global/snapshots", query: url.Values{"maxResults": {"500"}}},
+	err := r.pages(call{api: apiCompute, perm: "compute.snapshots.list", path: r.projectPath() + "/global/snapshots", query: url.Values{"maxResults": {"500"}}},
 		func(raw json.RawMessage) (string, error) { return listed(raw, &all) })
 	if err != nil {
 		return 0, err
@@ -334,12 +334,12 @@ type forwardingRule struct {
 
 func (r *run) readForwardingRules() (int, error) {
 	var all []forwardingRule
-	err := r.c.pages(r.ctx, call{api: apiCompute, perm: "compute.forwardingRules.list", path: r.projectPath() + "/aggregated/forwardingRules", query: listQuery()},
+	err := r.pages(call{api: apiCompute, perm: "compute.forwardingRules.list", path: r.projectPath() + "/aggregated/forwardingRules", query: listQuery()},
 		func(raw json.RawMessage) (string, error) { return aggregated(raw, "forwardingRules", &all) })
 	if err != nil {
 		return 0, err
 	}
-	err = r.c.pages(r.ctx, call{api: apiCompute, perm: "compute.globalForwardingRules.list", path: r.projectPath() + "/global/forwardingRules", query: url.Values{"maxResults": {"500"}}},
+	err = r.pages(call{api: apiCompute, perm: "compute.globalForwardingRules.list", path: r.projectPath() + "/global/forwardingRules", query: url.Values{"maxResults": {"500"}}},
 		func(raw json.RawMessage) (string, error) { return listed(raw, &all) })
 	if err != nil {
 		return 0, err

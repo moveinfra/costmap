@@ -28,7 +28,7 @@ type router struct {
 // readRouters lists the Cloud Routers; only the NAT gateways on them become resources (a router alone is free).
 func (r *run) readRouters() (int, error) {
 	var all []router
-	err := r.c.pages(r.ctx, call{api: apiCompute, perm: "compute.routers.list", path: r.projectPath() + "/aggregated/routers", query: listQuery()},
+	err := r.pages(call{api: apiCompute, perm: "compute.routers.list", path: r.projectPath() + "/aggregated/routers", query: listQuery()},
 		func(raw json.RawMessage) (string, error) { return aggregated(raw, "routers", &all) })
 	if err != nil {
 		return 0, err
@@ -75,7 +75,7 @@ type gkeBackup struct {
 
 func (r *run) readBackupPlans() (int, error) {
 	var all []backupPlan
-	err := r.c.pages(r.ctx, call{api: apiGKEBackup, perm: "gkebackup.backupPlans.list", path: r.projectPath() + "/locations/-/backupPlans"},
+	err := r.pages(call{api: apiGKEBackup, perm: "gkebackup.backupPlans.list", path: r.projectPath() + "/locations/-/backupPlans"},
 		func(raw json.RawMessage) (string, error) {
 			var page struct {
 				BackupPlans   []backupPlan `json:"backupPlans"`
@@ -96,7 +96,7 @@ func (r *run) readBackupPlans() (int, error) {
 			continue
 		}
 		// The sizes of the backups the plan keeps, for the storage line.
-		err := r.c.pages(r.ctx, call{api: apiGKEBackup, perm: "gkebackup.backups.list", path: "/" + escapePath(p.Name) + "/backups"},
+		err := r.pages(call{api: apiGKEBackup, perm: "gkebackup.backups.list", path: "/" + escapePath(p.Name) + "/backups"},
 			func(raw json.RawMessage) (string, error) {
 				var page struct {
 					Backups       []gkeBackup `json:"backups"`
@@ -172,7 +172,7 @@ type runService struct {
 
 func (r *run) readRunServices() (int, error) {
 	var all []runService
-	err := r.c.pages(r.ctx, call{api: apiRun, perm: "run.services.list", path: r.projectPath() + "/locations/-/services"},
+	err := r.pages(call{api: apiRun, perm: "run.services.list", path: r.projectPath() + "/locations/-/services"},
 		func(raw json.RawMessage) (string, error) {
 			var page struct {
 				Services      []runService `json:"services"`

@@ -1,0 +1,1 @@
+{"kind": "compute#diskAggregatedList", "items": {}, "unreachables": ["projects/example-project-123456/zones/europe-west3-b"]}

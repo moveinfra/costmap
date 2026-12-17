@@ -2,8 +2,10 @@ package gcp
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"sort"
+	"strings"
 	"time"
 
 	"github.com/moveinfra/costmap/internal/config"
@@ -44,11 +46,12 @@ type run struct {
 	sizes   map[string]map[string]float64 // bucket -> storage class -> bytes
 	sizeErr string                        // why bucket sizes were not read
 
-	steps   int             // inventory steps that answered
-	authErr error           // the first refusal of the credentials themselves (HTTP 401)
-	failed  map[string]bool // inventory steps that did not answer
-	pending []model.Resource
-	notes   map[string]bool // account notes, once each
+	steps       int             // inventory steps that answered
+	authErr     error           // the first refusal of the credentials themselves (HTTP 401)
+	failed      map[string]bool // inventory steps that did not answer
+	unreachable map[string]bool // zones and regions the current step got no answer for
+	pending     []model.Resource
+	notes       map[string]bool // account notes, once each
 }
 
 func (r *run) event(scope, status string, count int, message string) {
@@ -125,6 +128,7 @@ func (r *run) info(scope, message string) {
 // step runs one inventory read with its progress events.
 func (r *run) step(scope, perm, unused string, fn func() (int, error)) error {
 	r.event(scope, "scanning", 0, "")
+	r.unreachable = nil
 	n, err := fn()
 	if err != nil {
 		if ctxErr := r.ctx.Err(); ctxErr != nil {
@@ -134,8 +138,63 @@ func (r *run) step(scope, perm, unused string, fn func() (int, error)) error {
 		return nil
 	}
 	r.steps++
+	if len(r.unreachable) > 0 {
+		r.scan.Gaps = append(r.scan.Gaps, partialGap(scope, "Google Cloud did not answer for "+strings.Join(sortedKeys(r.unreachable), ", ")+"; what runs there is missing."))
+	}
 	r.event(scope, "done", n, "")
 	return nil
+}
+
+// pages is client.pages for an inventory read. Google answers 200 with partial data when a zone or region is down and
+// names it in the page; it is kept for the gap that step records.
+func (r *run) pages(cl call, next func(raw json.RawMessage) (string, error)) error {
+	return r.c.pages(r.ctx, cl, func(raw json.RawMessage) (string, error) {
+		for _, loc := range unreachableIn(raw) {
+			if !r.inScope(loc) {
+				continue
+			}
+			if r.unreachable == nil {
+				r.unreachable = map[string]bool{}
+			}
+			r.unreachable[loc] = true
+		}
+		return next(raw)
+	})
+}
+
+// unreachableIn returns the zones and regions that a page says it could not read.
+func unreachableIn(raw json.RawMessage) []string {
+	var page struct {
+		Unreachables []string `json:"unreachables"` // Compute Engine
+		Unreachable  []string `json:"unreachable"`  // Cloud Run, Backup for GKE
+		Warnings     []struct {
+			Code   string `json:"code"`
+			Region string `json:"region"`
+		} `json:"warnings"` // Cloud SQL
+	}
+	// A page of another shape is for the caller's own decoding to report.
+	if json.Unmarshal(raw, &page) != nil {
+		return nil
+	}
+	out := append(page.Unreachables, page.Unreachable...)
+	for _, w := range page.Warnings {
+		if w.Code == "REGION_UNREACHABLE" {
+			out = append(out, w.Region)
+		}
+	}
+	for i, s := range out {
+		out[i] = s[strings.LastIndex(s, "/")+1:]
+	}
+	return out
+}
+
+func sortedKeys(m map[string]bool) []string {
+	out := make([]string, 0, len(m))
+	for k := range m {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
 }
 
 // collect reads the inventory, the metrics and the prices, and builds the resources.

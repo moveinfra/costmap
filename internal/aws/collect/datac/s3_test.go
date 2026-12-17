@@ -348,7 +348,7 @@ func TestS3RegionsFromLocationAndFilter(t *testing.T) {
 	// with a region limit only buckets of those regions (and the ones whose region is unknown) are listed
 	f2 := newS3Fixture()
 	f2.api.buckets = []s3types.Bucket{bucket("a", "eu-central-1"), bucket("b", "us-east-1")}
-	f2.env.Opt.Regions = []string{"us-east-1"}
+	f2.env.Opt.Regions = []string{"eu-west-1", " US-East-1"} // as typed after a comma
 	rs = f2.run(t)
 	if len(rs) != 1 || rs[0].Name != "b" || f2.listers["eu-central-1"] != nil {
 		t.Errorf("region filter: %+v", rs)

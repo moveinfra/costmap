@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"sort"
+	"strings"
 	"time"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
@@ -167,7 +168,7 @@ func collectS3(ctx context.Context, e *collect.Env, api s3API, listerFor func(re
 	if len(e.Opt.Regions) > 0 {
 		keep := map[string]bool{}
 		for _, r := range e.Opt.Regions {
-			keep[r] = true
+			keep[strings.ToLower(strings.TrimSpace(r))] = true // as the other collectors read it
 		}
 		kept := buckets[:0]
 		for _, b := range buckets {

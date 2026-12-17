@@ -38,7 +38,7 @@ type sqlInstance struct {
 
 func (r *run) readSQL() (int, error) {
 	var all []sqlInstance
-	err := r.c.pages(r.ctx, call{api: apiSQL, perm: "cloudsql.instances.list", path: r.projectPath() + "/instances", query: url.Values{"maxResults": {"500"}}},
+	err := r.pages(call{api: apiSQL, perm: "cloudsql.instances.list", path: r.projectPath() + "/instances", query: url.Values{"maxResults": {"500"}}},
 		func(raw json.RawMessage) (string, error) { return listed(raw, &all) })
 	if err != nil {
 		return 0, err
@@ -68,7 +68,7 @@ type bucket struct {
 
 func (r *run) readBuckets() (int, error) {
 	var all []bucket
-	err := r.c.pages(r.ctx, call{api: apiStorage, perm: "storage.buckets.list", path: "/b",
+	err := r.pages(call{api: apiStorage, perm: "storage.buckets.list", path: "/b",
 		query: url.Values{"project": {r.project}, "projection": {"noAcl"}, "maxResults": {"1000"}}},
 		func(raw json.RawMessage) (string, error) { return listed(raw, &all) })
 	if err != nil {

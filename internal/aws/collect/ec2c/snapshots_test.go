@@ -188,6 +188,9 @@ func TestSnapshotFieldsImagesAndLinks(t *testing.T) {
 	if in := client.snapshotIn[0]; len(in.OwnerIds) != 1 || in.OwnerIds[0] != "self" || in.MaxResults == nil || *in.MaxResults != 1000 {
 		t.Errorf("DescribeSnapshots input = %+v", in)
 	}
+	if !awssdk.ToBool(client.imageIn[0].IncludeDisabled) {
+		t.Error("disabled images are left out: their snapshots look unused")
+	}
 	if in := client.imageIn[0]; len(in.Owners) != 1 || in.Owners[0] != "self" || in.MaxResults == nil || *in.MaxResults != 500 {
 		t.Errorf("DescribeImages input = %+v", in)
 	}

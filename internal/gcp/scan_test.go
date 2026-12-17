@@ -495,3 +495,29 @@ func TestDisabledWithServiceAccount(t *testing.T) {
 		t.Errorf("prices gap %q", m)
 	}
 }
+
+// TestUnreachableLocationsBecomeGaps: Google answers 200 without the resources of a zone or region that is down.
+func TestUnreachableLocationsBecomeGaps(t *testing.T) {
+	f := newFakeGoogle(t)
+	for path := range f.routes {
+		switch {
+		case strings.HasSuffix(path, "/aggregated/disks"):
+			f.routes[path] = "disks_unreachable.json"
+		case strings.HasPrefix(path, "/sql/v1/") && strings.HasSuffix(path, "/instances"):
+			f.routes[path] = "sql_unreachable.json"
+		case strings.HasSuffix(path, "/locations/-/services"):
+			f.routes[path] = "run_unreachable.json"
+		}
+	}
+	p, _ := testProvider(t, f, true)
+	s, _ := scan(t, p, provider.Options{Metrics: "all"})
+	for scope, loc := range map[string]string{"disks": "europe-west3-b", "cloud sql": "europe-west1", "cloud run": "europe-north1"} {
+		found := false
+		for _, g := range s.Gaps {
+			found = found || g.Scope == "gcp / "+scope && g.Status == model.GapPartial && strings.Contains(g.Message, loc)
+		}
+		if !found {
+			t.Errorf("%s: no gap names %s: %+v", scope, loc, s.Gaps)
+		}
+	}
+}

@@ -22,6 +22,8 @@ func listImages(ctx context.Context, e *collect.Env, client api) ([]model.Resour
 	pager := ec2.NewDescribeImagesPaginator(client, &ec2.DescribeImagesInput{
 		Owners:     []string{"self"},
 		MaxResults: awssdk.Int32(pageImages),
+		// Without this a disabled image is left out, and its snapshots look unused.
+		IncludeDisabled: awssdk.Bool(true),
 	})
 	var out []model.Resource
 	users := map[string]map[string]bool{}
