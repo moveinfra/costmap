@@ -656,7 +656,8 @@ func (s *Server) currentRates(ctx context.Context) fx.Rates {
 	defer s.ratesMu.Unlock()
 	now := s.d.Now()
 	if s.ratesAt.IsZero() || now.Sub(s.ratesAt) > ratesMaxAge || now.Before(s.ratesAt) {
-		s.rates = s.d.Rates(ctx)
+		// The rate is kept for all requests: one that the browser gives up must not leave the fallback rate behind.
+		s.rates = s.d.Rates(context.WithoutCancel(ctx))
 		s.ratesAt = now
 	}
 	return s.rates

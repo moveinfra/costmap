@@ -1977,6 +1977,11 @@
     $("rescan").textContent = hasScan() ? "Rescan" : "Scan";
   }
 
+  // dropAmounts forgets every loaded amount, so that each page reads it again in the new currency.
+  function dropAmounts() {
+    S.findings.data = null; S.hist = {}; S.compare.data = null; S.compareAcct = {}; S.billed = {};
+  }
+
   function setCurrency(c) {
     if (c === S.currency || !S.state) return;
     var settings = Object.assign({}, S.state.settings || {}, { currency: c });
@@ -1986,7 +1991,7 @@
       S.state.currency = c;
       S.currency = c;
       showBanner("");
-      S.findings.data = null; S.hist = {}; S.compare.data = null; S.compareAcct = {}; S.billed = {};
+      dropAmounts();
       renderHeader();
       loadTree();
       if (S.route.page === "compare" || (S.route.page === "overview" && !scopeAccount())) loadCompare();
@@ -5094,7 +5099,7 @@
       return api("PUT", "/api/settings", next).then(function (saved) {
         S.state.settings = saved || next;
         replace(note, h("p", { class: "notice ok", role: "status", text: okText }));
-        if (patch.currency) { S.state.currency = S.state.settings.currency; S.currency = displayCurrency(S.state); renderHeader(); S.findings.data = null; S.hist = {}; loadTree(); }
+        if (patch.currency) { S.state.currency = S.state.settings.currency; S.currency = displayCurrency(S.state); renderHeader(); dropAmounts(); S.detail = { id: "", seq: S.detail.seq + 1 }; loadTree(); }
       }, function (err) { replace(note, h("p", { class: "notice err", role: "alert", text: "Could not save: " + err.message })); });
     }
     var radio = function (group, value, label, hint, current, onPick) {

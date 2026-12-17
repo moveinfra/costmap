@@ -46,6 +46,7 @@ Or download a build: each [release](../../releases) has archives for macOS (Inte
 ```sh
 grep darwin_arm64 SHA256SUMS | shasum -a 256 -c
 tar xzf costmap_*_darwin_arm64.tar.gz
+cd costmap_*_darwin_arm64/
 ./costmap version
 ```
 
